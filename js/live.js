@@ -609,8 +609,14 @@
     if (!isLive) {
       if (d.state !== 'upcoming' || !start || isNaN(start.getTime())) return;
       if (start.getTime() < Date.now() - 3600e3) return;
+      if (start.getTime() > Date.now() + 14 * 864e5) return;   /* announced once it is within two weeks */
     }
-    var slots = all('[data-yt-live]');
+    /* a slot with data-match="ck3|crusader kings" only shows a stream whose title matches */
+    var slots = all('[data-yt-live]').filter(function (box) {
+      var m = box.getAttribute('data-match');
+      if (!m) return true;
+      try { return new RegExp(m, 'i').test(title); } catch (e) { return false; }
+    });
 
     if (isLive) {
       /* the logo on every page: a red ring and a LIVE tag, the way YouTube marks
@@ -694,18 +700,42 @@
       when = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric',
         hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(start);
     } catch (e) { when = start.toUTCString(); }
+    /* "today" / "tomorrow" / "in 3 days", by the visitor's own calendar */
+    var now = new Date();
+    var days = Math.round((new Date(start.getFullYear(), start.getMonth(), start.getDate()) -
+      new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (days === 0) when += ' · today';
+    else if (days === 1) when += ' · tomorrow';
+    else if (days > 1) when += ' · in ' + days + ' days';
     slots.forEach(function (box) {
       box.textContent = '';
-      box.className = 'yt-live is-next';
+      box.className = 'yt-live is-next has-thumb';
       var a = el('a', 'yt-live-in');
       a.href = watch;
       a.rel = 'noopener';
-      a.appendChild(el('span', 'yt-live-tag', 'Next live stream'));
+      /* the stream's own thumbnail: the full-size one, else the standard one,
+         else the card goes back to the plain text row */
+      var th = el('span', 'yt-live-thumb');
+      var img = el('img');
+      img.alt = '';
+      img.decoding = 'async';
+      var plain = function () { th.remove(); box.classList.remove('has-thumb'); };
+      img.onerror = function () {
+        if (img.src.indexOf('maxresdefault') > -1) img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+        else plain();
+      };
+      img.onload = function () { if (img.naturalWidth <= 120) plain(); };   /* YouTube's grey placeholder */
+      img.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
+      th.appendChild(img);
+      a.appendChild(th);
+      var body = el('span', 'yt-live-body');
+      body.appendChild(el('span', 'yt-live-tag', 'Next live stream'));
       var txt = el('span', 'yt-live-txt');
       txt.appendChild(el('b', null, title));
       txt.appendChild(el('span', 'yt-live-when', when));
-      a.appendChild(txt);
-      a.appendChild(el('span', 'yt-live-go', 'Get notified on YouTube'));
+      body.appendChild(txt);
+      body.appendChild(el('span', 'yt-live-go', 'Get notified on YouTube'));
+      a.appendChild(body);
       box.appendChild(a);
       box.hidden = false;
     });

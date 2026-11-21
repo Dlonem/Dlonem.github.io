@@ -1105,6 +1105,18 @@ code{
 @keyframes yt-pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.is-live .yt-live-tag::before{animation:none}}
 @media (max-width:560px){.yt-live-go{width:100%;text-align:center}}
+/* the next stream with its own thumbnail (js/live.js; 2026-11-21) */
+.yt-live-body{display:contents}
+.has-thumb .yt-live-in{align-items:stretch;flex-wrap:nowrap;gap:20px;padding:14px}
+.yt-live-thumb{flex:0 0 clamp(220px,36%,400px);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0E0824}
+.yt-live-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.has-thumb .yt-live-body{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.has-thumb .yt-live-txt{flex:0 0 auto}
+.has-thumb .yt-live-tag{align-self:flex-start}
+.has-thumb .yt-live-txt b{font-size:1.15rem}
+@media (max-width:680px){.has-thumb .yt-live-in{flex-direction:column;gap:14px}
+  .yt-live-thumb{flex:0 0 auto;width:100%}
+  .has-thumb .yt-live-body{align-items:stretch}}
 
 /* live notice on the logo, and the stream itself (js/live.js; 2026-10-08) */
 /* live: a red ring round the logo and a LIVE tag under it, the way YouTube

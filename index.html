@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=33"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=34"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
 <title>Dlonem — apps, mods, and a decade online</title>
 <meta name="description" content="Dlonem LLC builds simple, privacy-friendly mobile apps, two Crusader Kings III mods, and a YouTube channel, all under one made-up word.">
 <meta name="theme-color" content="#1A0F42">
@@ -226,6 +226,34 @@ html.js .vr-btn{display:grid}
 @media (max-width:620px){.joinband{flex-direction:column;gap:16px}
   .joinband .jb-icon{flex-basis:64px;width:64px;height:64px}}
 </style>
+<script>
+/* The band above shows a different server every three hours. The Game Center is
+   what is written into the page, so it is what shows with scripts off.
+   ?room=1..4 shows one on purpose. */
+(function(){var b=document.querySelector('.joinband');if(!b)return;
+var R=[null,
+{i:'/assets/img/den.png',c:'StACe9hVtT',e:'Looking to join the community?',h:"Dlonem's Den is the home base",
+ p:'My own server, for everything I make and play. There is gaming chat, a general lounge, tech and dev talk, memes, an ideas channel and a subscriber chat, and new clips post there automatically. It is the smallest of the five, so it is easy to be heard.',
+ b:'Join the Den',l:'/community/#dlonems-den',t:'About the Den'},
+{i:'/assets/img/spn.png',c:'Efvd2B97xx',e:'Playing the Supernatural mod?',h:'The Supernatural server helps decide what gets built',
+ p:'The server for the Crusader Kings III Supernatural mod. Report bugs, pitch ideas and ask questions. Player input has driven a lot of what is in the mod already.',
+ b:'Join the Supernatural server',l:'/mods/supernatural/',t:'About the mod'},
+{i:'/assets/icons/long-night-264.webp',c:'PTJzPQbqG7',e:'Playing The Long Night?',h:'Patch notes reach the Long Night server first',
+ p:'The server for the Long Night & Azor Ahai mod for A Game of Thrones. Bug reports get answered and load-order questions get sorted out before they ruin a campaign.',
+ b:'Join the Long Night server',l:'/mods/the-long-night/',t:'About the mod'},
+{i:'/assets/img/gray-company.jpg',c:'UcJmm4XQVZ',e:'Playing World of Warcraft: Forever?',h:'The Gray Company is a guild for Forever',
+ p:'Alliance, on the Normal ruleset, leveling and social, with every time zone welcome. The Discord is where the guild plans its runs and lives between sessions.',
+ b:'Join the Gray Company',l:'/community/the-gray-company/',t:'About the guild'}];
+var q=/[?&]room=(\d)/.exec(location.search);
+var r=R[q?+q[1]%R.length:Math.floor(Date.now()/108e5)%R.length];if(!r)return;
+var $=function(s){return b.querySelector(s)};
+var im=$('.jb-icon');if(im){im.src=r.i;im.setAttribute('data-discord-icon',r.c);im.setAttribute('data-size','256')}
+$('.eyebrow').textContent=r.e;$('h2').textContent=r.h;$('.jb-body p').textContent=r.p;
+var a=b.querySelectorAll('.jb-btns a');
+a[0].textContent=r.t;a[0].href=r.l;a[1].textContent=r.b;a[1].href='https://discord.gg/'+r.c;
+$('.srcnote').innerHTML='Not the room you are after? <a href="/community/">There are four more</a>.';
+})();
+</script>
 </main>
 <footer><div class="foot-inner">
 <div><h4>Apps</h4><a href="/apps/">All apps</a><a href="/apps/thc-break-buddy/">THC Break Buddy</a><a href="/apps/caffeine-break-buddy/">Caffeine Break Buddy</a><a href="/apps/nicotine-break-buddy/">Nicotine Break Buddy</a><a href="/apps/tiny-dragon-hoard/">Tiny Dragon Hoard</a><a href="/tolerance-break/">Taking a tolerance break</a><a href="/caffeine-break/">Cutting back on caffeine</a><a href="/quit-nicotine/">Quitting nicotine</a></div>
@@ -242,6 +270,6 @@ if(location.hash==='#privacy')location.replace('/privacy');
 else if(location.hash==='#support')location.replace('/support');
 else if(location.hash==='#apps')location.replace('/apps');
 </script>
-<script src="/js/site.js?v=19" defer></script>
+<script src="/js/site.js?v=20" defer></script>
 </body>
 </html>
