@@ -132,12 +132,12 @@
           x: [['Heavy rotation', '/games/#in-heavy-rotation'], ['Buying keys', '/games/#buying-keys-without-getting-burned']] },
         { t: 'World of Warcraft: Forever', d: 'Guides from my own runs', u: '/wow-forever/', i: I + 'wow-forever.png',
           x: [['Dungeons', '/wow-forever/dungeons/'], ['Add-ons', '/wow-forever/addons/']] },
-        { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'UcJmm4XQVZ' },
+        { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'T6ZpuQBgWH' },
         { t: 'Crusader Kings III', d: 'Two mods and a repair guide', u: '/mods/', i: I + 'spn.png',
           x: [['Supernatural', '/mods/supernatural/'], ['The Long Night', '/mods/the-long-night/']] }
       ], foot: ['All the WoW Forever guides', '/games/#wow-forever-guides'] },
       comm: { items: [
-        { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'UcJmm4XQVZ',
+        { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'T6ZpuQBgWH',
           x: [['Guide', '/wow-forever/'], ['Classes', '/wow-forever/classes/'], ['Add-ons', '/wow-forever/addons/']] },
         { t: 'The Game Center', d: 'A gaming Discord since 2016', u: '/tgc/', i: I + 'tgc.png', dc: 'hvZGMeJhB7' },
         { t: "Dlonem's Den", d: 'The YouTube channel’s server', u: '/community/#dlonems-den', i: I + 'den.png', dc: 'StACe9hVtT' },
@@ -369,7 +369,7 @@
   (function () {
     if (document.querySelector('script[src^="/js/live.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/js/live.js?v=10';
+    s.src = '/js/live.js?v=11';
     s.async = true;
     document.body.appendChild(s);
   })();

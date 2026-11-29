@@ -47,7 +47,7 @@
   window.__dlonemLive = true;
 
   var FEED = 'https://feed.dlonem.com/';
-  var SERVERS = ['UcJmm4XQVZ', 'hvZGMeJhB7', 'StACe9hVtT', 'PTJzPQbqG7', 'Efvd2B97xx'];
+  var SERVERS = ['T6ZpuQBgWH', 'hvZGMeJhB7', 'StACe9hVtT', 'PTJzPQbqG7', 'Efvd2B97xx'];
   var YTID = /^[A-Za-z0-9_-]{11}$/;
   var TZ = 'America/New_York';   /* the studio's dates, same as the news feed */
 
