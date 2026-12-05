@@ -213,6 +213,9 @@ section.tight{padding:44px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 12px}
 .stat b{display:block;font-family:'Unbounded',sans-serif;font-size:1.5rem;color:var(--violet)}
 .stat span{font-size:.82rem;color:var(--ink-soft)}
+/* a pool of tiles (home): six show; site.js shuffles the order on each visit, so which six changes.
+   Without scripts the first six in the markup show. */
+.stats-pool .stat:nth-child(n+7){display:none}
 
 /* ---------- cards ---------- */
 .cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}

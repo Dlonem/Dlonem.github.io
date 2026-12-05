@@ -11,6 +11,17 @@
   root.classList.add('js');
   root.classList.add('js-ready');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- stat pool ----------------
+     .stats-pool holds more tiles than it shows; style.css shows the first
+     six. Shuffling the order here, before anything else runs, changes which
+     six a visit gets. live.js fills hidden tiles too, so every tile is
+     current whenever it comes up. */
+  [].slice.call(document.querySelectorAll('.stats-pool')).forEach(function (box) {
+    var t = [].slice.call(box.children), i, j, x;
+    for (i = t.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); x = t[i]; t[i] = t[j]; t[j] = x; }
+    t.forEach(function (e) { box.appendChild(e); });
+  });
   /* below this width the nav is the Menu drawer; must match the
      max-width:1040px queries in style.css */
   var BP = 1040;
@@ -419,7 +430,7 @@
       [10, 15, 10, 31, 'halloween'],   /* orange, a few leaves */
       [11, 20, 11, 30, 'thanksgiving'],/* leaves, and warm lights under the menu bar */
       [ 9, 22, 11, 30, 'autumn'],      /* leaves */
-      [12,  1, 12, 27, 'christmas'],   /* snow, the snowbank, and coloured lights */
+      [12, 15, 12, 27, 'christmas'],   /* snow, the snowbank, and coloured lights; 1-14 Dec is winter */
       [12,  1,  1,  6, 'winter']       /* snow, and a snowbank that grows to Christmas */
     ];
     var today = m * 100 + day, calendar = '';
