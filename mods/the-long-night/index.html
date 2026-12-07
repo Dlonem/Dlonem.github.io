@@ -673,15 +673,17 @@ not one more, and not one less.
 </div><div class="foot-bottom">&copy; 2026 Dlonem LLC. Apps, mods, videos, and one made-up word.</div></footer>
 <script>document.querySelectorAll('.nav nav a[data-p]').forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add('active')});
 /* click-to-load player. Until this runs the thumbnail is just a link to YouTube,
-   so nothing is hidden and no third-party iframe loads on page view. */
+   so nothing is hidden and no third-party iframe loads on page view. The player never
+   starts itself: YouTube counts a view only when it is started with the player's own
+   play button. */
 document.querySelectorAll('.ytframe[data-yt]').forEach(function(f){
   f.addEventListener('click',function(e){
     e.preventDefault();
     var id=f.dataset.yt;
     var i=document.createElement('iframe');
-    i.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+    i.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
     i.title='The Long Night & Azor Ahai — Full CK3 AGOT Mod Showcase';
-    i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    i.allow='accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     i.setAttribute('allowfullscreen','');
     f.textContent=''; f.appendChild(i); f.removeAttribute('href'); f.classList.add('is-playing');
   });

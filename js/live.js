@@ -655,7 +655,7 @@
         var player = el('div', 'ytl-player');
         var play = el('button', 'ytl-play');
         play.type = 'button';
-        play.setAttribute('aria-label', 'Play the live stream here: ' + title);
+        play.setAttribute('aria-label', 'Watch the live stream here: ' + title);
         var img = el('img');
         img.alt = '';
         img.decoding = 'async';
@@ -666,11 +666,13 @@
         img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault_live.jpg';
         play.appendChild(img);
         play.appendChild(el('span', 'ytl-btn', 'Watch here'));
+        /* the click loads YouTube's player and the viewer starts it with the player's own
+           play button: YouTube adds no view for an embedded video that plays on its own */
         play.addEventListener('click', function () {
           var f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0';
+          f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0';
           f.title = title;
-          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allow = 'encrypted-media; picture-in-picture; fullscreen';
           f.setAttribute('allowfullscreen', '');
           f.referrerPolicy = 'strict-origin-when-cross-origin';
           player.textContent = '';

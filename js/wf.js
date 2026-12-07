@@ -332,3 +332,35 @@
   var again = quiz.querySelector('.quiz-reset');
   if (again) again.addEventListener('click', function () { form.reset(); result.hidden = true; });
 })();
+
+/* ------------------------------------------------------------ video cards (pass N, 7 Dec 2026)
+   a[data-yt] inside a .wf-video card: a plain click swaps the thumbnail for YouTube's own
+   player (youtube-nocookie.com, the same player the live-stream card uses), and the viewer
+   starts it with the player's play button. It never starts itself: YouTube adds no view for
+   an embedded video that plays on its own, only for one started with the player's own play
+   button. Ctrl, Cmd, Shift or Alt, or no script at all, still opens YouTube, and the chapter
+   chips always open YouTube at their time. */
+(function () {
+  'use strict';
+  if (!document.querySelector || !document.addEventListener) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-yt]') : null;
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var id = a.getAttribute('data-yt');
+    if (!/^[\w-]{11}$/.test(id)) return;
+    e.preventDefault();
+    var box = document.createElement('div');
+    box.className = 'wv-player';
+    box.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;align-self:stretch;background:#000;overflow:hidden';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
+    f.title = (a.getAttribute('aria-label') || 'YouTube video').replace(/^Play /, '');
+    f.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0';
+    box.appendChild(f);
+    a.parentNode.replaceChild(box, a);
+    f.focus();
+  });
+})();
