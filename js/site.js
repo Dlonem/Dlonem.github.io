@@ -52,7 +52,7 @@
       if (sLoaded) return;                 // already in flight
       sLoaded = true;
       var s = document.createElement('script');
-      s.src = '/js/search.js?v=8';
+      s.src = '/js/search.js?v=9';
       s.onerror = function () { sLoaded = false; };
       document.head.appendChild(s);        // search.js opens itself once parsed
     };
@@ -184,15 +184,17 @@
         ['World PvP', '/wow-forever/world-pvp/'], ['Rulesets', '/wow-forever/rulesets/'], ['Names', '/wow-forever/name-reservation/'],
         ['Our guild', '/community/the-gray-company/']] },
       { t: 'Supernatural', l: [['Overview', '/mods/supernatural/'], ['Wiki', '/mods/supernatural/wiki/'], ['Download', '/mods/supernatural/download/']] },
-      { t: 'The Long Night', l: [['Overview', '/mods/the-long-night/'], ['Wiki', '/mods/the-long-night/wiki/'], ['Download', '/mods/the-long-night/download/']] },
+      { t: 'The Long Night', l: [['Overview', '/mods/the-long-night/'], ['Wiki', '/mods/the-long-night/wiki/'], ['Download', '/mods/the-long-night/download/'],
+        ['Which mod?', '/mods/the-long-night/which-mod/']] },
       { t: 'Crusader Kings III', l: [['All mods', '/mods/'], ['Supernatural', '/mods/supernatural/'], ['The Long Night', '/mods/the-long-night/'],
-        ['Mods not working?', '/ck3-mod-help/']] },
+        ['Trade explained', '/ck3/trade/'], ['Mods not working?', '/ck3-mod-help/']] },
       { t: 'Apps', l: [['All apps', '/apps/'], ['THC Break Buddy', '/apps/thc-break-buddy/'], ['Caffeine Break Buddy', '/apps/caffeine-break-buddy/'],
         ['Nicotine Break Buddy', '/apps/nicotine-break-buddy/'], ['Tiny Dragon Hoard', '/apps/tiny-dragon-hoard/']] },
       { t: 'Taking a break', l: [['Tolerance break', '/tolerance-break/'], ['Caffeine break', '/caffeine-break/'],
         ['Quitting nicotine', '/quit-nicotine/'], ['The apps', '/apps/']] },
       { t: 'Community', l: [['All communities', '/community/'], ['The Gray Company', '/community/the-gray-company/'], ['The Game Center', '/tgc/']] },
-      { t: 'Games', l: [['Recommended games', '/games/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
+      { t: 'Games', l: [['Recommended games', '/games/'], ['Buying on G2A', '/games/g2a/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
+      { t: 'Tech', l: [['Moving to a new UGREEN NAS', '/tech/ugreen-nas-drive-migration/']] },
       { t: 'News', l: [['Latest', '/news/'], ['2025', '/news/2025/'], ['2024', '/news/2024/'], ['2023', '/news/2023/'], ['2022', '/news/2022/']] },
       { t: 'Dlonem', l: [['About', '/about/'], ['Legacy', '/legacy/'], ['Store', '/store/'], ['Support', '/support/'], ['Privacy', '/privacy/']] }
     ];
@@ -758,4 +760,46 @@
       if (r.top < innerHeight * 0.92) { el.style.setProperty('--d', '0ms'); el.classList.add('in'); io.unobserve(el); }
     });
   });
+})();
+
+/* ---------------------------------------------------------------- section links
+   Every section that has an address (main section[id], and h3[id] entries in the
+   wikis) gets a small link button after its heading. On a phone it opens the share
+   sheet; elsewhere it copies the section's address and says so. Nothing is added
+   without JS, and the address in the bar is updated without scrolling. */
+(function () {
+  var main = document.querySelector('main');
+  if (!main) return;
+  var ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+  var touch = window.matchMedia && matchMedia('(hover: none)').matches;
+  function add(h, id) {
+    if (!h || !id || h.querySelector('.hlink')) return;
+    /* the wikis already print a "#" link in each heading: give that one the
+       copy behaviour and add nothing beside it */
+    var b = h.querySelector('a.anc');
+    if (b) { if (b.getAttribute('data-hl')) return; b.setAttribute('data-hl', '1'); b.setAttribute('aria-label', 'Copy a link to this section'); }
+    else {
+      b = document.createElement('button');
+      b.type = 'button'; b.className = 'hlink';
+      b.setAttribute('aria-label', 'Copy a link to this section');
+      b.innerHTML = ICON;
+      h.appendChild(b);
+    }
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var url = location.origin + location.pathname + '#' + id;
+      try { history.replaceState(null, '', '#' + id); } catch (x) {}
+      function done(msg) {
+        b.setAttribute('data-done', msg);
+        setTimeout(function () { b.removeAttribute('data-done'); }, 1800);
+      }
+      if (touch && navigator.share) {
+        navigator.share({ title: (h.textContent || '').replace(/#\s*$/, '').trim(), url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { done('Link is in the address bar'); });
+      } else { done('Link is in the address bar'); }
+    });
+  }
+  main.querySelectorAll('section[id]').forEach(function (sec) { add(sec.querySelector('h2'), sec.id); });
+  main.querySelectorAll('h3[id]').forEach(function (h) { add(h, h.id); });
 })();

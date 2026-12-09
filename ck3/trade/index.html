@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=36"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
+<title>CK3 trade explained: routes, goods and capacity | Dlonem</title>
+<meta name="description" content="How trade works in Crusader Kings III with Silk &amp; Silver: what a route does, why one stops paying, capacity, market share, and how a merchant gets more routes. Checked in the game files.">
+<meta name="theme-color" content="#1A0F42">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dlonem">
+<meta property="og:title" content="CK3 trade explained: routes, goods and capacity">
+<meta property="og:description" content="How trade works in Crusader Kings III with Silk &amp; Silver: what a route does, why one stops paying, capacity, market share, and how a merchant gets more routes. Checked in the game files.">
+<meta property="og:url" content="https://dlonem.com/ck3/trade/">
+<meta property="og:image" content="https://dlonem.com/assets/img/og-ck3-trade.jpg">
+<meta property="og:image:secure_url" content="https://dlonem.com/assets/img/og-ck3-trade.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CK3 trade explained: routes, goods and capacity">
+<meta name="twitter:site" content="@officialdlonem">
+<meta name="twitter:title" content="CK3 trade explained: routes, goods and capacity">
+<meta name="twitter:description" content="How trade works in Crusader Kings III with Silk &amp; Silver: what a route does, why one stops paying, capacity, market share, and how a merchant gets more routes. Checked in the game files.">
+<meta name="twitter:image" content="https://dlonem.com/assets/img/og-ck3-trade.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dlonem.com/"}, {"@type": "ListItem", "position": 2, "name": "Crusader Kings III", "item": "https://dlonem.com/mods/"}, {"@type": "ListItem", "position": 3, "name": "Trade", "item": "https://dlonem.com/ck3/trade/"}]}, {"@type": "Article", "headline": "How trade works in CK3", "description": "How trade works in Crusader Kings III with Silk & Silver: what a route does, why one stops paying, capacity, market share, and how a merchant gets more routes. Checked in the game files.", "url": "https://dlonem.com/ck3/trade/", "inLanguage": "en", "image": ["https://dlonem.com/assets/img/og-ck3-trade.jpg"], "wordCount": 1479, "author": {"@type": "Person", "name": "Thomas (Dlonem)", "url": "https://dlonem.com/about/"}, "publisher": {"@type": "Organization", "name": "Dlonem LLC", "url": "https://dlonem.com/", "logo": {"@type": "ImageObject", "url": "https://dlonem.com/assets/logo.png"}}, "datePublished": "2026-12-08", "dateModified": "2026-12-08", "about": {"@type": "VideoGame", "name": "Crusader Kings III"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dlonem.com/ck3/trade/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get more trade routes in CK3?", "acceptedAnswer": {"@type": "Answer", "text": "Upgrade your company's main building. The Manor, the Family Seat and the Family Palace each add one route, and the bigger buildings need a bigger company first. The Emporium legacy and a republic of kingdom or empire tier add one more each."}}, {"@type": "Question", "name": "Why did my trade route stop making money?", "acceptedAnswer": {"@type": "Answer", "text": "The markets you sell to have what they need. A market only buys what it still lacks. Carry a different good, or sell somewhere else."}}, {"@type": "Question", "name": "What is trade route capacity?", "acceptedAnswer": {"@type": "Answer", "text": "How much one route can carry at a time. It starts at 35. Company buildings raise it."}}, {"@type": "Question", "name": "How many goods can one route carry?", "acceptedAnswer": {"@type": "Answer", "text": "One to start. Company buildings add more, up to a hard limit of six."}}, {"@type": "Question", "name": "What is Acumen in CK3?", "acceptedAnswer": {"@type": "Answer", "text": "The total gold your company has ever made from trade. You never spend it; it unlocks bigger company sizes at 1,000, 5,000 and 17,000."}}, {"@type": "Question", "name": "Can a merchant declare war in CK3?", "acceptedAnswer": {"@type": "Answer", "text": "Only one kind of war, Seize Realm, and only with the Creditor purpose. Win it and the company becomes a republic."}}]}]}</script>
+<link rel="canonical" href="https://dlonem.com/ck3/trade/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5299635657419886" crossorigin="anonymous"></script>
+</head>
+<body data-page="mods">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="/"><img src="/assets/logo.png" alt="" onerror="this.remove()" width="256" height="256"><span>Dlonem</span></a>
+<nav aria-label="Main">
+<a href="/" data-p="home">Home</a>
+<a href="/news/" data-p="news">News</a>
+<a href="/apps/" data-p="apps">Apps</a>
+<a href="/mods/" data-p="mods">Mods</a>
+<a href="/community/" data-p="comm">Community</a>
+<a href="/legacy/" data-p="legacy">Legacy</a>
+<a href="/games/" data-p="games">Games</a>
+<a href="/store/" data-p="store">Store</a>
+<a class="join" href="https://discord.gg/StACe9hVtT">Join the Den</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="hero compact">
+<span class="spark" style="top:26%;left:14%"></span>
+<span class="spark s2" style="top:62%;left:82%"></span>
+<span class="spark s3" style="top:32%;left:66%"></span>
+<div class="wrap">
+<span class="eyebrow">Crusader Kings III &middot; Silk &amp; Silver</span>
+<h1>How trade works in CK3</h1>
+<p class="lede">Silk &amp; Silver and the free 1.21 update turned trade into its own system. I played a merchant for six hours without knowing any of it. This is what I worked out, with every number checked in the game's own files.</p>
+<p class="wf-byline">By Thomas, Dlonem &middot; numbers from the CK3 1.21.0.3 game files</p>
+</div>
+</div>
+
+<div class="adslot adslot-top" data-ad="display"></div>
+
+<div class="wrap"><p class="ck3-buy"><b>Don't have Crusader Kings III?</b> <a href="https://www.g2a.com/n/crusader-kings-3-dlonem" rel="sponsored noopener">I buy it on G2A</a>, where it is usually around a quarter of the Steam price. That is my affiliate link: it costs you nothing extra and a small commission helps keep the mods free. <a href="/games/g2a/">How I buy there safely</a>.</p></div>
+
+<section class="tight" id="at-a-glance">
+<div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › <a href="/mods/">Crusader Kings III</a> › Trade</p>
+<nav class="wf-toc-wrap" aria-label="On this page"><ul class="wf-toc"><li><a href="#the-short-answer">Short answer</a></li><li><a href="#watch">Videos</a></li><li><a href="#your-first-route">First route</a></li><li><a href="#capacity-and-more-goods">Capacity</a></li><li><a href="#how-to-get-more-trade-routes">More routes</a></li><li><a href="#from-merchant-to-republic">Republic</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+</div>
+</section>
+
+<section class="tight" id="the-short-answer">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Start here</span><h2>The short answer</h2></div>
+<div class="prose">
+<div class="wf-answer"><p><strong>Buy where a market has more than it needs, and sell where a market is short.</strong> The
+difference in price, every month, is your income. A route stops paying once the markets it sells to have enough. A merchant
+starts with one route that carries one good through up to three markets. More routes come from upgrading the company's main
+building, which needs a bigger company first.</p></div>
+</div>
+</div>
+</section>
+
+<section class="tight" id="watch">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">My videos</span><h2>Watch it in my game</h2></div>
+<div class="prose">
+<p>The long video walks through everything on this page, in the order I learned it. The two short ones each answer a single question. Chapter links open YouTube at that part.</p>
+<div class="wf-video">
+<a href="https://www.youtube.com/watch?v=9uiWVP7mCVY" rel="noopener" data-yt="9uiWVP7mCVY" aria-label="Play CK3 Trade Explained: Routes, Markets, Goods &amp; Capacity (Silk &amp; Silver)"><img src="https://i.ytimg.com/vi/9uiWVP7mCVY/hqdefault.jpg" srcset="https://i.ytimg.com/vi/9uiWVP7mCVY/hqdefault.jpg 480w, https://i.ytimg.com/vi/9uiWVP7mCVY/maxresdefault.jpg 1280w" sizes="(max-width:760px) 100vw, 560px" width="1280" height="720" alt="Video thumbnail: CK3 trade explained" loading="lazy" decoding="async" onerror="this.remove()"></a>
+<div class="wv-body"><b>CK3 Trade Explained: Routes, Markets, Goods &amp; Capacity (Silk &amp; Silver)</b>
+<p>Six hours as a merchant, cut down to the parts that teach the system.</p>
+<div class="wv-chips"><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=0s" rel="noopener"><b>0:00</b>Six hours in</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=27s" rel="noopener"><b>0:27</b>Start as a merchant</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=70s" rel="noopener"><b>1:10</b>Your first route</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=129s" rel="noopener"><b>2:09</b>Why a route stops</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=155s" rel="noopener"><b>2:35</b>Trade expertise</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=186s" rel="noopener"><b>3:06</b>Capacity and more goods</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=281s" rel="noopener"><b>4:41</b>More stops</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=314s" rel="noopener"><b>5:14</b>Commission routes</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=327s" rel="noopener"><b>5:27</b>Competitors</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=357s" rel="noopener"><b>5:57</b>More routes</a><a href="https://www.youtube.com/watch?v=9uiWVP7mCVY&amp;t=447s" rel="noopener"><b>7:27</b>The whole system</a></div></div>
+</div>
+<div class="wf-video">
+<a href="https://www.youtube.com/watch?v=ngT5Y1e5lRM" rel="noopener" data-yt="ngT5Y1e5lRM" aria-label="Play CK3: How to Get More Trade Routes (Silk &amp; Silver)"><img src="https://i.ytimg.com/vi/ngT5Y1e5lRM/hqdefault.jpg" srcset="https://i.ytimg.com/vi/ngT5Y1e5lRM/hqdefault.jpg 480w, https://i.ytimg.com/vi/ngT5Y1e5lRM/maxresdefault.jpg 1280w" sizes="(max-width:760px) 100vw, 560px" width="1280" height="720" alt="Video thumbnail: how to get more trade routes in CK3" loading="lazy" decoding="async" onerror="this.remove()"></a>
+<div class="wv-body"><b>CK3: How to Get More Trade Routes (Silk &amp; Silver)</b>
+<p>Stuck on two routes? What actually adds a third.</p>
+<div class="wv-chips"><a href="https://www.youtube.com/watch?v=ngT5Y1e5lRM&amp;t=0s" rel="noopener"><b>0:00</b>Stuck on two routes</a><a href="https://www.youtube.com/watch?v=ngT5Y1e5lRM&amp;t=9s" rel="noopener"><b>0:09</b>Upgrade the Townhouse</a><a href="https://www.youtube.com/watch?v=ngT5Y1e5lRM&amp;t=22s" rel="noopener"><b>0:22</b>Company size</a><a href="https://www.youtube.com/watch?v=ngT5Y1e5lRM&amp;t=78s" rel="noopener"><b>1:18</b>Keep building</a><a href="https://www.youtube.com/watch?v=ngT5Y1e5lRM&amp;t=106s" rel="noopener"><b>1:46</b>What does not work</a><a href="https://www.youtube.com/watch?v=ngT5Y1e5lRM&amp;t=113s" rel="noopener"><b>1:53</b>What else works</a></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tight" id="your-first-route">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">The basics</span><h2>Your first route</h2></div>
+<div class="prose">
+<p>Every merchant starts with the same limits. They come from the game's trade settings:</p>
+<div class="rs-scroll"><table class="facts">
+<thead><tr><th>Limit</th><th>At the start</th><th>Raised by</th></tr></thead>
+<tbody>
+<tr><td>Trade routes</td><td>1</td><td>The company's main building</td></tr>
+<tr><td>Markets on a route</td><td>3</td><td>Company buildings</td></tr>
+<tr><td>Goods on a route</td><td>1</td><td>Company buildings, never past 6</td></tr>
+<tr><td>Capacity</td><td>35</td><td>Company buildings</td></tr>
+<tr><td>Route length</td><td>10 baronies</td><td>Company buildings and company size</td></tr>
+</tbody>
+</table></div>
+<p>My first route carried silver from a market with too much of it to one that was short. In one month it sold 3.33 worth and
+paid 2.67, so it made 0.65. The market owner's toll comes out of every sale, which is why a market with low tolls is
+worth more to you.</p>
+<p>Where you buy and sell changes the price too. Goods get cheaper to buy in markets whose prosperity is below half, and they sell
+for more the more prosperous the market is. So the classic route runs from a poor market to a rich one.</p>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ck3-trade-route.jpg"><img src="/assets/img/guides/ck3-trade-route-640.jpg" srcset="/assets/img/guides/ck3-trade-route-640.jpg 640w, /assets/img/guides/ck3-trade-route.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="Lesson card from the video: buy where a market has more than it needs, sell where a market is short" loading="lazy" decoding="async"></a><figcaption>A route in one picture: surplus on one end, need on the other.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="tight" id="why-a-route-stops">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">When it goes quiet</span><h2>Why a route stops making money</h2></div>
+<div class="prose">
+<p>A market only buys what its buildings still need. Once that need is filled, your route has nothing left to sell there and the
+game tells you the route stopped trading. Nothing is broken. Carry a different good, or point the route at a market that still
+needs this one.</p>
+</div>
+</div>
+</section>
+
+<section class="tight" id="trade-expertise">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">It grows on its own</span><h2>Trade expertise</h2></div>
+<div class="prose">
+<p>The first good on a route is its primary good, and trading it builds expertise in that good's whole category, such as precious
+metals. At the base rate you gain 15 points a month and a new level every 150, and each level makes that category pay better. Stop trading the
+category and it loses 15 a month until it is gone.</p>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ck3-trade-expertise.jpg"><img src="/assets/img/guides/ck3-trade-expertise-640.jpg" srcset="/assets/img/guides/ck3-trade-expertise-640.jpg 640w, /assets/img/guides/ck3-trade-expertise.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="Lesson card from the video explaining trade expertise and primary goods" loading="lazy" decoding="async"></a><figcaption>Expertise follows the first good on the route.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<div class="adslot" data-ad="article"></div>
+
+<section class="tight" id="capacity-and-more-goods">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Fill the route</span><h2>Capacity and more goods</h2></div>
+<div class="prose">
+<p>Capacity is how much one route can carry. One good rarely fills it. In my game the route had room to spare and the market only
+had 15.3 of the first good for sale. Adding a second good to the same route filled most of the gap. Empty capacity earns nothing,
+so add goods before you chase more capacity.</p>
+<p>A route can also stop at more than one market. One market rarely has enough on its own, so the starting three let you buy at two
+and sell at the third.</p>
+<div class="wf-figs">
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ck3-trade-capacity.jpg"><img src="/assets/img/guides/ck3-trade-capacity-640.jpg" srcset="/assets/img/guides/ck3-trade-capacity-640.jpg 640w, /assets/img/guides/ck3-trade-capacity.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="Lesson card: one good leaves the route half empty, a second good fills it" loading="lazy" decoding="async"></a><figcaption>One good, then two, on the same route.</figcaption></figure>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ck3-trade-more-stops.jpg"><img src="/assets/img/guides/ck3-trade-more-stops-640.jpg" srcset="/assets/img/guides/ck3-trade-more-stops-640.jpg 640w, /assets/img/guides/ck3-trade-more-stops.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="Lesson card: buy 58 at one market and 40 at another to supply a town that needs 90" loading="lazy" decoding="async"></a><figcaption>Two markets supplying a third.</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tight" id="commission-routes">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Paid up front</span><h2>Commission routes</h2></div>
+<div class="prose">
+<p>The ruler whose land your company sits in, your patron, can hire you to bring one good to one market for a set time. You are paid
+once, at the start. You can hold one commission at a time, and the game takes it away if it sits idle for three months.</p>
+</div>
+</div>
+</section>
+
+<section class="tight" id="competitors">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Sharing a market</span><h2>Competitors and market share</h2></div>
+<div class="prose">
+<p>When other merchants trade the same good in the same market, each route gets a share based on its competitiveness. Trade there
+alone and you get all of it. Match everyone else put together and you get half. Company size, the traders you assign and your
+schemes all raise the score. A monopoly shuts everyone else out of the comparison.</p>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ck3-trade-competitiveness.jpg"><img src="/assets/img/guides/ck3-trade-competitiveness-640.jpg" srcset="/assets/img/guides/ck3-trade-competitiveness-640.jpg 640w, /assets/img/guides/ck3-trade-competitiveness.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="Lesson card: alone in a market you get 100 percent, equal to everyone else combined you get 50" loading="lazy" decoding="async"></a><figcaption>Competitiveness decides your share.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="tight" id="how-to-get-more-trade-routes">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">The big question</span><h2>How to get more trade routes</h2></div>
+<div class="prose">
+<p>Routes come from your company's main building. Only three of its six levels add a route. The building's tooltip shows the
+running total, so the Villa still reads +1 even though the Villa itself adds nothing.</p>
+<div class="rs-scroll"><table class="facts">
+<thead><tr><th>Main building</th><th>Routes</th><th>Needs company size</th></tr></thead>
+<tbody>
+<tr><td>Townhouse</td><td>1</td><td>&nbsp;</td></tr>
+<tr><td>Manor</td><td>2</td><td>&nbsp;</td></tr>
+<tr><td>Villa</td><td>2</td><td>Trade Establishment</td></tr>
+<tr><td>Family Seat</td><td>3</td><td>Trade Establishment</td></tr>
+<tr><td>Palace</td><td>3</td><td>Prominent Company, or a kingdom-tier republic</td></tr>
+<tr><td>Family Palace</td><td>4</td><td>Trade Empire, or an empire-tier republic</td></tr>
+</tbody>
+</table></div>
+<p>Company size grows with Acumen, the total gold your company has ever made from trade. You never spend it.</p>
+<div class="rs-scroll"><table class="facts">
+<thead><tr><th>Company size</th><th>Acumen</th><th>Competitiveness</th><th>Route length</th></tr></thead>
+<tbody>
+<tr><td>Aspiring Business</td><td>Start</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>Trade Establishment</td><td>1,000</td><td>+20</td><td>+4</td></tr>
+<tr><td>Prominent Company</td><td>5,000</td><td>+30</td><td>+8</td></tr>
+<tr><td>Trade Empire</td><td>17,000</td><td>+40</td><td>+10</td></tr>
+</tbody>
+</table></div>
+<p>A few other things add a route each. The two a merchant meets first are the Emporium, the last perk of the Merchant dynasty
+legacy, and ruling a republic of kingdom tier, then empire tier, each of which adds one.</p>
+</div>
+</div>
+</section>
+
+<section class="tight" id="from-merchant-to-republic">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Taking land</span><h2>From merchant to republic</h2></div>
+<div class="prose">
+<p>A landless merchant can wage exactly one kind of war: Seize Realm. Only the Creditor purpose unlocks it, and a Trader can switch to
+Creditor for free. Taking a county needs a Level of Fame of Distinguished, a duchy needs Illustrious, and a kingdom needs Exalted
+Among Men. The target must hold land and cannot be your own patron. Win, and your company becomes a republic.</p>
+<p>A republic can build Trade Posts, two at first, in counties it does not even own. A route can start from a Trade Post, which
+takes your trade much further from home.</p>
+<div class="wf-video">
+<a href="https://www.youtube.com/watch?v=BUygftGATRo" rel="noopener" data-yt="BUygftGATRo" aria-label="Play CK3: How to Turn a Merchant Into a Republic (Silk &amp; Silver)"><img src="https://i.ytimg.com/vi/BUygftGATRo/hqdefault.jpg" srcset="https://i.ytimg.com/vi/BUygftGATRo/hqdefault.jpg 480w, https://i.ytimg.com/vi/BUygftGATRo/maxresdefault.jpg 1280w" sizes="(max-width:760px) 100vw, 560px" width="1280" height="720" alt="Video thumbnail: how a CK3 merchant becomes a republic" loading="lazy" decoding="async" onerror="this.remove()"></a>
+<div class="wv-body"><b>CK3: How to Turn a Merchant Into a Republic (Silk &amp; Silver)</b>
+<p>The one war a merchant can declare, and what you get for winning it.</p>
+<div class="wv-chips"><a href="https://www.youtube.com/watch?v=BUygftGATRo&amp;t=0s" rel="noopener"><b>0:00</b>You can found a republic</a><a href="https://www.youtube.com/watch?v=BUygftGATRo&amp;t=32s" rel="noopener"><b>0:32</b>What you need</a><a href="https://www.youtube.com/watch?v=BUygftGATRo&amp;t=48s" rel="noopener"><b>0:48</b>Declare and hire</a><a href="https://www.youtube.com/watch?v=BUygftGATRo&amp;t=76s" rel="noopener"><b>1:16</b>Enforce demands</a><a href="https://www.youtube.com/watch?v=BUygftGATRo&amp;t=95s" rel="noopener"><b>1:35</b>Build Trade Posts</a><a href="https://www.youtube.com/watch?v=BUygftGATRo&amp;t=121s" rel="noopener"><b>2:01</b>What you do not get</a><a href="https://www.youtube.com/watch?v=BUygftGATRo&amp;t=128s" rel="noopener"><b>2:08</b>What you do get</a></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tight" id="questions">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Common questions</span><h2>Questions people ask</h2></div>
+<div class="prose">
+<div class="wf-faq">
+<details><summary>How do I get more trade routes in CK3?</summary><p>Upgrade your company's main building. The Manor, the Family Seat and the Family Palace each add one route, and the bigger buildings need a bigger company first. The Emporium legacy and a republic of kingdom or empire tier add one more each.</p></details>
+<details><summary>Why did my trade route stop making money?</summary><p>The markets you sell to have what they need. A market only buys what it still lacks. Carry a different good, or sell somewhere else.</p></details>
+<details><summary>What is trade route capacity?</summary><p>How much one route can carry at a time. It starts at 35. Company buildings raise it.</p></details>
+<details><summary>How many goods can one route carry?</summary><p>One to start. Company buildings add more, up to a hard limit of six.</p></details>
+<details><summary>What is Acumen in CK3?</summary><p>The total gold your company has ever made from trade. You never spend it; it unlocks bigger company sizes at 1,000, 5,000 and 17,000.</p></details>
+<details><summary>Can a merchant declare war in CK3?</summary><p>Only one kind of war, Seize Realm, and only with the Creditor purpose. Win it and the company becomes a republic.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tight" id="sources">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Checked</span><h2>Where the numbers come from</h2></div>
+<div class="prose">
+<p class="wf-note">Every number on this page was read in the CK3 1.21.0 and 1.21.0.3 game files: the trade settings, the merchant
+company buildings, the company sizes, the Seize Realm wars and the game's own glossary. The two versions agree on all of them. I
+played with my <a href="/mods/supernatural/">Supernatural</a> mod loaded, and it does not change how trade works.</p>
+</div>
+</div>
+</section>
+
+<div class="adslot" data-ad="multiplex"></div>
+</main>
+
+<footer><div class="foot-inner">
+<div><h4>Apps</h4><a href="/apps/">All apps</a><a href="/apps/thc-break-buddy/">THC Break Buddy</a><a href="/apps/caffeine-break-buddy/">Caffeine Break Buddy</a><a href="/apps/nicotine-break-buddy/">Nicotine Break Buddy</a><a href="/apps/tiny-dragon-hoard/">Tiny Dragon Hoard</a><a href="/tolerance-break/">Taking a tolerance break</a><a href="/caffeine-break/">Cutting back on caffeine</a><a href="/quit-nicotine/">Quitting nicotine</a></div>
+<div><h4>Mods</h4><a href="/mods/">All mods</a><a href="/mods/supernatural/">Supernatural</a><a href="/mods/supernatural/wiki/">Supernatural wiki</a><a href="/mods/the-long-night/">The Long Night</a><a href="/mods/the-long-night/wiki/">Long Night wiki</a><a href="/ck3-mod-help/">When CK3 mods break</a></div>
+<div><h4>Games</h4><a href="/wow-forever/">WoW Forever guide</a><a href="/wow-forever/classes/">WoW Forever classes</a><a href="/wow-forever/class-quiz/">WoW Forever class quiz</a><a href="/wow-forever/addons/">WoW Forever add-ons</a><a href="/wow-forever/world-pvp/">WoW Forever world PvP</a><a href="/wow-forever/rulesets/">WoW Forever rulesets</a><a href="/wow-forever/dungeons/">WoW Forever dungeons</a><a href="/wow-forever/dungeons/hall-of-thanes/">Hall of Thanes guide</a><a href="/games/">Recommended games</a></div>
+<div><h4>Community</h4><a href="/community/">All communities</a><a href="/tgc/">The Game Center</a><a href="/community/the-gray-company/">The Gray Company</a><span class="foot-sub">Discord servers</span><a href="https://discord.gg/StACe9hVtT">Dlonem's Den</a><a href="https://discord.gg/hvZGMeJhB7">The Game Center</a><a href="https://discord.gg/T6ZpuQBgWH">The Gray Company</a><a href="https://discord.gg/PTJzPQbqG7">The Long Night</a><a href="https://discord.gg/Efvd2B97xx">Supernatural</a></div>
+<div><h4>Elsewhere</h4><a href="https://www.youtube.com/c/Dlonem">YouTube</a><a href="https://www.twitch.tv/dlonem">Twitch</a><a href="https://www.tiktok.com/@dlonem">TikTok</a><a href="https://x.com/officialdlonem">X / Twitter</a><a href="https://www.facebook.com/Dlonem/">Facebook</a><a href="https://www.instagram.com/officialdlonem/">Instagram</a><a href="https://steamcommunity.com/id/Dlonem">Steam</a></div>
+<div><h4>Studio</h4><a href="/about/">About</a><a href="/store/">Store</a><a href="/news/">News &amp; patch notes</a><a href="/legacy/">Legacy</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="mailto:contact@dlonem.com">contact@dlonem.com</a></div>
+</div><div class="foot-bottom">&copy; 2026 Dlonem LLC. Apps, mods, videos, and one made-up word.</div></footer>
+<script>document.querySelectorAll('.nav nav a[data-p]').forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add('active')});</script>
+<script src="/js/wf.js?v=2" defer></script>
+<script src="/js/site.js?v=23" defer></script>
+</body>
+</html>

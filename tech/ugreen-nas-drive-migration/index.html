@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=36"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
+<title>Move drives to a new UGREEN NAS without losing data | Dlonem</title>
+<meta name="description" content="How I moved my drives into a new UGREEN NAS on UGOS Pro after the old one&#x27;s system SSD died: same bay, Use &gt; Internal storage, and the one warning to read. Every volume came back.">
+<meta name="theme-color" content="#1A0F42">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dlonem">
+<meta property="og:title" content="Move drives to a new UGREEN NAS without losing data">
+<meta property="og:description" content="How I moved my drives into a new UGREEN NAS on UGOS Pro after the old one&#x27;s system SSD died: same bay, Use &gt; Internal storage, and the one warning to read. Every volume came back.">
+<meta property="og:url" content="https://dlonem.com/tech/ugreen-nas-drive-migration/">
+<meta property="og:image" content="https://dlonem.com/assets/img/og-ugreen-nas.jpg">
+<meta property="og:image:secure_url" content="https://dlonem.com/assets/img/og-ugreen-nas.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moving drives to a new UGREEN NAS without losing data">
+<meta name="twitter:site" content="@officialdlonem">
+<meta name="twitter:title" content="Move drives to a new UGREEN NAS without losing data">
+<meta name="twitter:description" content="How I moved my drives into a new UGREEN NAS on UGOS Pro after the old one&#x27;s system SSD died: same bay, Use &gt; Internal storage, and the one warning to read. Every volume came back.">
+<meta name="twitter:image" content="https://dlonem.com/assets/img/og-ugreen-nas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dlonem.com/"}, {"@type": "ListItem", "position": 2, "name": "Moving to a new UGREEN NAS", "item": "https://dlonem.com/tech/ugreen-nas-drive-migration/"}]}, {"@type": "Article", "headline": "Moving drives to a new UGREEN NAS", "description": "How I moved my drives into a new UGREEN NAS on UGOS Pro after the old one's system SSD died: same bay, Use > Internal storage, and the one warning to read. Every volume came back.", "url": "https://dlonem.com/tech/ugreen-nas-drive-migration/", "inLanguage": "en", "image": ["https://dlonem.com/assets/img/og-ugreen-nas.jpg"], "wordCount": 920, "author": {"@type": "Person", "name": "Thomas (Dlonem)", "url": "https://dlonem.com/about/"}, "publisher": {"@type": "Organization", "name": "Dlonem LLC", "url": "https://dlonem.com/", "logo": {"@type": "ImageObject", "url": "https://dlonem.com/assets/logo.png"}}, "datePublished": "2026-12-08", "dateModified": "2026-12-08", "about": {"@type": "Thing", "name": "UGREEN NASync DXP4800 Pro"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dlonem.com/tech/ugreen-nas-drive-migration/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will I lose my files moving drives to a new UGREEN NAS?", "acceptedAnswer": {"@type": "Answer", "text": "Not if you choose Internal storage for each drive. My three storage pools came back with every file on them. Only Create storage pool erases a drive."}}, {"@type": "Question", "name": "Do Docker containers and apps come across?", "acceptedAnswer": {"@type": "Answer", "text": "No. Shared folders and files do. UGREEN's guide says Docker and virtual machines have to be set up again on the new unit, and the confirm screen warns that app data on the pool is deleted."}}, {"@type": "Question", "name": "Does the new NAS have to be the same model?", "acceptedAnswer": {"@type": "Answer", "text": "I moved between two DXP4800 Pro units, so I can only speak for that. UGREEN's guide covers moves between its own NAS units on UGOS Pro and asks for the same or a close system version."}}, {"@type": "Question", "name": "Why does one drive only offer Create storage pool?", "acceptedAnswer": {"@type": "Answer", "text": "Because it never held a pool. Creating one wipes the drive, so only do it on a drive with nothing on it that you want."}}, {"@type": "Question", "name": "Can I move a RAID?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but move every drive in the RAID at the same time and keep them in their bays."}}, {"@type": "Question", "name": "Do I need to rename the new NAS?", "acceptedAnswer": {"@type": "Answer", "text": "Give it the same device name and admin username as the old one. Anything that finds the NAS by name or account then keeps working."}}]}]}</script>
+<link rel="canonical" href="https://dlonem.com/tech/ugreen-nas-drive-migration/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5299635657419886" crossorigin="anonymous"></script>
+</head>
+<body data-page="tech">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="/"><img src="/assets/logo.png" alt="" onerror="this.remove()" width="256" height="256"><span>Dlonem</span></a>
+<nav aria-label="Main">
+<a href="/" data-p="home">Home</a>
+<a href="/news/" data-p="news">News</a>
+<a href="/apps/" data-p="apps">Apps</a>
+<a href="/mods/" data-p="mods">Mods</a>
+<a href="/community/" data-p="comm">Community</a>
+<a href="/legacy/" data-p="legacy">Legacy</a>
+<a href="/games/" data-p="games">Games</a>
+<a href="/store/" data-p="store">Store</a>
+<a class="join" href="https://discord.gg/StACe9hVtT">Join the Den</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="hero compact">
+<span class="spark" style="top:26%;left:14%"></span>
+<span class="spark s2" style="top:62%;left:82%"></span>
+<span class="spark s3" style="top:32%;left:66%"></span>
+<div class="wrap">
+<span class="eyebrow">UGREEN NAS &middot; UGOS Pro</span>
+<h1>Moving drives to a new UGREEN NAS</h1>
+<p class="lede">The system SSD inside my UGREEN DXP4800 Pro failed. The data drives were fine, so I moved them into a new unit, and every storage pool came back with its files. This is how.</p>
+<p class="wf-byline">By Thomas, Dlonem &middot; done on 2 November 2026 &middot; not sponsored</p>
+</div>
+</div>
+
+<div class="adslot adslot-top" data-ad="display"></div>
+
+<section class="tight" id="at-a-glance">
+<div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Tech › Moving to a new UGREEN NAS</p>
+<nav class="wf-toc-wrap" aria-label="On this page"><ul class="wf-toc"><li><a href="#the-short-answer">Short answer</a></li><li><a href="#watch">Video</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#step-by-step">Steps</a></li><li><a href="#the-warning-to-read">The warning</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+</div>
+</section>
+
+<section class="tight" id="the-short-answer">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Start here</span><h2>The short answer</h2></div>
+<div class="prose">
+<div class="wf-answer"><p><strong>Same drive, same bay, then Use &gt; Internal storage.</strong> Update UGOS Pro on the new NAS so
+both units run the same or a close version. With it switched off, put each drive in the bay it had before. Then open
+<b>Storage</b>, go to <b>Hard Drive</b>, click the three dots next to a drive and choose <b>Use</b>, then <b>Internal storage</b>.
+Do that once for every drive that held a storage pool.</p></div>
+<p>Files and shared folders come back. Apps, Docker containers and system settings do not, and the confirm screen says app data on
+the pool will be deleted. Read <a href="#the-warning-to-read">the warning</a> before you click through it.</p>
+</div>
+</div>
+</section>
+
+<section class="tight" id="watch">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">My video</span><h2>Watch the whole move</h2></div>
+<div class="prose">
+<p>Five and a half minutes, with the waiting cut out. The chapter links open YouTube at that step.</p>
+<div class="wf-video">
+<a href="https://www.youtube.com/watch?v=_Exa-eWm8aY" rel="noopener" data-yt="_Exa-eWm8aY" aria-label="Play How to Migrate Drives to a New UGREEN NAS Without Losing Data (UGOS Pro)"><img src="https://i.ytimg.com/vi/_Exa-eWm8aY/hqdefault.jpg" srcset="https://i.ytimg.com/vi/_Exa-eWm8aY/hqdefault.jpg 480w, https://i.ytimg.com/vi/_Exa-eWm8aY/maxresdefault.jpg 1280w" sizes="(max-width:760px) 100vw, 560px" width="1280" height="720" alt="Video thumbnail: moving drives to a new UGREEN NAS" loading="lazy" decoding="async" onerror="this.remove()"></a>
+<div class="wv-body"><b>How to Migrate Drives to a New UGREEN NAS Without Losing Data (UGOS Pro)</b>
+<p>The real move on UGOS Pro, from the dead unit to every volume coming back.</p>
+<div class="wv-chips"><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=0s" rel="noopener"><b>0:00</b>My NAS died</a><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=40s" rel="noopener"><b>0:40</b>Before you start</a><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=50s" rel="noopener"><b>0:50</b>Set up and update</a><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=104s" rel="noopener"><b>1:44</b>Same drive, same bay</a><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=132s" rel="noopener"><b>2:12</b>Internal storage</a><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=209s" rel="noopener"><b>3:29</b>The warning</a><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=257s" rel="noopener"><b>4:17</b>The other drives</a><a href="https://www.youtube.com/watch?v=_Exa-eWm8aY&amp;t=287s" rel="noopener"><b>4:47</b>The result</a></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tight" id="before-you-start">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Check first</span><h2>Before you start</h2></div>
+<div class="prose">
+<ul>
+<li>Both units run UGOS Pro, on the same or a close version. UGREEN warns that a big version gap can leave pools unrecognised.</li>
+<li>Every drive shows <b>Normal</b> under Storage, Hard Drive.</li>
+<li>Write down which drive sits in which bay before you pull any of them.</li>
+<li>Part of a RAID? Move every drive in it together.</li>
+<li>If you run Docker, decide now what you need to keep from it. See <a href="#the-warning-to-read">the warning</a>.</li>
+</ul>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ugreen-nas-before-you-start.jpg"><img src="/assets/img/guides/ugreen-nas-before-you-start-640.jpg" srcset="/assets/img/guides/ugreen-nas-before-you-start-640.jpg 640w, /assets/img/guides/ugreen-nas-before-you-start.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="Checklist from the video: same or close UGOS Pro versions, every drive Normal, note the bays, move RAID drives together" loading="lazy" decoding="async"></a><figcaption>The checklist from the video, taken from UGREEN's own migration guide.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<div class="adslot" data-ad="article"></div>
+
+<section class="tight" id="step-by-step">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">The move</span><h2>Step by step</h2></div>
+<div class="prose">
+<ol>
+<li><strong>Set up the new NAS.</strong> Give it the same device name and the same admin username as the old one.</li>
+<li><strong>Update UGOS Pro.</strong> Let it install and reboot. Mine took about fifteen minutes.</li>
+<li><strong>Move the drives, bay for bay.</strong> With the new NAS off, put each drive where it sat in the old one, then power on.</li>
+<li><strong>Bring each drive in.</strong> Storage, Hard Drive, the three dots next to the drive, Use, Internal storage. Pick the SSD cache
+answer that matches your pool, confirm, and enter your password.</li>
+<li><strong>Repeat for each drive that held a pool.</strong> A drive that only offers Create storage pool never had one.</li>
+</ol>
+<div class="wf-figs">
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ugreen-nas-same-bay.jpg"><img src="/assets/img/guides/ugreen-nas-same-bay-640.jpg" srcset="/assets/img/guides/ugreen-nas-same-bay-640.jpg 640w, /assets/img/guides/ugreen-nas-same-bay.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="Diagram of the old and new NAS with each hard drive in the same bay" loading="lazy" decoding="async"></a><figcaption>Each drive goes back into the bay it came from.</figcaption></figure>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ugreen-nas-use-internal-storage.jpg"><img src="/assets/img/guides/ugreen-nas-use-internal-storage-640.jpg" srcset="/assets/img/guides/ugreen-nas-use-internal-storage-640.jpg 640w, /assets/img/guides/ugreen-nas-use-internal-storage.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="UGOS Pro Use hard drive window with the Internal storage button" loading="lazy" decoding="async"></a><figcaption>The three dots, then Use: <b>Internal storage</b> keeps what is on the drive.</figcaption></figure>
+</div>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ugreen-nas-ssd-cache-choice.jpg"><img src="/assets/img/guides/ugreen-nas-ssd-cache-choice-640.jpg" srcset="/assets/img/guides/ugreen-nas-ssd-cache-choice-640.jpg 640w, /assets/img/guides/ugreen-nas-ssd-cache-choice.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="UGOS Pro asking for the status of the SSD cache for the storage pool" loading="lazy" decoding="async"></a><figcaption>No SSD cache on that pool? Pick the first answer, as I did.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="tight" id="the-warning-to-read">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Slow down here</span><h2>The warning to read before you confirm</h2></div>
+<div class="prose">
+<p>The last screen asks you to confirm, and one line on it matters: <q>Application data will be deleted</q>. Your shared folders and
+files stay. What goes is the app data stored on that pool, which for most people means Docker containers and their settings.</p>
+<p>If any of that matters to you, keep it first. Bring the drive in as <b>External storage</b>, copy what you need off it, remove
+it, and then do the Internal storage step.</p>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ugreen-nas-warning.jpg"><img src="/assets/img/guides/ugreen-nas-warning-640.jpg" srcset="/assets/img/guides/ugreen-nas-warning-640.jpg 640w, /assets/img/guides/ugreen-nas-warning.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="UGOS Pro confirm dialog with the line about application data being deleted highlighted" loading="lazy" decoding="async"></a><figcaption>The one line on this screen to read twice.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="tight" id="what-came-back">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">The result</span><h2>What came back</h2></div>
+<div class="prose">
+<p>All three storage pools came back with their data: 984.6 GB, 5.2 TB and 8.2 TB, nothing reformatted. The folders holding my
+Plex library were there with every file. Plex itself ran in Docker, so it had to be set up again on the new unit, as UGREEN's
+guide said it would.</p>
+<figure class="wf-fig"><a class="wf-zoom" href="/assets/img/guides/ugreen-nas-result.jpg"><img src="/assets/img/guides/ugreen-nas-result-640.jpg" srcset="/assets/img/guides/ugreen-nas-result-640.jpg 640w, /assets/img/guides/ugreen-nas-result.jpg 1280w" sizes="(max-width:800px) 100vw, 760px" width="1280" height="720" alt="UGOS Pro storage page showing three storage pools of 984.6 GB, 5.2 TB and 8.2 TB" loading="lazy" decoding="async"></a><figcaption>Every volume back, with its data.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="tight" id="questions">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Common questions</span><h2>Questions people ask</h2></div>
+<div class="prose">
+<div class="wf-faq">
+<details><summary>Will I lose my files moving drives to a new UGREEN NAS?</summary><p>Not if you choose Internal storage for each drive. My three storage pools came back with every file on them. Only Create storage pool erases a drive.</p></details>
+<details><summary>Do Docker containers and apps come across?</summary><p>No. Shared folders and files do. UGREEN's guide says Docker and virtual machines have to be set up again on the new unit, and the confirm screen warns that app data on the pool is deleted.</p></details>
+<details><summary>Does the new NAS have to be the same model?</summary><p>I moved between two DXP4800 Pro units, so I can only speak for that. UGREEN's guide covers moves between its own NAS units on UGOS Pro and asks for the same or a close system version.</p></details>
+<details><summary>Why does one drive only offer Create storage pool?</summary><p>Because it never held a pool. Creating one wipes the drive, so only do it on a drive with nothing on it that you want.</p></details>
+<details><summary>Can I move a RAID?</summary><p>Yes, but move every drive in the RAID at the same time and keep them in their bays.</p></details>
+<details><summary>Do I need to rename the new NAS?</summary><p>Give it the same device name and admin username as the old one. Anything that finds the NAS by name or account then keeps working.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tight" id="sources">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Checked</span><h2>Sources</h2></div>
+<div class="prose">
+<ul class="wf-src">
+<li><a href="https://support.ugnas.com/knowledgecenter/detail/article/en-US/767">UGREEN: Migrating Hard Drives to a New UGREEN NAS Device</a></li>
+</ul>
+<p class="wf-note">UGREEN did not sponsor this. The screens are from my own NAS.</p>
+</div>
+</div>
+</section>
+
+<div class="adslot" data-ad="multiplex"></div>
+</main>
+
+<footer><div class="foot-inner">
+<div><h4>Apps</h4><a href="/apps/">All apps</a><a href="/apps/thc-break-buddy/">THC Break Buddy</a><a href="/apps/caffeine-break-buddy/">Caffeine Break Buddy</a><a href="/apps/nicotine-break-buddy/">Nicotine Break Buddy</a><a href="/apps/tiny-dragon-hoard/">Tiny Dragon Hoard</a><a href="/tolerance-break/">Taking a tolerance break</a><a href="/caffeine-break/">Cutting back on caffeine</a><a href="/quit-nicotine/">Quitting nicotine</a></div>
+<div><h4>Mods</h4><a href="/mods/">All mods</a><a href="/mods/supernatural/">Supernatural</a><a href="/mods/supernatural/wiki/">Supernatural wiki</a><a href="/mods/the-long-night/">The Long Night</a><a href="/mods/the-long-night/wiki/">Long Night wiki</a><a href="/ck3-mod-help/">When CK3 mods break</a></div>
+<div><h4>Games</h4><a href="/wow-forever/">WoW Forever guide</a><a href="/wow-forever/classes/">WoW Forever classes</a><a href="/wow-forever/class-quiz/">WoW Forever class quiz</a><a href="/wow-forever/addons/">WoW Forever add-ons</a><a href="/wow-forever/world-pvp/">WoW Forever world PvP</a><a href="/wow-forever/rulesets/">WoW Forever rulesets</a><a href="/wow-forever/dungeons/">WoW Forever dungeons</a><a href="/wow-forever/dungeons/hall-of-thanes/">Hall of Thanes guide</a><a href="/games/">Recommended games</a></div>
+<div><h4>Community</h4><a href="/community/">All communities</a><a href="/tgc/">The Game Center</a><a href="/community/the-gray-company/">The Gray Company</a><span class="foot-sub">Discord servers</span><a href="https://discord.gg/StACe9hVtT">Dlonem's Den</a><a href="https://discord.gg/hvZGMeJhB7">The Game Center</a><a href="https://discord.gg/T6ZpuQBgWH">The Gray Company</a><a href="https://discord.gg/PTJzPQbqG7">The Long Night</a><a href="https://discord.gg/Efvd2B97xx">Supernatural</a></div>
+<div><h4>Elsewhere</h4><a href="https://www.youtube.com/c/Dlonem">YouTube</a><a href="https://www.twitch.tv/dlonem">Twitch</a><a href="https://www.tiktok.com/@dlonem">TikTok</a><a href="https://x.com/officialdlonem">X / Twitter</a><a href="https://www.facebook.com/Dlonem/">Facebook</a><a href="https://www.instagram.com/officialdlonem/">Instagram</a><a href="https://steamcommunity.com/id/Dlonem">Steam</a></div>
+<div><h4>Studio</h4><a href="/about/">About</a><a href="/store/">Store</a><a href="/news/">News &amp; patch notes</a><a href="/legacy/">Legacy</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="mailto:contact@dlonem.com">contact@dlonem.com</a></div>
+</div><div class="foot-bottom">&copy; 2026 Dlonem LLC. Apps, mods, videos, and one made-up word.</div></footer>
+<script>document.querySelectorAll('.nav nav a[data-p]').forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add('active')});</script>
+<script src="/js/wf.js?v=2" defer></script>
+<script src="/js/site.js?v=23" defer></script>
+</body>
+</html>

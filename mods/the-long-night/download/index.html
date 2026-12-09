@@ -1,43 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=35"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=36"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
 <title>Download The Long Night &amp; Azor Ahai — CK3 mod without Steam</title>
-<meta name="description" content="Download AGOT: The Long Night & Azor Ahai for Crusader Kings III without the Steam Workshop, and install it by hand. Full step-by-step guide for GOG, Epic and Game Pass copies, including the .mod file and load order.">
+<meta name="description" content="Install AGOT: The Long Night &amp; Azor Ahai for Crusader Kings III without Steam. Take the 25 MB built zip from GitHub, create the .mod file and load it below A Game of Thrones. For GOG, Epic and Game Pass.">
 <meta name="theme-color" content="#0B1119">
 <link rel="canonical" href="https://dlonem.com/mods/the-long-night/download/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dlonem">
 <meta property="og:url" content="https://dlonem.com/mods/the-long-night/download/">
 <meta property="og:title" content="Download The Long Night &amp; Azor Ahai without Steam">
-<meta property="og:description" content="Manual install for CK3 copies that aren't on Steam: download, folder, .mod file, load order, and what to do when it doesn't show up.">
+<meta property="og:description" content="The Long Night &amp; Azor Ahai for CK3 copies that aren't on Steam: the 25 MB zip, the .mod file you create, and where it goes under A Game of Thrones.">
 <meta property="og:image" content="https://dlonem.com/assets/img/og-long-night.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta name="twitter:title" content="Download The Long Night &amp; Azor Ahai without Steam">
+<meta name="twitter:description" content="The Long Night &amp; Azor Ahai for CK3 copies that aren't on Steam: the 25 MB zip, the .mod file you create, and where it goes under A Game of Thrones.">
+<meta name="twitter:image" content="https://dlonem.com/assets/img/og-long-night.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@officialdlonem">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"BreadcrumbList","itemListElement":[
- {"@type":"ListItem","position":1,"name":"Home","item":"https://dlonem.com/"},
- {"@type":"ListItem","position":2,"name":"Mods","item":"https://dlonem.com/mods/"},
- {"@type":"ListItem","position":3,"name":"The Long Night & Azor Ahai","item":"https://dlonem.com/mods/the-long-night/"},
- {"@type":"ListItem","position":4,"name":"Download","item":"https://dlonem.com/mods/the-long-night/download/"}]},
-{"@type":"HowTo","name":"Install AGOT: The Long Night & Azor Ahai without Steam",
- "description":"Manual installation of a Crusader Kings III mod for copies of the game that are not on Steam.",
- "totalTime":"PT5M",
- "step":[
-  {"@type":"HowToStep","name":"Download and unzip","text":"Download the built archive named AGOT-The-Long-Night-and-Azor-Ahai followed by the version number from the newest GitHub release, and unzip it. It unpacks to a single folder named the-long-night-azor-ahai containing common, events, gfx, localization and a descriptor.mod file."},
-  {"@type":"HowToStep","name":"Move both into the mod directory","text":"Move the mod folder and the .mod file together into your Crusader Kings III mod directory, which on Windows is Documents/Paradox Interactive/Crusader Kings III/mod. The .mod file sits beside the folder, not inside it."},
-  {"@type":"HowToStep","name":"Make the .mod file","text":"The launcher reads a separate the-long-night-azor-ahai.mod file that sits beside the mod folder rather than inside it, and the built archive does not include one. Create a plain text file with that name in your mod directory and paste in the contents given on this page, which use a relative path and no remote file id."},
-  {"@type":"HowToStep","name":"Enable it in the launcher","text":"Open the Paradox launcher, add the mod to a playset, and place it below A Game of Thrones and its submods in the load order."}]},
-{"@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"Can I play The Long Night mod without Steam?",
-  "acceptedAnswer":{"@type":"Answer","text":"Yes. The mod is plain files and works on any copy of Crusader Kings III, including GOG, Epic and Game Pass. You download the archive and move both the mod folder and the small .mod file that ships with it into your CK3 mod directory. You still need A Game of Thrones installed, which also has a manual download."}},
- {"@type":"Question","name":"Why does my manually installed mod not appear in the launcher?",
-  "acceptedAnswer":{"@type":"Answer","text":"Almost always the separate .mod file that sits beside the mod folder. The built archive does not include one, so it has to be created. Use forward slashes rather than backslashes, and make sure the path line points at the folder you created. A wrong path produces the descriptor file error in the launcher."}},
- {"@type":"Question","name":"Do manually installed mods update automatically?",
-  "acceptedAnswer":{"@type":"Answer","text":"No. A manual install is a snapshot. When a new version is released you delete the old mod folder, unzip the new one in its place and update the version number in your .mod file."}}]}
-]}</script>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dlonem.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mods",
+     "item": "https://dlonem.com/mods/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Long Night & Azor Ahai",
+     "item": "https://dlonem.com/mods/the-long-night/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Download",
+     "item": "https://dlonem.com/mods/the-long-night/download/"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "Install AGOT: The Long Night & Azor Ahai without Steam",
+   "description": "Manual installation of AGOT: The Long Night & Azor Ahai, a submod for A Game of Thrones, on copies of Crusader Kings III that are not on Steam.",
+   "totalTime": "PT5M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "name": "Download and unzip",
+     "text": "From the newest GitHub release, download the built zip named AGOT-The-Long-Night-and-Azor-Ahai followed by the version number, and unzip it. It unpacks to a single folder named the-long-night-azor-ahai containing common, events, gfx, localization and a descriptor.mod file."
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Move the folder into the mod directory",
+     "text": "Move the the-long-night-azor-ahai folder into your Crusader Kings III mod directory, which on Windows is Documents/Paradox Interactive/Crusader Kings III/mod."
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Create the .mod file",
+     "text": "The launcher reads a separate the-long-night-azor-ahai.mod file that sits beside the mod folder, and the built zip does not include one. Create a plain text file with that name in the mod directory and paste in the contents given on this page, which use a relative path and have no remote_file_id line."
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Add it to a playset below A Game of Thrones",
+     "text": "Open the Paradox launcher, add the mod to a playset, and place it below A Game of Thrones and its submods. Disable AGOT: The Long Night and The Long Night+ if you have them."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I still need A Game of Thrones?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, always. The Long Night & Azor Ahai is a submod. It adds the Long Night endgame to A Game of Thrones and does not replace it. Without Steam, install AGOT by hand in the same way and load it above this mod."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which file do I download from the releases page?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The one named AGOT-The-Long-Night-and-Azor-Ahai- followed by the version number. It is the built zip, about 25 MB, with only the mod inside. The two Source code entries under it hold the whole repository with its development files. They work, but they are a far larger download."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which version of CK3 does it need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CK3 1.19.0.6, because A Game of Thrones is still built for that version (checked 17 November 2026). The mod help page explains how to stay on 1.19."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the manual download the same build as the Workshop version?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It comes from the same source, and the repository receives updates first. Compare the version shown in the Paradox launcher with the version on the Workshop page. This matters most in multiplayer, where every player needs the same version or the game will not start."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will a manual install update itself?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. You keep the version you downloaded. When I publish an update, delete the old the-long-night-azor-ahai folder, unzip the new one in its place, and change the version= line in your .mod file to match. Watch the repository or join the Discord to hear about updates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I add it to a save I already started?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The mod is safe to add or update in the middle of a campaign. One limit applies: CK3 fixes the game rules when a save is created, so an existing campaign keeps the rules it began with."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on Mac and Linux?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The mod is script and art, with no compiled code. Only the mod directory moves, and step 2 lists all three locations."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is the source code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The repository is public. You can read every file, open an issue or fork it. This mod is itself a fork of other people's work, so its files stay open too."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
 .tln{--accent:#4C9FD4;--accent-soft:#A9D8F5;--accent-deep:#0B1119;--accent-ink:#175A85;
      --ember:#D9A441;--ember-ink:#8A6516}
@@ -152,17 +265,17 @@
 <span class="spark s2" style="top:62%;left:84%"></span>
 <div class="wrap">
 <span class="eyebrow">Manual install</span>
-<h1>Download without Steam</h1>
-<p class="lede">The mod is plain files, so it runs on any copy of Crusader Kings III: GOG, Epic, Game Pass, wherever you bought it. It takes about five minutes by hand, and this page walks the whole thing.</p>
+<h1>Download The Long Night &amp; Azor Ahai without Steam</h1>
+<p class="lede">The Long Night &amp; Azor Ahai runs on any copy of Crusader Kings III, including GOG, Epic and Game Pass, as long as A Game of Thrones is installed too. The download is small and the install takes about five minutes. One step catches most people: the launcher needs a small <code>.mod</code> file that the download does not contain. This page gives you its contents.</p>
 </div>
 </div>
 
-<section class="tight" id="installing-it-by-hand">
+<section class="tight" id="on-steam">
 <div class="wrap">
 <p class="crumbs"><a href="/">Home</a> › <a href="/mods/">Mods</a> › <a href="/mods/the-long-night/">The Long Night</a> › Download</p>
 <div class="first">
-<h3>If your CK3 is on Steam, use the Workshop instead</h3>
-<p>It's one click, it updates itself the moment I push a fix, and it handles the load order for you. Nothing on this page is better; it exists for people who can't use the Workshop at all.</p>
+<h3>On Steam? Subscribe on the Workshop instead</h3>
+<p>The Workshop copy updates the moment I publish a fix, and you never have to make a file yourself. Use this page only if your copy of the game cannot reach the Workshop.</p>
 <p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780269495"><strong>Subscribe on the Steam Workshop →</strong></a></p>
 </div>
 </div>
@@ -171,8 +284,8 @@
 <section id="get-the-files">
 <div class="wrap section-head">
 <span class="eyebrow">Step zero</span>
-<h2>Get the files</h2>
-<p>The mod is open source. The repository is the download, with no mirror, no shortener and no waiting.</p>
+<h2>Get The Long Night from GitHub</h2>
+<p>Each release on the public GitHub repository carries a ready-built zip of the mod.</p>
 </div>
 <div class="wrap" style="text-align:center">
 <div class="btn-row" style="justify-content:center">
@@ -184,39 +297,38 @@
 <a class="btn" href="https://github.com/Dlonem/CK3TheLongNightAzorAhai">Browse the source</a>
 </div>
 <div class="dlmeta"><span>current release on GitHub</span><span>CK3 1.19.0.6</span><span>requires A Game of Thrones</span><span>mid-save safe</span></div>
-<p class="srcnote" style="text-align:center">On the newest release, take the file named <strong>AGOT-The-Long-Night-and-Azor-Ahai-<em>version</em>.zip</strong> under Assets (the version number matches the release). It is about 25 MB and holds exactly the mod and nothing else. The two <strong>Source code</strong> entries below it are the whole repository, which is a much larger download you don't need.</p>
+<p class="srcnote" style="text-align:center">On the newest release, open Assets and take the file named <strong>AGOT-The-Long-Night-and-Azor-Ahai-<em>version</em>.zip</strong>. The version number matches the release. It is about 25 MB and contains the mod and nothing else. The two <strong>Source code</strong> entries below it are the whole repository, a much larger download that you do not need.</p>
 <p class="srcnote" style="text-align:center;margin-top:10px"><strong>On CK3 1.20 or 1.21?</strong> A Game of Thrones is still built for 1.19.0.6 (checked 17 November 2026), so this mod needs the game on 1.19.0.6 until AGOT updates. <a href="/ck3-mod-help/#staying-on-an-older-version">How to stay on 1.19.</a></p>
 </div>
 </section>
 
-<section class="tight" id="troubleshooting">
+<section class="tight" id="installing-it-by-hand">
 <div class="wrap section-head">
-<span class="eyebrow">Five minutes</span>
-<h2>Installing it by hand</h2>
+<span class="eyebrow">About five minutes</span>
+<h2>Install The Long Night by hand</h2>
 </div>
 <div class="wrap">
 <ol class="steps">
 
 <li>
-<h3>Unzip it</h3>
-<p>The archive unpacks straight to a single folder, <code>the-long-night-azor-ahai</code>, containing <code>common</code>, <code>events</code>, <code>gfx</code>, <code>localization</code> and a <code>descriptor.mod</code>. There's no outer wrapper folder to dig through.</p>
-<p>That folder is the whole mod. A few <code>workshop_changelog</code> text files sit inside it as well. They are notes from past updates; the game ignores them, so leave them be.</p>
-<p>What the archive does <strong>not</strong> include is the second file the launcher needs: a <code>the-long-night-azor-ahai.mod</code> that sits <em>beside</em> the folder rather than inside it. You'll make that in step 3, and it's a copy-paste.</p>
+<h3>Unzip the download</h3>
+<p>The zip unpacks to a single folder, <code>the-long-night-azor-ahai</code>. Inside it are <code>common</code>, <code>events</code>, <code>gfx</code>, <code>localization</code> and a <code>descriptor.mod</code>. There is no outer packaging folder.</p>
+<p>That folder is the complete mod. It also holds a few <code>workshop_changelog</code> text files, which are notes from past updates. The game ignores them.</p>
 </li>
 
 <li>
-<h3>Move both into your CK3 mod directory</h3>
-<p>The folder and the <code>.mod</code> file go here together, and the <code>.mod</code> file sits <strong>next to</strong> the folder, never inside it:</p>
+<h3>Move the folder into your CK3 mod directory</h3>
+<p>Move <code>the-long-night-azor-ahai</code> here:</p>
 <span class="path"><b>Windows</b> &nbsp; Documents\Paradox Interactive\Crusader Kings III\mod\</span>
 <span class="path"><b>macOS</b> &nbsp;&nbsp;&nbsp; ~/Documents/Paradox Interactive/Crusader Kings III/mod/</span>
 <span class="path"><b>Linux</b> &nbsp;&nbsp;&nbsp; ~/.local/share/Paradox Interactive/Crusader Kings III/mod/</span>
-<p>If there's no <code>mod</code> folder there yet, launch CK3 once and close it, or create the folder yourself.</p>
+<p>If there is no <code>mod</code> folder yet, start CK3 once and close it, or create the folder yourself.</p>
 </li>
 
 <li class="must">
-<h3>Make the .mod file (don't skip this one)</h3>
-<p>This is the step that decides whether any of the rest works, and it is <strong>not optional</strong>. The launcher does <em>not</em> read the <code>descriptor.mod</code> inside the mod folder. It reads a <strong>separate</strong> <code>the-long-night-azor-ahai.mod</code> file sitting in the <code>mod</code> directory <em>next to</em> the folder, and that one isn't in the archive, because it has to describe where the mod lives on <em>your</em> machine.</p>
-<p>So make it. In your <code>mod</code> folder, create a new plain text file named <code>the-long-night-azor-ahai.mod</code>, open it in any editor (Notepad is fine) and paste this in:</p>
+<h3>Create the-long-night-azor-ahai.mod</h3>
+<p><strong>Do not skip this step.</strong> The launcher does <em>not</em> read the <code>descriptor.mod</code> inside the mod folder. It reads a <strong>separate</strong> file, <code>the-long-night-azor-ahai.mod</code>, that sits in the <code>mod</code> directory <em>beside</em> the folder. The built zip leaves that file out, because it has to describe where the mod is on <em>your</em> computer.</p>
+<p>In the <code>mod</code> directory, create a new plain text file with that name. Open it in any editor, such as Notepad, and paste this in:</p>
 <div class="codewrap">
 <button class="copy" type="button" data-copy="mod-descriptor">copy</button>
 <pre id="mod-descriptor">version="1.1.3"
@@ -233,14 +345,14 @@ name="AGOT: The Long Night &amp; Azor Ahai"
 supported_version="1.19.0.6"
 path="mod/the-long-night-azor-ahai"</pre>
 </div>
-<p>Two details matter here. <code>path=</code> is <strong>relative</strong>: it says "the <code>the-long-night-azor-ahai</code> folder inside <code>mod</code>", which is true on every machine, so use it exactly as written rather than typing a full <code>C:\</code> path. And the <code>remote_file_id</code> line is left out by design: that line tells the launcher "this is a Steam Workshop item", which is exactly what your copy isn't, and leaving it in is a good way to have the launcher ignore your folder or replace it.</p>
-<p>If you took a <strong>Source code</strong> archive instead of the built one, it does contain a <code>the-long-night-azor-ahai.mod</code>, but it's the copy from my machine, with my folder path baked into it. Overwrite its contents with the block above and it'll behave.</p>
-<p>Make sure your text editor saves it as <code>.mod</code> and not <code>.mod.txt</code>. On Windows you may need to turn on file extensions to see the difference.</p>
+<p>Use the <code>path=</code> line exactly as written. It is <strong>relative</strong>: it points at the <code>the-long-night-azor-ahai</code> folder inside <code>mod</code>, which is correct on any computer, so there is no need to type a full <code>C:\</code> path. The block also has no <code>remote_file_id</code> line. That line marks a mod as a Steam Workshop item, and with it present the launcher may ignore your folder or replace it.</p>
+<p>If you downloaded a <strong>Source code</strong> archive, it already contains a <code>the-long-night-azor-ahai.mod</code>, but that copy holds the folder path from my computer. Replace its contents with the block above.</p>
+<p>Save the file with the ending <code>.mod</code>, not <code>.mod.txt</code>. On Windows you may need to turn on file extensions to see which one you have.</p>
 </li>
 
 <li>
-<h3>Enable it and set the load order</h3>
-<p>Open the Paradox launcher, go to <strong>All installed mods</strong>, and the mod should be listed. Add it to a playset, then order it like this:</p>
+<h3>Add it to a playset below A Game of Thrones</h3>
+<p>Open the Paradox launcher and go to <strong>All installed mods</strong>. The mod should be in the list. Add it to a playset in this order:</p>
 <ul>
 <li><strong>A Game of Thrones</strong> (required, and it also needs a manual install if you're not on Steam)</li>
 <li>AGOT submods: AGOT+, Valyrian Steel, Submod Core, Nobility…</li>
@@ -263,75 +375,77 @@ path="mod/the-long-night-azor-ahai"</pre>
 <div class="wrap">
 <div class="warn">
 <h3>Disable every other Long Night mod</h3>
-<p><strong>AGOT: The Long Night</strong> and <strong>The Long Night+</strong> must be <strong>unchecked in your playset</strong>. Sorting them below this one is not enough; they have to be <strong>disabled</strong>. This mod is a fork of both and ships files at the same paths, so either one loaded anywhere overrides it with older code and brings back the see-through dragon bug.</p>
-<p>If you installed those manually too, the surest fix is to delete their folders and their <code>.mod</code> files outright.</p>
+<p><strong>AGOT: The Long Night</strong> and <strong>The Long Night+</strong> must be <strong>unchecked in your playset</strong>. Placing them lower in the list is not enough. This mod is a fork of both and has files at the same paths, so either one, loaded anywhere, replaces its code with older code and brings back the see-through dragon bug.</p>
+<p>If you installed those two by hand, the surest fix is to delete their folders and their <code>.mod</code> files.</p>
 </div>
 </div>
 </section>
 
-<section class="tight" id="what-the-mod-does">
+<section class="tight" id="troubleshooting">
 <div class="wrap section-head">
 <span class="eyebrow">When it goes wrong</span>
 <h2>Troubleshooting</h2>
 </div>
 <div class="wrap twocol">
 <div class="panel yes">
-<h3>"Descriptor file error"</h3>
+<h3>The launcher shows "Descriptor file error"</h3>
 <ul>
-<li>The <code>path=</code> line is wrong. It's the cause almost every time.</li>
-<li>Use <strong>forward slashes</strong>, never backslashes, even on Windows.</li>
-<li>The path must match your folder name exactly, including case.</li>
-<li>If the relative path won't take, use the full one instead: <code>path="C:/Users/YourName/Documents/Paradox Interactive/Crusader Kings III/mod/the-long-night-azor-ahai"</code></li>
+<li>The <code>path=</code> line in the file you made is wrong. This is the cause nearly every time.</li>
+<li>Write the path with <strong>forward slashes</strong>, on Windows too.</li>
+<li>The folder name in the path must match the folder exactly: <code>the-long-night-azor-ahai</code>, with hyphens and in lower case.</li>
+<li>If the relative path fails, write the full one: <code>path="C:/Users/YourName/Documents/Paradox Interactive/Crusader Kings III/mod/the-long-night-azor-ahai"</code></li>
 </ul>
 </div>
 <div class="panel">
-<h3>It doesn't appear at all</h3>
+<h3>The Long Night is missing from the mod list</h3>
 <ul>
-<li>Check the file is <code>.mod</code>, not <code>.mod.txt</code>.</li>
-<li>Check it's in the <code>mod</code> folder itself, not inside the mod's own folder.</li>
-<li>Check you removed the <code>remote_file_id</code> line. With it left in, the launcher may look for a Workshop copy instead of yours.</li>
-<li>Restart the launcher fully; it scans on start.</li>
-<li>Confirm the folder itself contains <code>common</code> and <code>events</code>, not another folder that contains them.</li>
+<li>You may not have made the <code>.mod</code> file yet. The built zip does not include one, and step 3 creates it.</li>
+<li>The file must end in <code>.mod</code>, not <code>.mod.txt</code>.</li>
+<li>The file belongs in the <code>mod</code> directory, beside the folder. The <code>descriptor.mod</code> inside the folder does not count.</li>
+<li>If your <code>.mod</code> file came from a Source code archive, check that it has no <code>remote_file_id</code> line.</li>
+<li>Close the launcher completely and open it again. It reads the mod directory when it starts.</li>
 </ul>
 </div>
 </div>
 <div class="wrap" style="max-width:820px;margin-top:18px">
-<p class="srcnote" style="margin-top:0">If you're still stuck, the <a href="https://discord.gg/PTJzPQbqG7">Long Night Discord</a> is the fastest place to get it sorted; manual-install questions get answered there daily.</p>
+<p class="srcnote" style="margin-top:0">Still stuck? Ask in the <a href="https://discord.gg/PTJzPQbqG7">Long Night Discord</a>. Manual-install questions are answered there daily.</p>
 </div>
 </section>
 
 <section id="manual-install-faq">
 <div class="wrap section-head">
 <span class="eyebrow">Common questions</span>
-<h2>Manual install FAQ</h2>
+<h2>Long Night manual install FAQ</h2>
 </div>
 <div class="wrap faq">
 <details><summary>Do I still need A Game of Thrones?</summary>
-<p>Yes, always. This is a submod: it adds the Long Night endgame to AGOT rather than replacing it. If you're not on Steam you'll need to install AGOT manually as well, the same way, and load it above this mod.</p></details>
-<details><summary>Will it update itself?</summary>
-<p>No. A manual install is a snapshot of one version. When I push an update you'll want to delete the old mod folder, unzip the new one in its place, and change the <code>version=</code> line in your <code>.mod</code> file to match. Watching the repository or joining the <a href="https://discord.gg/PTJzPQbqG7">Discord</a> is the easiest way to know when that happens.</p></details>
-<details><summary>Is this the same build as the Workshop version?</summary>
-<p>It's the same source the Workshop build is cut from, and the repository is where updates land first. The one thing worth doing is checking the version number in the Paradox launcher against the version on the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780269495">Workshop page</a>. That matters in multiplayer, where everyone has to be on the same version or the game refuses to start.</p></details>
-<details><summary>Which file do I take on the releases page?</summary>
-<p>The one named <code>AGOT-The-Long-Night-and-Azor-Ahai-</code> followed by the version number. That's the built archive, around 25 MB and only the mod. The two <strong>Source code</strong> entries underneath are the entire repository including development files; they work, but they're a far bigger download for the same mod.</p></details>
-<details><summary>Can I use it with an existing save?</summary>
-<p>Yes, it's mid-save safe to add and to update. The one caveat is that CK3 bakes game rules in when a save is created, so an existing campaign keeps whatever rules it started with.</p></details>
-<details><summary>Where's the source?</summary>
-<p>The <a href="https://github.com/Dlonem/CK3TheLongNightAzorAhai">repository is public</a>, so you can read every file, open an issue, or fork it. It's built on the work of others and it seemed only right to pass that along the same way.</p></details>
-<details><summary>Does the mod work on Mac and Linux?</summary>
-<p>It's script and assets rather than compiled code, so yes. Only the folder location differs, and both paths are in step 2.</p></details>
+<p>Yes, always. The Long Night &amp; Azor Ahai is a submod. It adds the Long Night endgame to A Game of Thrones and does not replace it. Without Steam, install AGOT by hand in the same way and load it above this mod.</p></details>
+<details><summary>Which file do I download from the releases page?</summary>
+<p>The one named <code>AGOT-The-Long-Night-and-Azor-Ahai-</code> followed by the version number. It is the built zip, about 25 MB, with only the mod inside. The two <strong>Source code</strong> entries under it hold the whole repository with its development files. They work, but they are a far larger download.</p></details>
+<details><summary>Which version of CK3 does it need?</summary>
+<p>CK3 1.19.0.6, because A Game of Thrones is still built for that version (checked 17 November 2026). The mod help page explains <a href="/ck3-mod-help/#staying-on-an-older-version">how to stay on 1.19</a>.</p></details>
+<details><summary>Is the manual download the same build as the Workshop version?</summary>
+<p>It comes from the same source, and the repository receives updates first. Compare the version shown in the Paradox launcher with the version on the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780269495">Workshop page</a>. This matters most in multiplayer, where every player needs the same version or the game will not start.</p></details>
+<details><summary>Will a manual install update itself?</summary>
+<p>No. You keep the version you downloaded. When I publish an update, delete the old <code>the-long-night-azor-ahai</code> folder, unzip the new one in its place, and change the <code>version=</code> line in your <code>.mod</code> file to match. Watch the repository or join the <a href="https://discord.gg/PTJzPQbqG7">Discord</a> to hear about updates.</p></details>
+<details><summary>Can I add it to a save I already started?</summary>
+<p>Yes. The mod is safe to add or update in the middle of a campaign. One limit applies: CK3 fixes the game rules when a save is created, so an existing campaign keeps the rules it began with.</p></details>
+<details><summary>Does it work on Mac and Linux?</summary>
+<p>Yes. The mod is script and art, with no compiled code. Only the mod directory moves, and step 2 lists all three locations.</p></details>
+<details><summary>Where is the source code?</summary>
+<p>The <a href="https://github.com/Dlonem/CK3TheLongNightAzorAhai">repository is public</a>. You can read every file, open an issue or fork it. This mod is itself a fork of other people's work, so its files stay open too.</p></details>
 </div>
 <div class="wrap srcnote">
 <p><strong>Standing on other people's work.</strong> This mod is a fork built on <strong>Freeholder</strong>'s original Long Night, <strong>Tehaen</strong>'s 1.19 update, and <strong>Wepo94</strong>'s The Long Night+, and on the AGOT team's total conversion underneath all of it. If you enjoy this, that's where it started.</p>
 </div>
 </section>
 
-<section class="tight">
+<section class="tight" id="what-the-mod-does">
 <div class="wrap section-head">
 <span class="eyebrow">While you're here</span>
-<h2>What the mod does</h2>
-<p>If you landed here for the download and haven't seen it, <a href="/mods/the-long-night/">the full breakdown is worth a look</a>: the wights with their own realms, the playable Night's Watch, the Azor Ahai prophecy, and a riddle at the bottom for anyone who reads to the end.</p>
-<p style="margin-top:12px">If you run <a href="/mods/supernatural/">Supernatural</a> as well, it has <a href="/mods/supernatural/download/">its own manual install guide</a> now, and the compatibility patch still goes last.</p>
+<h2>What The Long Night adds</h2>
+<p>New to the mod? <a href="/mods/the-long-night/">The Long Night page</a> covers the wights and their realms, the playable Night's Watch, the Azor Ahai prophecy, and a riddle at the bottom for anyone who reads to the end.</p>
+<p style="margin-top:12px"><a href="/mods/supernatural/">Supernatural</a> has <a href="/mods/supernatural/download/">its own manual install guide</a>. If you run both, the Compatibility Patch goes last.</p>
 </div>
 </section>
 
@@ -355,6 +469,6 @@ document.querySelectorAll('.codewrap .copy').forEach(function(b){
     });
   });
 });</script>
-<script src="/js/site.js?v=22" defer></script>
+<script src="/js/site.js?v=23" defer></script>
 </body>
 </html>

@@ -1691,3 +1691,26 @@ code{
 .wf-more{margin:14px 0 0;font-weight:600}
 /* an App Store link for an app Apple has unlisted (live.js, pass L): greyed out, not a link */
 a.store-off,.nav .nav-menu .nm-x a.store-off{opacity:.5;filter:grayscale(1);pointer-events:none;text-decoration:none;box-shadow:none}
+
+/* ---- section link button (js/site.js adds it after a section's heading) ---- */
+.hlink{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  position:relative;margin:0 0 0 .35em;padding:5px;border:0;border-radius:8px;background:none;
+  color:inherit;cursor:pointer;opacity:.4;line-height:0;transition:opacity .15s,background .15s}
+.hlink:hover,.hlink:focus-visible{opacity:1;background:rgba(127,127,160,.16)}
+.hlink:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (hover:hover) and (min-width:700px){
+  .hlink{opacity:0;width:0;padding:5px 0;margin-left:0;overflow:visible}
+  .hlink svg{position:relative;left:16px;flex:none}
+  h2:hover>.hlink,h3:hover>.hlink,.hlink:focus-visible{opacity:.6}
+  .hlink:hover{opacity:1;background:none}
+}
+a.anc[data-hl]{position:relative}
+@media (hover:none){ .art h2 a.anc[data-hl],.art h3 a.anc[data-hl]{opacity:.55} }
+.hlink[data-done]::after,a.anc[data-done]::after{content:attr(data-done);position:absolute;left:50%;bottom:calc(100% + 6px);
+  transform:translateX(-50%);white-space:nowrap;padding:5px 9px;border-radius:8px;
+  background:#1A0F42;color:#fff;font:600 12px/1.2 'Sora',system-ui,sans-serif;letter-spacing:0;text-transform:none;
+  box-shadow:0 6px 16px rgba(26,15,66,.25);z-index:5}
+@media (hover:hover) and (min-width:700px){ .hlink[data-done]::after{left:calc(50% + 25px)} }
+.hlink[data-done],.art h2 a.anc[data-done],.art h3 a.anc[data-done]{opacity:1}
+@media (hover:hover) and (min-width:700px){ .hlink[data-done]{opacity:1} }
+@media print{ .hlink{display:none} }

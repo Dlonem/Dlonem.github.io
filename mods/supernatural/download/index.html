@@ -1,48 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=35"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=36"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
 <title>Download Supernatural — CK3 mod without Steam</title>
-<meta name="description" content="Download the Supernatural mod for Crusader Kings III without the Steam Workshop and install it by hand. Full step-by-step guide for GOG, Epic and Game Pass copies, including the .mod file and load order.">
+<meta name="description" content="Install the Supernatural mod for Crusader Kings III without Steam. Download it from GitHub, move the folder and the .mod file, replace the .mod contents and set the load order. For GOG, Epic and Game Pass.">
 <meta name="theme-color" content="#1A0F42">
 <link rel="canonical" href="https://dlonem.com/mods/supernatural/download/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dlonem">
 <meta property="og:url" content="https://dlonem.com/mods/supernatural/download/">
 <meta property="og:title" content="Download Supernatural without Steam">
-<meta property="og:description" content="Manual install for CK3 copies that aren't on Steam: download, folder, .mod file, load order, and what to do when it doesn't show up.">
+<meta property="og:description" content="Supernatural for CK3 copies that aren't on Steam: the GitHub download, the two items to move, the .mod file to replace, and the load order.">
 <meta property="og:image" content="https://dlonem.com/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@officialdlonem">
 <meta name="twitter:title" content="Download Supernatural without Steam">
-<meta name="twitter:description" content="Manual install for CK3 copies that aren't on Steam: download, folder, .mod file, load order, and what to do when it doesn't show up.">
+<meta name="twitter:description" content="Supernatural for CK3 copies that aren't on Steam: the GitHub download, the two items to move, the .mod file to replace, and the load order.">
 <meta name="twitter:image" content="https://dlonem.com/assets/img/og-card.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"BreadcrumbList","itemListElement":[
- {"@type":"ListItem","position":1,"name":"Home","item":"https://dlonem.com/"},
- {"@type":"ListItem","position":2,"name":"Mods","item":"https://dlonem.com/mods/"},
- {"@type":"ListItem","position":3,"name":"Supernatural","item":"https://dlonem.com/mods/supernatural/"},
- {"@type":"ListItem","position":4,"name":"Download","item":"https://dlonem.com/mods/supernatural/download/"}]},
-{"@type":"HowTo","name":"Install the Supernatural mod for Crusader Kings III without Steam",
- "description":"Manual installation of the Supernatural mod for copies of Crusader Kings III that are not on Steam.",
- "totalTime":"PT10M",
- "step":[
-  {"@type":"HowToStep","name":"Download and unzip","text":"Download Source code (zip) from the newest GitHub release and unzip it. It holds one folder named after the version; open that folder. Inside are the two items you need side by side: a folder named supernatural_mod containing common, events, gfx, gui, history, localization and music, and a separate supernatural_mod.mod text file."},
-  {"@type":"HowToStep","name":"Move both into the mod directory","text":"Move the supernatural_mod folder and the supernatural_mod.mod file together into your Crusader Kings III mod directory, which on Windows is Documents/Paradox Interactive/Crusader Kings III/mod. The .mod file sits beside the folder, not inside it."},
-  {"@type":"HowToStep","name":"Replace the .mod file","text":"The supernatural_mod.mod file that ships in the download contains an absolute path from the machine it was built on, so it will not work on yours. Open it in a text editor and replace its entire contents with the version given on this page, which uses a relative path and no remote file id."},
-  {"@type":"HowToStep","name":"Enable it in the launcher","text":"Open the Paradox launcher, add Supernatural to a playset, and place it after any other mods it needs to override. If you also run The Long Night and Azor Ahai, the compatibility patch goes last."}]},
-{"@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"Can I play the Supernatural mod without Steam?",
-  "acceptedAnswer":{"@type":"Answer","text":"Yes. The mod is plain files and works on any copy of Crusader Kings III, including GOG, Epic and Game Pass. You download the archive and move both the supernatural_mod folder and the supernatural_mod.mod file into your CK3 mod directory, then replace the contents of the .mod file so the path points at your own machine."}},
- {"@type":"Question","name":"Why does my manually installed mod not appear in the launcher?",
-  "acceptedAnswer":{"@type":"Answer","text":"Almost always the path line in the .mod file. The file that ships in the download points at the folder on the machine the mod was built on, so it has to be replaced. Use forward slashes rather than backslashes, and make sure it points at the folder you created."}},
- {"@type":"Question","name":"Do manually installed mods update automatically?",
-  "acceptedAnswer":{"@type":"Answer","text":"No. A manual install is a snapshot. When a new version is released you delete the old mod folder, unzip the new one in its place and update the version number in your .mod file."}},
- {"@type":"Question","name":"Does the Supernatural mod need any other mods?",
-  "acceptedAnswer":{"@type":"Answer","text":"No. Supernatural is a base-game overhaul and runs on Crusader Kings III on its own. It is only when you combine it with AGOT and The Long Night and Azor Ahai that you also need the compatibility patch, loaded last."}}]}
-]}</script>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dlonem.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mods",
+     "item": "https://dlonem.com/mods/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Supernatural",
+     "item": "https://dlonem.com/mods/supernatural/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Download",
+     "item": "https://dlonem.com/mods/supernatural/download/"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "Install the Supernatural mod for Crusader Kings III without Steam",
+   "description": "Manual installation of the Supernatural mod for copies of Crusader Kings III that are not on Steam, such as GOG, Epic and Game Pass.",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "name": "Download and unzip",
+     "text": "Download Source code (zip) from the newest GitHub release and unzip it. The zip holds one folder named after the release. Open that folder. Inside are the two items the game needs, side by side: a folder named supernatural_mod and a text file named supernatural_mod.mod."
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Move both into the mod directory",
+     "text": "Move the supernatural_mod folder and the supernatural_mod.mod file into your Crusader Kings III mod directory, which on Windows is Documents/Paradox Interactive/Crusader Kings III/mod. The file sits beside the folder, not inside it."
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Replace the contents of supernatural_mod.mod",
+     "text": "The supernatural_mod.mod file in the download still points at a folder on the computer the mod was built on. Open it in a plain text editor, delete everything in it and paste in the version given on this page, which uses a relative path and has no remote_file_id line."
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Add Supernatural to a playset",
+     "text": "Open the Paradox launcher, find Supernatural under All installed mods and add it to a playset. It needs no other mod above it. If you also play The Long Night & Azor Ahai, the Compatibility Patch goes last."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Supernatural need any other mods?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Supernatural overhauls the base game and runs on Crusader Kings III by itself, with no total conversion underneath. You need one extra piece only when you combine it with A Game of Thrones and The Long Night: the Compatibility Patch, loaded last."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the manual copy need its .mod file replaced when the Workshop copy does not?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Workshop writes that file for you and points it at the place where Steam stored the mod. A manual download has no such step, so it arrives with the path from the computer the mod was built on, which is mine. Step 3 swaps in a relative path that is right on every computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which release do I take for an older version of CK3?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For CK3 1.19, take v2.35a. For CK3 1.20, take v2.40. The newest release is built for CK3 1.21."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will a manual install update itself?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. You have the version you downloaded and nothing newer. For each new release, delete the old supernatural_mod folder, unzip the new one in its place, and change the version= line in supernatural_mod.mod to match. Watch the repository or join the Discord to hear about releases."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I add Supernatural to a save I already started?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I recommend a new campaign. Supernatural adds traits, lifestyles and characters that a save in progress was not built to hold, and I cannot promise it will load cleanly. If you try it anyway, copy the save file somewhere safe first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Supernatural work on Mac and Linux?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The mod is script and art, with no compiled code. Only the mod directory is in a different place, and step 2 lists all three."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is the source code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The repository is public. You can read every file, open an issue or fork it. Supernatural grew out of other people's mods, so its own files are open in the same way."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "May I share the mod on my own Discord or host a copy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, that is why it is public. Please link back to this page or to the repository, so people find the current version and not an old one."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
 /* ---- Supernatural download: crimson on the shared download-page layout ---- */
 .spn{--accent:#C42B3D;--accent-soft:#F2A9B4;--accent-ink:#A3223B;
@@ -168,17 +276,17 @@
 <span class="spark s2" style="top:62%;left:84%"></span>
 <div class="wrap">
 <span class="eyebrow">Manual install</span>
-<h1>Download without Steam</h1>
-<p class="lede">Supernatural is plain files, so it runs on any copy of Crusader Kings III: GOG, Epic, Game Pass, wherever you bought it. It takes about ten minutes by hand, and this page walks the whole thing.</p>
+<h1>Download Supernatural without Steam</h1>
+<p class="lede">Supernatural runs on any copy of Crusader Kings III, including GOG, Epic and Game Pass. This page covers the manual install from start to finish: the download, the two items that go in your mod folder, the one file you have to replace, and the load order. Allow about ten minutes.</p>
 </div>
 </div>
 
-<section class="tight" id="installing-it-by-hand">
+<section class="tight" id="on-steam">
 <div class="wrap">
 <p class="crumbs"><a href="/">Home</a> › <a href="/mods/">Mods</a> › <a href="/mods/supernatural/">Supernatural</a> › Download</p>
 <div class="first">
-<h3>If your CK3 is on Steam, use the Workshop instead</h3>
-<p>It's one click, it keeps itself current, and it handles the load order for you. Nothing on this page is better; it exists for people who can't use the Workshop at all.</p>
+<h3>On Steam? Subscribe on the Workshop instead</h3>
+<p>The Workshop copy installs with one click, updates itself and needs no file editing. This page is for copies of the game that cannot reach the Workshop.</p>
 <p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2856525601"><strong>Subscribe on the Steam Workshop →</strong></a></p>
 </div>
 </div>
@@ -187,8 +295,8 @@
 <section id="get-the-files">
 <div class="wrap section-head">
 <span class="eyebrow">Step zero</span>
-<h2>Get the files</h2>
-<p>The mod is open source. The repository is the download, with no mirror, no shortener and no waiting.</p>
+<h2>Get Supernatural from GitHub</h2>
+<p>Every release is published on the mod's public GitHub repository. There is no mirror site and no link shortener in between.</p>
 </div>
 <div class="wrap" style="text-align:center">
 <div class="btn-row" style="justify-content:center">
@@ -197,44 +305,43 @@
 <a class="btn" href="https://github.com/Dlonem/CK3SupernaturalMod">Browse the source</a>
 </div>
 <div class="dlmeta"><span>current release on GitHub</span><span>CK3 1.21</span><span>no other mods required</span><span>free, forever</span></div>
-<p class="srcnote" style="text-align:center">On the newest release, take <strong>Source code (zip)</strong> under Assets. The <code>.tar.gz</code> is the same files in a wrapper Windows can't open on its own, so stick with the zip.</p>
+<p class="srcnote" style="text-align:center">On the newest release, open Assets and take <strong>Source code (zip)</strong>. The <code>.tar.gz</code> holds the same files in a format Windows cannot open on its own.</p>
 <p class="srcnote" style="text-align:center;margin-top:10px"><strong>Still on CK3 1.19?</strong> Take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.35a">v2.35a</a>, the last version built for 1.19. That is the one to use with A Game of Thrones until AGOT is updated. <strong>Still on CK3 1.20?</strong> Take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.40">v2.40</a>.</p>
-<p class="srcnote" style="text-align:center;margin-top:10px"><strong>Fair warning about the size.</strong> Supernatural is a large mod. The art alone is a few hundred megabytes, so expect a download in that range rather than a quick one. That is the mod itself, not padding, and it is the same weight the Workshop copy takes up on your disk.</p>
+<p class="srcnote" style="text-align:center;margin-top:10px"><strong>Expect a large download.</strong> The art alone is a few hundred megabytes. That is the mod's real size, and the Workshop copy takes up the same space on your disk.</p>
 </div>
 </section>
 
-<section class="tight" id="troubleshooting">
+<section class="tight" id="installing-it-by-hand">
 <div class="wrap section-head">
-<span class="eyebrow">Ten minutes</span>
-<h2>Installing it by hand</h2>
+<span class="eyebrow">About ten minutes</span>
+<h2>Install Supernatural by hand</h2>
 </div>
 <div class="wrap">
 <ol class="steps">
 
 <li>
-<h3>Unzip it</h3>
-<p>The archive holds one folder named after the version, something like <code>CK3SupernaturalMod-2.43</code>. <strong>Open it.</strong> That outer folder is only packaging and is not what goes into your game.</p>
-<p>Inside are the two things you need, sitting side by side:</p>
+<h3>Unzip the download and open the outer folder</h3>
+<p>The zip holds one folder named after the release, for example <code>CK3SupernaturalMod-2.43</code>. That folder is only packaging. <strong>Open it</strong>, and you will find the two items the game needs, side by side:</p>
 <ul>
 <li><code>supernatural_mod</code>: the mod folder, containing <code>common</code>, <code>events</code>, <code>gfx</code>, <code>gui</code>, <code>history</code>, <code>localization</code>, <code>music</code> and <code>descriptor.mod</code></li>
 <li><code>supernatural_mod.mod</code>: a small text file the launcher reads</li>
 </ul>
-<p>You need <strong>both</strong>. A handful of <code>.txt</code> changelogs and <code>.py</code> helper scripts sit inside the mod folder as well. They're leftovers from building it; the game ignores them, and you can leave them exactly where they are.</p>
+<p>Take <strong>both</strong>. The mod folder also holds a few <code>.txt</code> changelogs and <code>.py</code> helper scripts left over from building the mod. The game ignores them, so leave them where they are.</p>
 </li>
 
 <li>
-<h3>Move both into your CK3 mod directory</h3>
-<p>The folder and the <code>.mod</code> file go here together, and the <code>.mod</code> file sits <strong>next to</strong> the folder, never inside it:</p>
+<h3>Move the folder and the file into your CK3 mod directory</h3>
+<p>Put <code>supernatural_mod</code> and <code>supernatural_mod.mod</code> into the same directory. The file sits <strong>beside</strong> the folder, not inside it:</p>
 <span class="path"><b>Windows</b> &nbsp; Documents\Paradox Interactive\Crusader Kings III\mod\</span>
 <span class="path"><b>macOS</b> &nbsp;&nbsp;&nbsp; ~/Documents/Paradox Interactive/Crusader Kings III/mod/</span>
 <span class="path"><b>Linux</b> &nbsp;&nbsp;&nbsp; ~/.local/share/Paradox Interactive/Crusader Kings III/mod/</span>
-<p>If there's no <code>mod</code> folder there yet, launch CK3 once and close it, or create the folder yourself.</p>
+<p>If there is no <code>mod</code> folder yet, start CK3 once and close it, or create the folder yourself.</p>
 </li>
 
 <li class="must">
-<h3>Replace the .mod file (don't skip this one)</h3>
-<p>This is the step that decides whether any of the rest works, and it is <strong>not optional</strong>. The <code>supernatural_mod.mod</code> file inside the download was written on my computer, and it still carries the folder path from my computer. On your machine that path doesn't exist, so the launcher reports a descriptor error and the mod never shows up.</p>
-<p>Open <code>supernatural_mod.mod</code> in any plain text editor (Notepad is fine), select everything, delete it, and paste this in its place:</p>
+<h3>Replace the contents of supernatural_mod.mod</h3>
+<p><strong>Do not skip this step.</strong> The <code>supernatural_mod.mod</code> in the download was written on my computer and still points at a folder on my computer. That folder does not exist on yours, so the launcher shows a descriptor error and Supernatural never appears in the list.</p>
+<p>Open the file in a plain text editor such as Notepad, delete everything in it, and paste this in:</p>
 <div class="codewrap">
 <button class="copy" type="button" data-copy="mod-descriptor">copy</button>
 <pre id="mod-descriptor">version="2.43"
@@ -249,21 +356,14 @@ name="Supernatural"
 supported_version="1.21.*"
 path="mod/supernatural_mod"</pre>
 </div>
-<p>Two things changed, and both matter. <code>path=</code> is now <strong>relative</strong>: it says "the <code>supernatural_mod</code> folder inside <code>mod</code>", which is true on every machine. And the <code>remote_file_id</code> line is <strong>gone</strong>: that line tells the launcher "this is a Steam Workshop item", which is exactly what your copy isn't, and leaving it in is a good way to have the launcher ignore your folder or replace it.</p>
-<p>Make sure your editor saves it as <code>supernatural_mod.mod</code> and not <code>supernatural_mod.mod.txt</code>. On Windows you may need to turn on file extensions to see the difference.</p>
+<p>This version differs from the shipped file in two ways. The <code>path=</code> line is <strong>relative</strong>: it points at the <code>supernatural_mod</code> folder inside <code>mod</code>, which is correct on any computer. The <code>remote_file_id</code> line is <strong>removed</strong>. That line marks a mod as a Steam Workshop item, and with it left in, the launcher may ignore your folder or replace it.</p>
+<p>Save the file as <code>supernatural_mod.mod</code>, not <code>supernatural_mod.mod.txt</code>. On Windows you may need to turn on file extensions to see which one you have.</p>
 </li>
 
 <li>
-<h3>Enable it and set the load order</h3>
-<p>Open the Paradox launcher, go to <strong>All installed mods</strong>, and Supernatural should be listed. Add it to a playset. On its own it needs nothing above it, because it's a base-game overhaul rather than a submod.</p>
-<p>If you're also running <a href="/mods/the-long-night/">The Long Night &amp; Azor Ahai</a>, the order matters and the patch goes last:</p>
-<ul>
-<li><strong>A Game of Thrones</strong> (required by The Long Night)</li>
-<li>AGOT submods: AGOT+, Valyrian Steel, Submod Core, Nobility…</li>
-<li><strong>AGOT: The Long Night &amp; Azor Ahai</strong></li>
-<li><strong>Supernatural</strong> <em>(this mod)</em></li>
-<li>The <strong>Compatibility Patch</strong>, always last</li>
-</ul>
+<h3>Add Supernatural to a playset</h3>
+<p>Open the Paradox launcher and go to <strong>All installed mods</strong>. Supernatural should be in the list. Add it to a playset. It is an overhaul of the base game, not a submod, so it needs no other mod above it.</p>
+<p>The order only matters if you also play <a href="/mods/the-long-night/">The Long Night &amp; Azor Ahai</a>. The next section covers that setup.</p>
 </li>
 
 </ol>
@@ -273,13 +373,13 @@ path="mod/supernatural_mod"</pre>
 <div class="adslot" data-ad="article"></div>
 <section id="two-mods-one-campaign">
 <div class="wrap section-head">
-<span class="eyebrow">Running it with The Long Night</span>
+<span class="eyebrow">With The Long Night</span>
 <h2>Two mods, one campaign</h2>
-<p>Supernatural and The Long Night both rewrite some of the same base-game files, and whichever loads second overwrites the other's version without any warning. The compatibility patch exists to settle that, and it only works from the very bottom of the list.</p>
+<p>Supernatural and The Long Night both change some of the same base-game files. The mod that loads second overwrites the other's version, and the game gives no warning. The Compatibility Patch merges the two, and it only works as the last mod in the list.</p>
 </div>
 <div class="wrap">
 <ol class="load">
-<li>A Game of Thrones</li>
+<li>A Game of Thrones <em>(required by The Long Night)</em></li>
 <li>AGOT submods: AGOT+, Valyrian Steel, Submod Core, Nobility…</li>
 <li><strong>AGOT: The Long Night &amp; Azor Ahai</strong></li>
 <li class="here"><strong>Supernatural</strong> <em>(this one)</em></li>
@@ -289,57 +389,59 @@ path="mod/supernatural_mod"</pre>
 </div>
 </section>
 
-<section class="tight" id="what-the-mod-does">
+<section class="tight" id="troubleshooting">
 <div class="wrap section-head">
 <span class="eyebrow">When it goes wrong</span>
 <h2>Troubleshooting</h2>
 </div>
 <div class="wrap twocol">
 <div class="panel yes">
-<h3>"Descriptor file error"</h3>
+<h3>The launcher shows "Descriptor file error"</h3>
 <ul>
-<li>You skipped step 3, or the <code>path=</code> line is still wrong. It's the cause almost every time.</li>
-<li>Use <strong>forward slashes</strong>, never backslashes, even on Windows.</li>
-<li>The path must match your folder name exactly, including case: <code>supernatural_mod</code>.</li>
-<li>If the relative path still won't take, use the full one instead: <code>path="C:/Users/YourName/Documents/Paradox Interactive/Crusader Kings III/mod/supernatural_mod"</code>, with <em>your</em> Windows username.</li>
+<li>The <code>path=</code> line is wrong, or step 3 was skipped. This is the cause nearly every time.</li>
+<li>Write the path with <strong>forward slashes</strong>, on Windows too.</li>
+<li>The folder name in the path must be <code>supernatural_mod</code>, in lower case, exactly as the folder is named.</li>
+<li>If the relative path still fails, write the full one with <em>your</em> Windows username: <code>path="C:/Users/YourName/Documents/Paradox Interactive/Crusader Kings III/mod/supernatural_mod"</code></li>
 </ul>
 </div>
 <div class="panel">
-<h3>It doesn't appear at all</h3>
+<h3>Supernatural is missing from the mod list</h3>
 <ul>
-<li>Check the file is <code>.mod</code>, not <code>.mod.txt</code>.</li>
-<li>Check it's in the <code>mod</code> folder itself, not inside the mod's own folder.</li>
-<li>Check you removed the <code>remote_file_id</code> line. With it left in, the launcher may look for a Workshop copy instead of yours.</li>
-<li>Restart the launcher fully; it scans on start.</li>
-<li>Confirm <code>supernatural_mod</code> itself contains <code>common</code> and <code>events</code>, not another folder that contains them.</li>
+<li>The file must end in <code>.mod</code>. A file named <code>supernatural_mod.mod.txt</code> is not read.</li>
+<li>The file belongs in the <code>mod</code> directory, beside the <code>supernatural_mod</code> folder, not inside it.</li>
+<li>The <code>remote_file_id</code> line must be gone. With it in place, the launcher may look for a Workshop copy.</li>
+<li>Open <code>supernatural_mod</code>. You should see <code>common</code> and <code>events</code> straight away. If you see another folder first, you moved the packaging folder from step 1.</li>
+<li>Close the launcher completely and open it again. It reads the mod directory when it starts.</li>
 </ul>
 </div>
 </div>
 <div class="wrap" style="max-width:820px;margin-top:18px">
-<p class="srcnote" style="margin-top:0">If you're still stuck, the <a href="https://discord.gg/Efvd2B97xx">Supernatural Discord</a> is the fastest place to get it sorted; manual-install questions get answered there.</p>
+<p class="srcnote" style="margin-top:0">Still stuck? Ask in the <a href="https://discord.gg/Efvd2B97xx">Supernatural Discord</a>. Manual-install questions get answered there.</p>
 </div>
 </section>
 
 <section id="manual-install-faq">
 <div class="wrap section-head">
 <span class="eyebrow">Common questions</span>
-<h2>Manual install FAQ</h2>
+<h2>Supernatural manual install FAQ</h2>
 </div>
 <div class="wrap faq">
-<details><summary>Do I need any other mods for this?</summary>
-<p>No. Supernatural is a base-game overhaul: it runs on Crusader Kings III on its own, with no total conversion underneath it. You only need extra pieces if you're combining it with AGOT and The Long Night, and then it's the compatibility patch, loaded last.</p></details>
-<details><summary>Why do I have to edit the .mod file when the Workshop version just works?</summary>
-<p>Because the Workshop writes that file for you, pointing at wherever Steam put the mod on your machine. A manual copy doesn't get that, so it ships with the path from the machine it was built on, which is mine. Step 3 replaces it with a relative path that's correct everywhere. It's one paste, and it's the difference between the mod loading and the launcher reporting an error.</p></details>
-<details><summary>Will it update itself?</summary>
-<p>No. A manual install is a snapshot of one version. When a new one goes out you'll want to delete the old <code>supernatural_mod</code> folder, unzip the new one in its place, and change the <code>version=</code> line in your <code>.mod</code> file to match. Watching the repository or joining the <a href="https://discord.gg/Efvd2B97xx">Discord</a> is the easiest way to know when that happens.</p></details>
-<details><summary>Can I use it with an existing save?</summary>
-<p>Adding an overhaul this size to a campaign already in progress isn't something I'd promise will go cleanly. Supernatural adds traits, lifestyles and characters that a running save was never built expecting. Starting a fresh campaign is the version of this I can stand behind. If you want to try it mid-save anyway, copy your save file somewhere safe first.</p></details>
-<details><summary>Does it work on Mac and Linux?</summary>
-<p>It's script and assets rather than compiled code, so yes. Only the folder location differs, and both paths are in step 2.</p></details>
-<details><summary>Where's the source?</summary>
-<p>The <a href="https://github.com/Dlonem/CK3SupernaturalMod">repository is public</a>, so you can read every file, open an issue, or fork it. Supernatural was built on other people's work and it seemed only right to pass that along the same way.</p></details>
-<details><summary>Can I put this on my own Discord or mirror it somewhere?</summary>
-<p>Please do; that's why it's public. Linking back to this page or the repository is appreciated, mostly so people end up on a version that's current rather than one frozen in 2023.</p></details>
+<details><summary>Does Supernatural need any other mods?</summary>
+<p>No. Supernatural overhauls the base game and runs on Crusader Kings III by itself, with no total conversion underneath. You need one extra piece only when you combine it with A Game of Thrones and The Long Night: the Compatibility Patch, loaded last.</p></details>
+<details><summary>Why does the manual copy need its .mod file replaced when the Workshop copy does not?</summary>
+<p>The Workshop writes that file for you and points it at the place where Steam stored the mod. A manual download has no such step, so it arrives with the path from the computer the mod was built on, which is mine. Step 3 swaps in a relative path that is right on every computer.</p></details>
+<details><summary>Which release do I take for an older version of CK3?</summary>
+<p>For CK3 1.19, take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.35a">v2.35a</a>. For CK3 1.20, take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.40">v2.40</a>. The newest release is built for CK3 1.21.</p></details>
+<details><summary>Will a manual install update itself?</summary>
+<p>No. You have the version you downloaded and nothing newer. For each new release, delete the old <code>supernatural_mod</code> folder, unzip the new one in its place, and change the <code>version=</code> line in <code>supernatural_mod.mod</code> to match. Watch the repository or join the <a href="https://discord.gg/Efvd2B97xx">Discord</a> to hear about releases.</p></details>
+<details><summary>Can I add Supernatural to a save I already started?</summary>
+<p>I recommend a new campaign. Supernatural adds traits, lifestyles and characters that a save in progress was not built to hold, and I cannot promise it will load cleanly. If you try it anyway, copy the save file somewhere safe first.</p></details>
+<details><summary>Does Supernatural work on Mac and Linux?</summary>
+<p>Yes. The mod is script and art, with no compiled code. Only the mod directory is in a different place, and step 2 lists all three.</p></details>
+<details><summary>Where is the source code?</summary>
+<p>The <a href="https://github.com/Dlonem/CK3SupernaturalMod">repository is public</a>. You can read every file, open an issue or fork it. Supernatural grew out of other people's mods, so its own files are open in the same way.</p></details>
+<details><summary>May I share the mod on my own Discord or host a copy?</summary>
+<p>Yes, that is why it is public. Please link back to this page or to the repository, so people find the current version and not an old one.</p></details>
 </div>
 <div class="wrap srcnote">
 <p><strong>Standing on other people's work.</strong> Supernatural leans on Rycie's Witchcraft mod, Nope's V&amp;L mod, the Modjam Team's Witches &amp; Alchemists potion-crafting interface, the Princes of Darkness team, and Luke0704's Spanish translation. If you enjoy this, that's where a lot of it started.</p>
@@ -347,11 +449,11 @@ path="mod/supernatural_mod"</pre>
 </div>
 </section>
 
-<section class="tight">
+<section class="tight" id="what-the-mod-does">
 <div class="wrap section-head">
 <span class="eyebrow">While you're here</span>
-<h2>What the mod does</h2>
-<p>If you landed here for the download and haven't seen it, <a href="/mods/supernatural/">the full breakdown is worth a look</a>: the four supernatural traits, the six lifestyles, the men-at-arms, the artifacts, and the potions. There is also <a href="/mods/supernatural/wiki/">a wiki</a> covering every mechanic in the mod. And if the undead are more your thing, <a href="/mods/the-long-night/">The Long Night &amp; Azor Ahai</a> has <a href="/mods/the-long-night/download/">a manual install guide of its own</a>.</p>
+<h2>What Supernatural adds</h2>
+<p>New to the mod? <a href="/mods/supernatural/">The Supernatural page</a> covers the four supernatural traits, the six lifestyles, the men-at-arms, the artifacts and the potions, and <a href="/mods/supernatural/wiki/">the wiki</a> documents every mechanic. For a campaign against the undead, <a href="/mods/the-long-night/">The Long Night &amp; Azor Ahai</a> has <a href="/mods/the-long-night/download/">its own manual install guide</a>.</p>
 </div>
 </section>
 
@@ -375,6 +477,6 @@ document.querySelectorAll('.codewrap .copy').forEach(function(b){
     });
   });
 });</script>
-<script src="/js/site.js?v=22" defer></script>
+<script src="/js/site.js?v=23" defer></script>
 </body>
 </html>
