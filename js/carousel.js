@@ -56,7 +56,7 @@
     strip.classList.add('is-enhanced');
 
     var frame = document.createElement('div');
-    frame.className = 'gal-frame';
+    frame.className = 'gal-frame' + (strip.classList.contains('shots--one') ? ' gal-frame--one' : '');   /* one picture: arrows over it */
     strip.parentNode.insertBefore(frame, strip);
     frame.appendChild(strip);
 
@@ -149,7 +149,7 @@
     }
 
     /* ---- auto advance ---- */
-    var timer = null, stopped = false;
+    var timer = null, stopped = strip.getAttribute('data-interval') === 'off';   /* "off": arrows only, no auto-advance */
     var delay = parseInt(strip.getAttribute('data-interval'), 10) || 7000;
 
     function play() {
@@ -192,7 +192,7 @@
       s.classList.add('is-zoomable');
       s.addEventListener('click', function () {
         var img = s.querySelector('img');
-        if (img) openBox(img.currentSrc || img.src, img.alt);
+        if (img) openBox(img.getAttribute('data-full') || img.currentSrc || img.src, img.alt);   /* data-full: a larger copy */
       });
     });
 

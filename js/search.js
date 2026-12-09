@@ -43,6 +43,7 @@
     '/games/g2a/': 'g2a keys key cheap steam safe legit gift activate',
     '/ck3/trade/': 'ck3 crusader kings trade trading merchant merchants routes route silk silver republic acumen',
     '/mods/the-long-night/which-mod/': 'long night mods which compare resurrected plus freeholder winter coming night king',
+    '/mods/supernatural/which-mod/': 'vampire vampires werewolf werewolves lycan mods which compare princes darkness vampirism lycanthropy witchcraft inquisition',
     '/tech/ugreen-nas-drive-migration/': 'ugreen nas ugos migrate migration drives storage pool dxp4800 plex',
     '/community/the-gray-company/': 'guild grey gray company join',
     '/apps/': 'apps app android ios',

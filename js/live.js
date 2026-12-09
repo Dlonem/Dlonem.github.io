@@ -33,6 +33,12 @@
        The mod's newest Steam change note and version (feed.dlonem.com/modlog).
    <div data-wf-news hidden>
        The newest WoW Forever headlines from Wowhead (feed.dlonem.com/forever).
+   <div class="ck3-news" data-ck3-news> / <b data-ck3-version>
+       Crusader Kings III's newest updates and current version, from Paradox's
+       own Steam announcements (feed.dlonem.com/ck3news).
+   <span data-agot-note> / <img data-ws-icon="2856525601">
+       The CK3 version A Game of Thrones is built for against the current one,
+       and a mod's current Workshop picture (feed.dlonem.com/workshop).
    <div data-shorts-for="hunter" hidden>
        The channel's newest WoW Forever Shorts that name that class.
    <span data-countdown="2026-11-04">
@@ -513,6 +519,122 @@
           ol.appendChild(li);
         });
         box.hidden = false;
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- CK3 updates */
+  /* <div class="ck3-news" data-ck3-news> holds CK3's newest updates as written at
+     the last site update (an <ol> of <li><time><a>), and <b data-ck3-version> the
+     current version. feed.dlonem.com/ck3news reads Paradox's Steam announcements;
+     a newer list replaces the written one, never an older one. Links must point
+     at CK3's news on the Steam store. */
+  var ck3 = all('[data-ck3-news]'), ck3v = all('[data-ck3-version]');
+  if (ck3.length || ck3v.length) {
+    getJSON(FEED + 'ck3news').then(function (d) {
+      if (!d || !d.ok || !Array.isArray(d.updates)) return;
+      var ups = d.updates.filter(function (u) {
+        return u && typeof u.title === 'string' && typeof u.url === 'string' && isCount(u.date) &&
+          /^https:\/\/store\.steampowered\.com\/news\/app\/1158310\/view\/\d+$/.test(u.url) && u.date * 1000 < Date.now() + 864e5;
+      }).slice(0, 5);
+      if (!ups.length) return;
+      ck3.forEach(function (box) {
+        var ol = box.querySelector('ol');
+        if (!ol) return;
+        var first = ol.querySelector('time');
+        var was = first ? Date.parse(first.getAttribute('datetime') || '') : NaN;
+        if (isFinite(was) && ups[0].date * 1000 < was) return;
+        ol.textContent = '';
+        ups.forEach(function (u) {
+          var li = el('li', u.major ? 'is-major' : null);
+          var dt = new Date(u.date * 1000);
+          var tm = el('time', null, day(dt) || '');
+          var iso = isoDay(dt);
+          if (iso) tm.setAttribute('datetime', iso);
+          li.appendChild(tm);
+          var sp = el('span');
+          var a = el('a', null, u.title.slice(0, 140));
+          a.href = u.url;
+          a.rel = 'noopener';
+          sp.appendChild(a);
+          if (u.major === true) sp.appendChild(el('span', 'ck3-tag', 'major update'));
+          li.appendChild(sp);
+          ol.appendChild(li);
+        });
+      });
+      if (typeof d.current === 'string' && /^1\.\d{1,3}(\.\d{1,3}){0,2}$/.test(d.current)) {
+        ck3v.forEach(function (e) { if (newerVer(d.current, e.textContent.trim())) e.textContent = d.current; });
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------- AGOT's CK3 version, mod pictures */
+  /* <span data-agot-note> (or a <p>) holds one sentence written in two or three
+     versions, each a <span data-agot-if="..."> with the others hidden:
+       behind   A Game of Thrones is built for an older CK3 than the current one
+       wait     AGOT has caught up, but the mod in data-agot-mod (its Workshop id)
+                is not built for that update yet, or its page does not say
+       current  AGOT is on the current major update (and so is that mod)
+     Inside: <b data-agot-rel> AGOT's release, <b data-agot-ck3> the CK3 version
+     AGOT's Workshop description says it is built for, <span data-agot-mm> that
+     version's major update ("1.19"), <b data-agot-cur> CK3's current version,
+     <span data-agot-updated> AGOT's last Workshop update, <span data-agot-read>
+     the day it was read. All from one feed.dlonem.com/workshop answer: AGOT's own
+     description and Paradox's own announcements. Checks: every version must look
+     like a CK3 version; AGOT can't be built for a CK3 newer than the current one;
+     AGOT's version never moves back from the written one and a date never moves
+     backwards; anything missing leaves the written sentence as it is.
+     <img data-ws-icon="<Workshop id>" data-size="256"> takes that mod's current
+     Workshop picture once Steam's copy has loaded, so a new icon uploaded on
+     Steam reaches the site within the hour. */
+  var AGOT = '2962333032';
+  var agotNotes = all('[data-agot-note]'), wsIcons = all('img[data-ws-icon]');
+  var CKV = /^1\.\d{1,2}(\.\d{1,3}){0,2}$/, REL = /^\d{1,2}\.\d{1,3}(\.\d{1,3}){0,2}$/;
+  var WSPIC = /^https:\/\/images\.steamusercontent\.com\/ugc\/\d+\/[0-9A-F]+\/$/i;
+  function mm(v) { return String(v).split('.').slice(0, 2).join('.'); }
+  function inside(n, sel) { return [].slice.call(n.querySelectorAll(sel)); }
+  if (agotNotes.length || wsIcons.length) {
+    getJSON(FEED + 'workshop').then(function (d) {
+      if (!d || !d.ok || !d.items || typeof d.items !== 'object') return;
+      wsIcons.forEach(function (img) {
+        var it = d.items[img.getAttribute('data-ws-icon')], pv = it && it.preview;
+        if (typeof pv !== 'string' || !WSPIC.test(pv)) return;
+        var px = Math.min(Math.max(parseInt(img.getAttribute('data-size'), 10) || 256, 32), 512);
+        var src = pv + '?imw=' + px + '&imh=' + px + '&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true';
+        if (img.getAttribute('src') === src) return;
+        var probe = new Image();
+        probe.onload = function () { if (probe.naturalWidth > 1) img.src = src; };
+        probe.src = src;
+      });
+      var a = d.items[AGOT], cur = d.ck3 && d.ck3.current;
+      if (!agotNotes.length || !a || a.gone || !CKV.test(String(a.ck3 || '')) || !CKV.test(String(cur || ''))) return;
+      if (!newer(cur, a.ck3)) return;   /* built for a CK3 newer than the current one: something is off, keep the written text */
+      var behind = !newer(mm(a.ck3), mm(cur));
+      var readOn = isFinite(Date.parse(d.fetched)) ? day(new Date(d.fetched)) : null;
+      agotNotes.forEach(function (n) {
+        var w = n.querySelector('[data-agot-ck3]'), was = w ? w.textContent.trim() : '';
+        if (CKV.test(was) && !newer(a.ck3, was)) return;   /* never back to an older AGOT */
+        var state = behind ? 'behind' : 'current';
+        var modId = n.getAttribute('data-agot-mod');
+        if (!behind && modId && n.querySelector('[data-agot-if="wait"]')) {
+          var mod = d.items[modId];
+          if (!mod || !CKV.test(String(mod.ck3 || '')) || !newer(mm(mod.ck3), mm(a.ck3))) state = 'wait';
+        }
+        inside(n, '[data-agot-ck3]').forEach(function (e) { e.textContent = a.ck3; });
+        inside(n, '[data-agot-mm]').forEach(function (e) { e.textContent = mm(a.ck3); });
+        inside(n, '[data-agot-cur]').forEach(function (e) {
+          var t = e.textContent.trim();
+          if (!CKV.test(t) || newer(cur, t)) e.textContent = cur;
+        });
+        if (REL.test(String(a.release || ''))) inside(n, '[data-agot-rel]').forEach(function (e) { e.textContent = a.release; });
+        if (isCount(a.updated)) inside(n, '[data-agot-updated]').forEach(function (e) {
+          var t = written(e.textContent), when = a.updated * 1000, s = day(new Date(when));
+          if (s && (!isFinite(t) || when >= t - 864e5)) e.textContent = s;
+        });
+        if (readOn) inside(n, '[data-agot-read]').forEach(function (e) { e.textContent = readOn; });
+        inside(n, '[data-agot-if]').forEach(function (e) {
+          if (e.getAttribute('data-agot-if') === state) e.removeAttribute('hidden'); else e.setAttribute('hidden', '');
+        });
       });
     });
   }

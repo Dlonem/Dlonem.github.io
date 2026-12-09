@@ -52,7 +52,7 @@
       if (sLoaded) return;                 // already in flight
       sLoaded = true;
       var s = document.createElement('script');
-      s.src = '/js/search.js?v=9';
+      s.src = '/js/search.js?v=10';
       s.onerror = function () { sLoaded = false; };
       document.head.appendChild(s);        // search.js opens itself once parsed
     };
@@ -183,7 +183,8 @@
         ['Classes', '/wow-forever/classes/'], ['Class quiz', '/wow-forever/class-quiz/'], ['Add-ons', '/wow-forever/addons/'],
         ['World PvP', '/wow-forever/world-pvp/'], ['Rulesets', '/wow-forever/rulesets/'], ['Names', '/wow-forever/name-reservation/'],
         ['Our guild', '/community/the-gray-company/']] },
-      { t: 'Supernatural', l: [['Overview', '/mods/supernatural/'], ['Wiki', '/mods/supernatural/wiki/'], ['Download', '/mods/supernatural/download/']] },
+      { t: 'Supernatural', l: [['Overview', '/mods/supernatural/'], ['Wiki', '/mods/supernatural/wiki/'], ['Download', '/mods/supernatural/download/'],
+        ['Which mod?', '/mods/supernatural/which-mod/']] },
       { t: 'The Long Night', l: [['Overview', '/mods/the-long-night/'], ['Wiki', '/mods/the-long-night/wiki/'], ['Download', '/mods/the-long-night/download/'],
         ['Which mod?', '/mods/the-long-night/which-mod/']] },
       { t: 'Crusader Kings III', l: [['All mods', '/mods/'], ['Supernatural', '/mods/supernatural/'], ['The Long Night', '/mods/the-long-night/'],
@@ -382,7 +383,7 @@
   (function () {
     if (document.querySelector('script[src^="/js/live.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/js/live.js?v=11';
+    s.src = '/js/live.js?v=13';
     s.async = true;
     document.body.appendChild(s);
   })();

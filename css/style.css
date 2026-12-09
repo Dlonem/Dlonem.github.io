@@ -1714,3 +1714,71 @@ a.anc[data-hl]{position:relative}
 .hlink[data-done],.art h2 a.anc[data-done],.art h3 a.anc[data-done]{opacity:1}
 @media (hover:hover) and (min-width:700px){ .hlink[data-done]{opacity:1} }
 @media print{ .hlink{display:none} }
+
+/* ---- which-mod comparison tables (js/compare.js; build_search_pages.py writes the same state) */
+.prose table.cmp td.cmp-subs{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.prose table.cmp thead th.cmp-subs{text-align:right}
+.prose table.cmp td.cmp-upd{min-width:92px}
+.prose table.cmp tbody th{white-space:normal;min-width:170px}
+.cmp-by{display:block;margin-top:2px;font:400 .8rem 'Sora',sans-serif;color:var(--ink-soft)}
+.rs-scroll table.cmp{min-width:680px}
+/* wide screens: the table steps out of the 760px reading column to the page's width */
+@media (min-width:1180px){ .prose .rs-scroll.cmp-wide{margin-left:-140px;margin-right:-140px} }
+.cmp-mod{display:flex;align-items:center;gap:12px}
+.cmp-name{min-width:0}
+.cmp-pic{position:relative;flex:none;width:64px;height:64px;border-radius:8px;background:#12152a;box-shadow:0 2px 8px rgba(26,15,66,.18)}
+.cmp-pic img{display:block;width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cmp-stamp{display:none}
+.prose table.cmp tr.is-stale > *{color:#8C879A}
+.prose table.cmp tr.is-stale th a{color:#7A7590}
+.prose table.cmp tr.is-stale .cmp-pic img{filter:grayscale(1) brightness(.75)}
+/* the stamp is slapped across the Workshop picture, overhanging it a little */
+.prose table.cmp tr.is-stale .cmp-stamp{display:block;position:absolute;left:50%;top:50%;z-index:1;white-space:nowrap;
+  padding:1px 5px;border:2px solid #B3263A;border-radius:4px;color:#B3263A;background:rgba(255,255,255,.9);
+  font:700 .56rem 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;
+  transform:translate(-50%,-50%) rotate(-14deg);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.prose table.cmp tr.is-stale .cmp-name > .cmp-stamp{position:static;display:table;margin:7px 0 2px;transform:rotate(-5deg)}
+@media (max-width:600px){ .cmp-pic,.cmp-pic img{width:52px;height:52px} .prose table.cmp tbody th{min-width:200px} }
+.cmp-why{display:block;margin-top:4px;font-size:.84rem;color:#B3263A}
+.cmp-why:empty{display:none}
+
+/* ---- Supernatural loading screens on the mod page */
+.ls-strip{margin-top:30px}
+.ls-strip h3{font-size:.95rem;color:#7A1B34;margin-bottom:10px}
+
+/* ---- Supernatural loading screens: two side by side, and as a page's hero art (comparison page) */
+.ls-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ls-pair .wf-fig{margin:0}
+@media (max-width:640px){ .ls-pair{grid-template-columns:1fr} }
+.hero.spn-hero.ls-art{animation:none;background-size:cover;background-position:center 42%;
+  background-image:linear-gradient(180deg,rgba(14,8,36,.80) 0%,rgba(26,15,66,.70) 55%,rgba(90,20,40,.78) 100%),var(--ls-art)}
+.hero.ls-art::before,.hero.ls-art::after{display:none}
+@media (max-width:800px){ .hero.spn-hero.ls-art{background-image:linear-gradient(180deg,rgba(14,8,36,.82) 0%,rgba(26,15,66,.74) 55%,rgba(90,20,40,.8) 100%),var(--ls-art-sm)} }
+
+/* ---- one picture at a time, arrows over its edges (.shots--one; js/carousel.js adds .gal-frame--one) */
+.shots--one{grid-auto-columns:100%}
+.shots--one .shot{border-color:#2A1736}
+.gal-frame--one .gal-btn{background:rgba(10,6,24,.38);color:#fff;box-shadow:none;width:46px;height:46px;font-size:1.6rem;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.gal-frame--one .gal-btn:hover{background:rgba(10,6,24,.62);color:#fff}
+.gal-frame--one .gal-prev{left:12px}
+.gal-frame--one .gal-next{right:12px}
+
+/* ---- CK3 updates from Paradox's Steam announcements (/ck3-mod-help/, js/live.js) */
+.ck3-news{margin:18px 0 6px;padding:14px 18px;border:1px solid var(--line);border-left:5px solid #7A1B34;border-radius:var(--radius);background:var(--card)}
+.ck3-news .eyebrow{font-size:.68rem;letter-spacing:.14em}
+.ck3-news h3{font-size:1rem;margin:4px 0 10px}
+.ck3-news ol{list-style:none;margin:0;padding:0}
+.ck3-news li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid rgba(26,15,66,.08)}
+.ck3-news li:first-child{border-top:0}
+.ck3-news time{flex:none;width:11.5em;white-space:nowrap;font:.78rem 'Space Mono',monospace;color:var(--ink-soft)}
+.ck3-news li.is-major a{font-weight:700}
+.ck3-news .ck3-tag{margin-left:8px;padding:1px 7px;border-radius:99px;background:#F7E3E8;color:#7A1B34;font:700 .62rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:600px){ .ck3-news li{flex-direction:column;gap:2px} .ck3-news time{width:auto} }
+
+/* 9 Dec 2026 (round 4): no hour-of-day sun or clouds over a loading-screen banner (Thomas: "a little messy, a little
+   busy"); the snow is the page's own layer and stays */
+.hero.ls-art .sun,.hero.ls-art .cloud{display:none}
+/* the AGOT / CK3 version notice; js/live.js fills it from feed.dlonem.com/workshop */
+.agot-ver{margin:6px 0 18px;padding:12px 16px;border-radius:var(--radius);background:#FFF5E1;border-left:6px solid #A85F00}
+.agot-src{color:var(--ink-soft);font-size:.9em}

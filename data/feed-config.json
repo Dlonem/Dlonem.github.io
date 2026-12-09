@@ -1,0 +1,44 @@
+{
+ "_about": "Settings for the feed.dlonem.com Worker. It re-reads this file every ten minutes, so a change here needs a push and no Worker deploy. Any value that fails its check keeps the Worker's built-in default; https://feed.dlonem.com/status lists what it refused. steam: the site's own Workshop mods (spn and tln required). apple: iOS apps by App Store id. discord: invite codes, same list as SERVERS in js/live.js. ytTop: the channel's most-watched videos; ytShowcase: the Long Night showcase video. workshop: every mod the which-mod pages compare (build_search_pages.py lists them). indexnow: the IndexNow key, also published as /<key>.txt.",
+ "steam": {
+  "spn": "2856525601",
+  "tln": "3780269495",
+  "patch": "3780270228"
+ },
+ "apple": {
+  "thc": "6795227377"
+ },
+ "discord": [
+  "T6ZpuQBgWH",
+  "hvZGMeJhB7",
+  "StACe9hVtT",
+  "PTJzPQbqG7",
+  "Efvd2B97xx"
+ ],
+ "ytTop": [
+  "hoNAqenhIY0",
+  "t7I5pHuHRkg",
+  "WOB_369B0t8",
+  "mpo7AUE7JgY"
+ ],
+ "ytShowcase": "xZ5OWsno58s",
+ "workshop": [
+  "2962333032",
+  "3355437474",
+  "3619473094",
+  "3677995241",
+  "3730227161",
+  "3766462389",
+  "3843112712",
+  "2216659254",
+  "2217895996",
+  "2837844350",
+  "3365606874",
+  "2870506215",
+  "2236356670"
+ ],
+ "indexnow": {
+  "key": "294b043612f79e1fd425d9e2511ad52f",
+  "sitemap": "https://dlonem.com/sitemap.xml"
+ }
+}
