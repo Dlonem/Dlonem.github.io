@@ -416,6 +416,9 @@ body.spn .eyebrow{color:#C42B3D}
 .prose p:last-child{margin-bottom:0}
 .prose>h2:not(:first-child){margin-top:8px}
 .prose ul{margin:8px 0 8px 22px}
+/* numbered lists sit inside the column like bullets do (their numbers hung in the page margin, at the edge of a phone
+   screen), with room before the paragraph that follows */
+:where(.prose) ol:where(:not([class]):not([id]):not([data-spy])){margin:8px 0 18px 22px}
 .meta{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--ink-soft)}
 
 /* ---------- footer ---------- */
@@ -1483,13 +1486,16 @@ code{
 @media (max-width:600px){.nudge{left:12px;right:12px;bottom:12px;max-width:none}}
 @media (prefers-reduced-motion:reduce){.nudge{animation:none}}
 /* the sky by the hour (site.js adds .sky-day / .sky-dusk / .sky-night to <html>) */
-.sun{position:absolute;top:-62%;width:76vmin;height:76vmin;max-width:980px;max-height:980px;transform:translateX(-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
-  background:radial-gradient(circle,rgba(255,240,200,.8) 0,rgba(255,196,120,.42) 30%,rgba(255,150,80,.16) 52%,transparent 70%)}
+/* The sun is a low glow along the top edge and ends above the banner's small label, so it never sits behind
+   the text. As a 76vmin disc centred near the title it left 1.5:1 behind a centred heading (9 Dec 2026). */
+.sun{position:absolute;top:-66px;width:76vmin;height:132px;max-width:980px;transform:translateX(-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse closest-side,rgba(255,240,200,.72) 0,rgba(255,205,140,.36) 38%,rgba(255,160,90,.12) 68%,transparent 100%)}
+.hero.plain-sky .sun,.hero.plain-sky .cloud{display:none}
 .sky-day .hero::before,.sky-day .hero::after,.sky-day .spark{display:none}
 .sky-dusk .hero::before{opacity:.5}
 .sky-dusk .hero::after{animation-duration:6s;opacity:.5}
 .sky-dusk .spark{animation:none;opacity:.5;transform:scale(.7)}
-.cloud{position:absolute;left:-30%;height:46px;border-radius:50%;pointer-events:none;background:#fff;filter:blur(7px);
+.cloud{position:absolute;left:-30%;height:46px;border-radius:50%;pointer-events:none;background:#fff;filter:blur(7px) opacity(.7);
   box-shadow:60px -18px 0 -4px #fff,-70px -10px 0 -8px #fff,120px -6px 0 -12px #fff,-20px -26px 0 -10px #fff;
   animation:clouddrift linear infinite}
 @keyframes clouddrift{from{transform:translateX(0)}to{transform:translateX(160vw)}}
@@ -1782,3 +1788,7 @@ a.anc[data-hl]{position:relative}
 /* the AGOT / CK3 version notice; js/live.js fills it from feed.dlonem.com/workshop */
 .agot-ver{margin:6px 0 18px;padding:12px 16px;border-radius:var(--radius);background:#FFF5E1;border-left:6px solid #A85F00}
 .agot-src{color:var(--ink-soft);font-size:.9em}
+
+/* 9 Dec 2026 (round 5): a referral button with what it is said right beside it */
+.g2a-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0}
+.g2a-go span{flex:1 1 16em;color:var(--ink-soft);font-size:.92rem}

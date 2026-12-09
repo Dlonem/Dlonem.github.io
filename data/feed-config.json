@@ -1,5 +1,5 @@
 {
- "_about": "Settings for the feed.dlonem.com Worker. It re-reads this file every ten minutes, so a change here needs a push and no Worker deploy. Any value that fails its check keeps the Worker's built-in default; https://feed.dlonem.com/status lists what it refused. steam: the site's own Workshop mods (spn and tln required). apple: iOS apps by App Store id. discord: invite codes, same list as SERVERS in js/live.js. ytTop: the channel's most-watched videos; ytShowcase: the Long Night showcase video. workshop: every mod the which-mod pages compare (build_search_pages.py lists them). indexnow: the IndexNow key, also published as /<key>.txt.",
+ "_about": "Settings for the feed.dlonem.com Worker. It re-reads this file every ten minutes, so a change here needs a push and no Worker deploy. Any value that fails its check keeps the Worker's built-in default; https://feed.dlonem.com/status lists what it refused. steam: the site's own Workshop mods (spn and tln required). apple: iOS apps by App Store id. play: Android apps by Google Play package name, under the key the app page uses (latest:thc:android). steamApps: Steam app ids whose US price /prices should return (none yet). discord: invite codes, same list as SERVERS in js/live.js. ytTop: the channel's most-watched videos; ytShowcase: the Long Night showcase video. workshop: every mod the which-mod pages compare (build_search_pages.py lists them). indexnow: the IndexNow key, also published as /<key>.txt.",
  "steam": {
   "spn": "2856525601",
   "tln": "3780269495",
@@ -8,6 +8,13 @@
  "apple": {
   "thc": "6795227377"
  },
+ "play": {
+  "thc": "com.dlonem.thcbreakbuddy",
+  "caffeine": "com.dlonem.caffeinebreakbuddy",
+  "nicotine": "com.dlonem.nicotinebreakbuddy",
+  "tdh": "com.dlonem.tinydragonhoard"
+ },
+ "steamApps": [],
  "discord": [
   "T6ZpuQBgWH",
   "hvZGMeJhB7",

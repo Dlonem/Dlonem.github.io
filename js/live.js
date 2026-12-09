@@ -286,8 +286,34 @@
       });
     })).then(function () { return Object.keys(ios).length ? { ok: true, ios: ios } : null; });
   }
-  if (appVer.length || appDate.length) {
-    getJSON(FEED + 'apps').then(function (d) { return d && d.ok && d.ios ? d : appleDirect(); }).then(function (d) {
+  /* Android: <p class="app-ver"><span><!--latest:thc:android-->Android <b>1.0.54</b>, updated 7 December 2026<!--/latest-->
+     is stamped by build_news.py from the newest news post. feed.dlonem.com/apps also reads each app's Google Play
+     listing (its version and "Updated on" day); a newer version there replaces the stamped one, never an older one,
+     and a date never moves backwards or into the future. */
+  var droid = all('p.app-ver > span').map(function (sp) {
+    var c = sp.firstChild, m = c && c.nodeType === 8 && /^latest:([a-z]{2,12}):android$/.exec(c.nodeValue);
+    var b = m && c.nextSibling && c.nextSibling.nextSibling, tail = b && b.nextSibling;
+    return m && b && b.nodeName === 'B' && tail && tail.nodeType === 3 && /^, updated \d{1,2} [A-Za-z]+ \d{4}$/.test(tail.nodeValue)
+      ? { key: m[1], b: b, tail: tail } : null;
+  }).filter(Boolean);
+  function androidLines(by) {
+    droid.forEach(function (x) {
+      var a = by[x.key];
+      if (!a || !/^\d+(\.\d+){1,3}$/.test(String(a.version)) || !/^\d{4}-\d{2}-\d{2}$/.test(String(a.updated))) return;
+      var p = a.updated.split('-'), when = Date.UTC(+p[0], +p[1] - 1, +p[2], 12), mon = MON[+p[1] - 1];
+      var was = written(x.tail.nodeValue.replace(/^, updated /, ''));
+      if (!mon || !isFinite(when) || when > Date.now() + 2 * 864e5 || (isFinite(was) && when < was)) return;
+      if (!newer(a.version, x.b.textContent.trim())) return;
+      x.b.textContent = a.version;
+      x.tail.nodeValue = ', updated ' + (+p[2]) + ' ' + mon.charAt(0).toUpperCase() + mon.slice(1) + ' ' + p[0];
+    });
+  }
+  if (appVer.length || appDate.length || droid.length) {
+    getJSON(FEED + 'apps').then(function (d) {
+      if (d && d.ok && d.android && typeof d.android === 'object') androidLines(d.android);
+      if (!appVer.length && !appDate.length) return null;
+      return d && d.ok && d.ios && Object.keys(d.ios).length ? d : appleDirect();   /* no iOS answer: ask Apple from here */
+    }).then(function (d) {
       if (!d || !d.ok || !d.ios) return;
       appVer.forEach(function (e) {
         var k = String(e.getAttribute('data-app-ver')).replace(/^ios\./, ''), a = d.ios[k];
