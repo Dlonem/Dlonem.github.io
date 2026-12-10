@@ -1809,3 +1809,161 @@ a.anc[data-hl]{position:relative}
   .prose table.facts.steam-table td.steam-now{white-space:normal}
 }
 .ck3-news .ck3-players{margin:-4px 0 10px;color:var(--ink-soft);font-size:.92rem}
+
+/* ============ 10 Dec 2026 (round 7): the Steam shelf on /games/ and the GTA 6 on PC page ============ */
+/* a dot beside "Live from Steam": grey as written, green and pulsing once the Worker has answered */
+.live-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#9AA3C7;vertical-align:1px}
+.is-live .live-dot{background:#19B36B;animation:livepulse 2.2s ease-out infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(25,179,107,.55)}100%{box-shadow:0 0 0 10px rgba(25,179,107,0)}}
+@media (prefers-reduced-motion:reduce){ .is-live .live-dot{animation:none} }
+
+/* ---- the shelf: spotlights (js/carousel.js runs the strip), chips, art cards */
+.shelf{margin-top:8px}
+.shelf-sec .sec-lede{text-align:center;max-width:680px;margin:-22px auto 26px;color:var(--ink-soft)}
+.spot-strip{padding:0 0 4px}
+.shot.spot{display:grid;grid-template-columns:minmax(0,554px) minmax(0,1fr);aspect-ratio:auto;align-items:stretch;position:relative;isolation:isolate;
+  color:#fff;text-decoration:none;border:0;border-radius:18px;background:linear-gradient(120deg,#160B3A 0%,#2E1A6B 55%,#2A4FB8 100%)}
+.shot.spot[hidden]{display:none}
+.shot.spot::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--spot-bg,none) center/cover no-repeat;opacity:.42}
+.shot.spot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,8,36,.30) 0%,rgba(14,8,36,.88) 58%)}
+.spot-art{display:block;align-self:center;margin:22px 22px 22px 72px;border-radius:12px;overflow:hidden;aspect-ratio:460/215;background:#0E0824;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.spot-art.no-art,.sg-art.no-art{background:linear-gradient(135deg,#2E1A6B,#25AFC4)}
+.spot-body{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:22px 72px 22px 6px}
+.spot-kicker{font:700 .7rem 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FE7F2}
+.spot-name{font-family:'Unbounded',sans-serif;font-size:clamp(1.1rem,2.4vw,1.65rem);line-height:1.2}
+.spot-price{font:700 1.35rem 'Sora',sans-serif}
+.spot-price .steam-off{font-size:.82rem;vertical-align:3px;margin-left:4px}
+.spot-extra{color:rgba(255,255,255,.86);font-size:.95rem}
+.spot-cta{align-self:flex-start;margin-top:8px;padding:10px 18px;border-radius:99px;background:#fff;color:#1A0F42;font-weight:700;font-size:.9rem;transition:transform .2s ease}
+.shot.spot:hover .spot-cta{transform:translateX(4px)}
+.shot.spot:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.shelf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:22px 0 16px}
+.shelf-bar[hidden]{display:none}
+.shelf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.shelf-chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 15px;min-height:44px;
+  font:600 .88rem 'Sora',sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.shelf-chip span{margin-left:4px;font-weight:400;color:var(--ink-soft)}
+.shelf-chip:hover{border-color:var(--indigo)}
+.shelf-chip.is-on{background:var(--midnight);border-color:var(--midnight);color:#fff}
+.shelf-chip.is-on span{color:#C9D2FF}
+.shelf-chip:focus-visible,.shelf-sort select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.shelf-sort{display:flex;align-items:center;gap:8px;font:.88rem 'Sora',sans-serif;color:var(--ink-soft)}
+.shelf-sort select{font:inherit;color:var(--ink);min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.shelf-empty{text-align:center;color:var(--ink-soft);margin:10px 0 18px}
+.shelf-empty[hidden]{display:none}
+.shelf-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.sg[hidden]{display:none}
+.sg-link{display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.sg-link:hover,.sg-link:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(26,15,66,.14);border-color:#B9C2EE}
+.sg-link:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.sg-art{display:block;position:relative;aspect-ratio:460/215;overflow:hidden;background:#0E0824}
+.sg-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.sg-link:hover .sg-art img{transform:scale(1.05)}
+.sg-name{padding:12px 14px 2px;font:600 .98rem/1.3 'Sora',sans-serif}
+.sg-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-top:auto;padding:6px 14px 14px}
+.sg .steam-now{font:700 1.05rem 'Sora',sans-serif;color:var(--ink)}
+.sg-pl{font-size:.82rem;color:var(--ink-soft)}
+.sg-pl[hidden]{display:none}
+.sg-pl b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sg[data-off]:not([data-off="0"]) .sg-link{border-color:#8FD0AE;box-shadow:inset 0 0 0 1px #8FD0AE}
+.sg[data-off]:not([data-off="0"]) .sg-art::after{content:"On sale";position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:99px;background:#1B6B41;color:#fff;
+  font:700 .66rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.shelf-note{margin-top:18px;text-align:center}
+/* on a narrow screen the arrows sit over the picture, not over the words under it */
+.shelf .gal-frame{container-type:inline-size}
+@media (max-width:720px){
+  .shot.spot{grid-template-columns:1fr}
+  .spot-art{margin:14px 14px 0}
+  .spot-body{padding:14px 18px 20px}
+  .shelf .gal-frame--one .gal-btn{top:96px;top:calc(18px + (100cqw - 28px) * .2337)}
+  .shelf .gal-frame--one .gal-prev{left:20px}
+  .shelf .gal-frame--one .gal-next{right:20px}
+}
+@media (max-width:560px){
+  .shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sg-name{font-size:.88rem;padding:10px 10px 2px}
+  .sg-meta{padding:6px 10px 12px}
+  .sg .steam-now{font-size:.98rem}
+  .shelf-bar{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){ .sg-link,.sg-art img,.spot-cta{transition:none} .sg-link:hover{transform:none} }
+
+/* ---- a link card to the GTA 6 page (on /games/) */
+.gta-teaser{display:grid;gap:4px;margin:22px auto 6px;max-width:760px;padding:20px 24px;border-radius:18px;text-decoration:none;color:#fff;
+  background:linear-gradient(110deg,#140A36 0%,#2B1262 40%,#8A2A72 78%,#C9503F 100%);box-shadow:0 14px 34px rgba(26,15,66,.18);transition:transform .2s ease}
+.gta-teaser:hover{transform:translateY(-3px)}
+.gta-teaser:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.gt-kicker{font:700 .7rem 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#FFD9A3}
+.gta-teaser b{font-family:'Unbounded',sans-serif;font-size:1.15rem;line-height:1.3}
+.gt-sub{color:rgba(255,255,255,.9);font-size:.95rem}
+.gt-go{margin-top:6px;font-weight:700;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- /games/gta-6-pc/: a sunset banner with its picture below the words, never behind them */
+.hero.gta-hero{animation:none;padding-bottom:186px;background:linear-gradient(180deg,#120832 0%,#26105A 38%,#521A72 62%,#8E2A70 80%,#DB6340 94%,#F5A353 100%)}
+.hero.gta-hero::before,.hero.gta-hero::after{display:none}
+.gta-scene{position:absolute;left:0;right:0;bottom:0;display:block;width:100%;height:170px;pointer-events:none}
+.hero.gta-hero .eyebrow{color:#FFD9A3}
+.hero.gta-hero .wf-byline{color:rgba(255,255,255,.94)}
+@media (max-width:640px){ .hero.gta-hero{padding-bottom:132px} .gta-scene{height:118px} }
+.gta-alert{margin:0 0 16px;padding:14px 18px;border-radius:14px;background:#FFF5E1;border-left:6px solid #A85F00;color:var(--ink)}
+.gta-alert[hidden]{display:none}
+.gta-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:18px;border-radius:20px;
+  background:linear-gradient(135deg,#120832 0%,#26105A 55%,#521A72 100%);box-shadow:0 18px 44px rgba(26,15,66,.22)}
+.gb-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
+.gb-label{font:700 .68rem 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFD9A3}
+.gb-big{font-family:'Unbounded',sans-serif;font-size:clamp(1.15rem,2.1vw,1.55rem);line-height:1.15}
+.gb-status .gb-big{color:#FFC2D2}
+.gb-sub{font-size:.88rem;line-height:1.5;color:rgba(255,255,255,.88)}
+.gb-sub a,.gb-head{color:#A6ECF6}
+.gb-sub a[hidden]{display:none}
+.gb-head{font:600 .96rem/1.4 'Sora',sans-serif;text-decoration:underline;text-underline-offset:3px}
+.gb-card.is-alert{border-color:#FFD9A3;box-shadow:0 0 0 2px rgba(255,217,163,.5)}
+.gta-note{text-align:center;margin-top:16px}
+@media (max-width:980px){ .gta-board{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .gta-board{grid-template-columns:1fr;padding:12px} }
+.gta-wait{display:grid;gap:12px;margin:18px 0 12px}
+.gw-row{display:grid;grid-template-columns:minmax(92px,190px) minmax(0,1fr) minmax(104px,auto);align-items:center;gap:12px}
+.gw-name{font:600 .95rem 'Sora',sans-serif;color:var(--ink)}
+.gw-track{position:relative;height:22px;border-radius:99px;background:#E6E9FA;overflow:hidden}
+.gw-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#2E1A6B,#2A4FB8)}
+.gw-row.is-now .gw-fill{background:linear-gradient(90deg,#8E2A70,#E56E42);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.gw-band,.gw-swatch{background:repeating-linear-gradient(135deg,rgba(142,42,112,.30) 0 6px,rgba(142,42,112,.10) 6px 12px);border-left:2px solid #8E2A70;border-right:2px solid #8E2A70}
+.gw-band{position:absolute;top:0;bottom:0}
+.gw-swatch{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:-1px}
+.gw-val{font-size:.9rem;color:var(--ink-soft);white-space:nowrap}
+.gw-val b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gw-key{font-size:.92rem;color:var(--ink-soft)}
+@media (max-width:560px){ .gw-row{grid-template-columns:1fr auto} .gw-track{grid-column:1 / -1;grid-row:2} }
+@media (prefers-reduced-motion:reduce){ .gw-row.is-now .gw-fill{transition:none} }
+.gta-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0}
+.gl{padding:0 18px 10px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);border-top:6px solid #6B7096}
+.gl-yes{border-top-color:#1B6B41}
+.gl-maybe{border-top-color:#A85F00}
+.prose .gl h3{margin:14px 0 6px;font-size:1.02rem}
+.prose .gl ul{margin:0;padding:0;list-style:none}
+.prose .gl li{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink)}
+.prose .gl li:first-child{border-top:0}
+.gl-src{display:block;margin-top:4px;font-size:.8rem;color:var(--ink-soft)}
+@media (max-width:900px){ .gta-ledger{grid-template-columns:1fr} }
+.gta-feed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;margin-top:10px}
+.prose .gf-col h3{margin:0 0 10px;font-size:1rem}
+.prose ol.gf-list{list-style:none;margin:0 0 10px;padding:0}
+.prose ol.gf-list li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.gf-list time{display:block;margin-bottom:2px;font:.74rem 'Space Mono',monospace;letter-spacing:.04em;color:var(--ink-soft)}
+.gf-vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.gv{display:flex;flex-direction:column;gap:4px;font-size:.84rem;line-height:1.35;color:var(--ink);text-decoration:none}
+.gv img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#0E0824;transition:transform .25s ease}
+.gv:hover img{transform:scale(1.03)}
+.gv-t{font-weight:600}
+.gv time{font:.72rem 'Space Mono',monospace;color:var(--ink-soft)}
+@media (max-width:820px){ .gta-feed{grid-template-columns:1fr} }
+@media (max-width:480px){ .gf-vids{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.prose ul.gta-cal{list-style:none;margin:8px 0 18px;padding:0}
+.prose ul.gta-cal li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 16px;margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.prose ul.gta-cal li:first-child{border-top:0}
+.gta-cal time,.gc-when{font:700 .8rem 'Space Mono',monospace;letter-spacing:.03em;color:var(--ink)}
+.gta-cal li.is-past > span{color:var(--ink-soft)}
+.gta-cal li.is-past time{color:var(--ink-soft);text-decoration:line-through}
+.gc-past{margin-left:8px;padding:1px 8px;border-radius:99px;background:#EFEFF7;color:var(--ink-soft);font:700 .64rem 'Space Mono',monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){ .prose ul.gta-cal li{grid-template-columns:1fr} }

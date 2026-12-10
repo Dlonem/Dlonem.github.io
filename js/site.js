@@ -140,7 +140,8 @@
       ], foot: ['Mods not working? Start here', '/ck3-mod-help/'] },
       games: { items: [
         { t: 'Recommended games', d: 'What I play, and buying keys safely', u: '/games/', i: I + 'games.png',
-          x: [['Heavy rotation', '/games/#in-heavy-rotation'], ['Buying keys', '/games/#buying-keys-without-getting-burned']] },
+          x: [['Heavy rotation', '/games/#in-heavy-rotation'], ['Steam prices', '/games/#steam-prices-now'], ['Buying keys', '/games/#buying-keys-without-getting-burned']] },
+        { t: 'GTA 6 on PC', d: 'What is confirmed, and what is not', u: '/games/gta-6-pc/', i: I + 'games.png' },
         { t: 'World of Warcraft: Forever', d: 'Guides from my own runs', u: '/wow-forever/', i: I + 'wow-forever.png',
           x: [['Dungeons', '/wow-forever/dungeons/'], ['Add-ons', '/wow-forever/addons/']] },
         { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'T6ZpuQBgWH' },
@@ -194,7 +195,7 @@
       { t: 'Taking a break', l: [['Tolerance break', '/tolerance-break/'], ['Caffeine break', '/caffeine-break/'],
         ['Quitting nicotine', '/quit-nicotine/'], ['The apps', '/apps/']] },
       { t: 'Community', l: [['All communities', '/community/'], ['The Gray Company', '/community/the-gray-company/'], ['The Game Center', '/tgc/']] },
-      { t: 'Games', l: [['Recommended games', '/games/'], ['Buying on G2A', '/games/g2a/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
+      { t: 'Games', l: [['Recommended games', '/games/'], ['Buying on G2A', '/games/g2a/'], ['GTA 6 on PC', '/games/gta-6-pc/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
       { t: 'Tech', l: [['Moving to a new UGREEN NAS', '/tech/ugreen-nas-drive-migration/']] },
       { t: 'News', l: [['Latest', '/news/'], ['2025', '/news/2025/'], ['2024', '/news/2024/'], ['2023', '/news/2023/'], ['2022', '/news/2022/']] },
       { t: 'Dlonem', l: [['About', '/about/'], ['Legacy', '/legacy/'], ['Store', '/store/'], ['Support', '/support/'], ['Privacy', '/privacy/']] }
@@ -383,7 +384,7 @@
   (function () {
     if (document.querySelector('script[src^="/js/live.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/js/live.js?v=15';
+    s.src = '/js/live.js?v=16';
     s.async = true;
     document.body.appendChild(s);
   })();

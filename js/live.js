@@ -767,7 +767,8 @@
 
   /* ---------------------------------------------------------------- Steam prices and players */
   /* <td data-steam="1158310"> (or several ids, "364360,594570,1142710", added
-     together) holds Steam's US price as read on the day in <span data-steam-read>.
+     together; on the /games/ shelf a <strong> inside a card) holds Steam's US
+     price as read on the day in <span data-steam-read>.
      feed.dlonem.com/prices has Steam's current price for every game listed in
      data/feed-config.json "steamApps"; a newer reading replaces the written one.
      The cell is rebuilt the way build_search_pages.py steam_text() writes it: the
@@ -781,12 +782,14 @@
      in <span data-steam-players-note>) stays hidden unless a count under two
      hours old arrives, and the time Steam counted is written beside it. */
   function money(c) { return '$' + Math.floor(c / 100) + '.' + ('0' + (c % 100)).slice(-2); }
-  var steamCells = all('td[data-steam]'), steamPl = all('td[data-steam-players]');
+  var steamCells = all('[data-steam]'), steamPl = all('[data-steam-players]');
   if (steamCells.length || steamPl.length) {
     getJSON(FEED + 'prices').then(function (d) {
       var at = readAt(d);
       if (!d || !d.ok || !d.apps || typeof d.apps !== 'object' || !isFinite(at)) return;
       function app(id) { return /^\d{1,9}$/.test(id) && Object.prototype.hasOwnProperty.call(d.apps, id) ? d.apps[id] : null; }
+      /* a price or a count inside a shelf card (<li data-app>) is also written on the card, for js/shelf.js */
+      function card(e) { return e.closest ? e.closest('[data-app]') : null; }
       var reads = all('[data-steam-read]'), was = reads.length ? written(reads[0].textContent) : NaN;
       if (isFinite(was) && at < was - 864e5) return;   /* older than the written reading */
       var done = 0;
@@ -812,20 +815,225 @@
           td.appendChild(document.createTextNode(' '));
           td.appendChild(el('span', 'steam-win', 'under that G2A price'));
         }
+        var c = card(td);
+        if (c) {
+          c.setAttribute('data-price', paid ? String(total) : '');
+          c.setAttribute('data-before', paid ? String(before) : '');
+          c.setAttribute('data-off', paid && before > total && off > 0 ? String(off) : '0');
+        }
         done++;
       });
       var today = done && done === steamCells.length ? day(new Date(at)) : null;
       if (today) reads.forEach(function (e) { e.textContent = today; });
       var when = Date.now() - at < COUNT_FRESH ? clock(at) : null, shown = 0;
-      if (!when) return;
-      steamPl.forEach(function (td) {
-        var a = app(td.getAttribute('data-steam-players') || '');
-        if (a && isCount(a.players) && a.players < 1e8) { td.textContent = commas(a.players); shown++; }
+      if (when) {
+        steamPl.forEach(function (td) {
+          var a = app(td.getAttribute('data-steam-players') || '');
+          if (!a || !isCount(a.players) || a.players >= 1e8) return;
+          td.textContent = commas(a.players);
+          var c = card(td);
+          if (c) c.setAttribute('data-players', String(a.players));
+          shown++;
+        });
+      }
+      if (shown) {
+        /* a table shows the whole column once one count came; a card shows its own count or nothing */
+        steamPl.forEach(function (td) {
+          var w = td.closest ? td.closest('[data-steam-players-wrap]') : null;
+          if (!w) td.hidden = false; else if (td.textContent) w.hidden = false;
+        });
+        all('[data-steam-players-head], [data-steam-players-note]').forEach(function (e) { e.hidden = false; });
+        all('[data-steam-players-when]').forEach(function (e) { e.textContent = when; });
+      }
+      if (done || shown) {
+        try { document.dispatchEvent(new CustomEvent('steam:live', { detail: { when: shown ? when : null } })); } catch (e) {}
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------- GTA VI on PC */
+  /* /games/gta-6-pc/ (the section marked data-gta6). Worked out here, from the
+     visitor's own clock in New York time:
+       [data-gta-days]         days since the console launch (19 Nov 2026); never
+                               below the number written in the page
+       [data-gta-bar]          the same count as a bar against GTA V's 574 days
+       [data-gta-window-text]  where today falls against the reported window,
+                               worded as build_search_pages.py gta_window_text()
+       <li data-gta-until>     a date to watch that has gone by is marked passed
+     From feed.dlonem.com/gta6 (three official places, each with the time it was
+     last read):
+       <ol data-gta-t2>        Take-Two's news releases that name the game
+       <div data-gta-videos>   Rockstar's YouTube uploads that name it
+                               Both lists only ever gain: a newer item is added to
+                               what is written, nothing written is dropped.
+       [data-gta-latest]       the newest of the two
+       [data-gta-steam]        "No listing", or "Listed" with the game's Steam page,
+                               and [data-gta-steam-checked] when Steam was asked
+       [data-gta-alert]        shown when Steam lists the game, or when an official
+                               title that names the game also says PC. The status
+                               card then points at the notice; the written sections
+                               stay as they are until they are checked by hand.
+     Links: Take-Two items must point at its own news releases, videos must be
+     YouTube ids, the Steam id digits. Anything else is left out. */
+  var gta = document.querySelector('[data-gta6]');
+  if (gta) {
+    var G_LAUNCH = Date.UTC(2026, 10, 19), G_OPEN = Date.UTC(2027, 0, 1), G_CLOSE = Date.UTC(2027, 2, 31), G_LONGEST = 574;
+    var gIso = isoDay(new Date()), gp = gIso ? gIso.split('-') : null;
+    var gToday = gp ? Date.UTC(+gp[0], +gp[1] - 1, +gp[2]) : NaN;
+    var gDays = Math.round((gToday - G_LAUNCH) / 864e5);
+    if (isFinite(gDays) && gDays >= 0 && gDays < 5000) {
+      var gKept = false;
+      all('[data-gta-days]').forEach(function (e) {
+        var was = parseInt(e.textContent.replace(/,/g, ''), 10);
+        if (isFinite(was) && gDays < was) { gKept = true; return; }   /* a clock set in the past */
+        e.textContent = commas(gDays);
       });
-      if (!shown) return;
-      steamPl.forEach(function (td) { td.hidden = false; });
-      all('[data-steam-players-head], [data-steam-players-note]').forEach(function (e) { e.hidden = false; });
-      all('[data-steam-players-when]').forEach(function (e) { e.textContent = when; });
+      if (!gKept) {
+        all('[data-gta-bar]').forEach(function (e) { e.style.width = Math.max(1.2, Math.min(100, gDays / G_LONGEST * 100)).toFixed(1) + '%'; });
+        var gLeft = Math.round((G_OPEN - gToday) / 864e5), gText;
+        if (gToday < G_OPEN) gText = 'opens in ' + gLeft + ' day' + (gLeft === 1 ? '' : 's') + ', on 1 January 2027, and closes on 31 March';
+        else if (gToday <= G_CLOSE) gText = 'is open: today is day ' + (Math.round((gToday - G_OPEN) / 864e5) + 1) + ' of 90, and it closes on 31 March 2027';
+        else gText = 'closed on 31 March 2027';
+        all('[data-gta-window-text]').forEach(function (e) { e.textContent = gText; });
+        all('li[data-gta-until]').forEach(function (li) {
+          var u = /^(\d{4})-(\d{2})-(\d{2})$/.exec(li.getAttribute('data-gta-until') || '');
+          if (!u || gToday <= Date.UTC(+u[1], +u[2] - 1, +u[3]) || li.classList.contains('is-past')) return;
+          li.classList.add('is-past');
+          var t = li.querySelector('time');
+          if (t) t.parentNode.insertBefore(el('em', 'gc-past', 'passed'), t.nextSibling);
+        });
+      }
+    }
+    getJSON(FEED + 'gta6').then(function (d) {
+      if (!d || !d.ok) return;
+      var now = Date.now(), live = false;
+      var T2URL = /^https:\/\/ir\.take2games\.com\/news-releases\/news-release-details\/[a-z0-9-]+$/;
+      var GNAME = /^(?:Grand Theft Auto|GTA)[\s:]*(?:VI|6)\b/i;
+      function readOf(part) {
+        var t = part && typeof part.checked === 'string' ? Date.parse(part.checked) : NaN;
+        return isFinite(t) && t <= now + 3e5 ? t : NaN;
+      }
+      function good(part, ok) {
+        if (!part || !Array.isArray(part.items) || !isFinite(readOf(part))) return [];
+        return part.items.filter(function (i) {
+          var t = i && typeof i.date === 'string' ? Date.parse(i.date) : NaN;
+          return i && typeof i.title === 'string' && i.title.trim() && isFinite(t) && t <= now + 864e5 && ok(i);
+        }).map(function (i) {
+          return { title: i.title.trim().slice(0, 200), url: i.url, id: i.id, at: Date.parse(i.date), iso: isoDay(new Date(Date.parse(i.date))), pc: i.pc === true };
+        }).filter(function (i) { return i.iso; });
+      }
+      var t2 = good(d.t2, function (i) { return T2URL.test(String(i.url)); });
+      var vids = good(d.videos, function (i) { return YTID.test(String(i.id)); });
+      function isoAt(iso) { var p = String(iso).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2], 12); }
+      function byNewest(a, b) { return b.iso < a.iso ? -1 : b.iso > a.iso ? 1 : b.at - a.at; }
+
+      /* Take-Two's releases: what is written, plus anything the feed has that is not there yet */
+      var t2Box = gta.ownerDocument.querySelector('ol[data-gta-t2]'), t2All = [];
+      if (t2Box) {
+        inside(t2Box, 'li').forEach(function (li) {
+          var a = li.querySelector('a'), tm = li.querySelector('time');
+          var iso = tm ? tm.getAttribute('datetime') : '';
+          if (a && T2URL.test(a.getAttribute('href') || '') && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            t2All.push({ title: a.textContent, url: a.getAttribute('href'), iso: iso, at: isoAt(iso), src: 'Take-Two news release' });
+          }
+        });
+        var t2Added = 0;
+        t2.forEach(function (i) {
+          if (t2All.some(function (w) { return w.url === i.url; })) return;
+          t2All.push({ title: i.title, url: i.url, iso: i.iso, at: i.at, src: 'Take-Two news release', pc: i.pc });
+          t2Added++;
+        });
+        t2All.sort(byNewest);
+        if (t2Added) {
+          t2Box.textContent = '';
+          t2All.slice(0, 6).forEach(function (i) {
+            var li = el('li'), tm = el('time', null, day(new Date(isoAt(i.iso)))), a = el('a', null, i.title);
+            tm.setAttribute('datetime', i.iso);
+            a.href = i.url; a.rel = 'noopener';
+            li.appendChild(tm); li.appendChild(document.createTextNode(' ')); li.appendChild(a);
+            t2Box.appendChild(li);
+          });
+        }
+        if (t2.length) live = true;
+      }
+
+      /* Rockstar's uploads, the same way */
+      var vBox = gta.ownerDocument.querySelector('[data-gta-videos]'), vAll = [];
+      if (vBox) {
+        inside(vBox, 'a.gv').forEach(function (a) {
+          var m = /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/.exec(a.getAttribute('href') || '');
+          var iso = a.getAttribute('data-date') || '', t = a.querySelector('.gv-t');
+          if (m && t && /^\d{4}-\d{2}-\d{2}$/.test(iso)) vAll.push({ id: m[1], title: t.textContent, iso: iso, at: isoAt(iso), src: 'Rockstar Games on YouTube' });
+        });
+        var vAdded = 0;
+        vids.forEach(function (i) {
+          if (vAll.some(function (w) { return w.id === i.id || w.title.toLowerCase() === i.title.toLowerCase(); })) return;
+          vAll.push({ id: i.id, title: i.title, iso: i.iso, at: i.at, src: 'Rockstar Games on YouTube', pc: i.pc });
+          vAdded++;
+        });
+        vAll.sort(byNewest);
+        if (vAdded) {
+          vBox.textContent = '';
+          vAll.slice(0, 6).forEach(function (i) {
+            var a = el('a', 'gv'), im = document.createElement('img'), tm = el('time', null, day(new Date(isoAt(i.iso))));
+            a.href = 'https://www.youtube.com/watch?v=' + i.id; a.rel = 'noopener'; a.setAttribute('data-date', i.iso);
+            im.alt = ''; im.width = 320; im.height = 180; im.loading = 'lazy'; im.decoding = 'async';
+            im.addEventListener('error', function () { im.remove(); });
+            im.src = 'https://i.ytimg.com/vi/' + i.id + '/mqdefault.jpg';
+            tm.setAttribute('datetime', i.iso);
+            a.appendChild(im); a.appendChild(el('span', 'gv-t', i.title)); a.appendChild(tm);
+            vBox.appendChild(a);
+          });
+        }
+        if (vids.length) live = true;
+      }
+
+      /* the newest official item of the two lists */
+      var newest = t2All.concat(vAll).sort(byNewest)[0];
+      if (newest) {
+        all('[data-gta-latest]').forEach(function (a) {
+          a.textContent = newest.title;
+          a.href = newest.url || 'https://www.youtube.com/watch?v=' + newest.id;
+        });
+        all('[data-gta-latest-src]').forEach(function (e) { e.textContent = newest.src; });
+        all('[data-gta-latest-date]').forEach(function (e) { e.textContent = day(new Date(isoAt(newest.iso))); });
+      }
+
+      /* Steam: is the game listed, and when was Steam asked */
+      var st = d.steam, sAt = readOf(st), listed = null;
+      if (st && isFinite(sAt) && (st.listed === true || st.listed === false)) {
+        live = true;
+        all('[data-gta-steam-checked]').forEach(function (e) {
+          var was = written(e.textContent), txt = day(new Date(sAt)), ck = clock(sAt);
+          if (txt && ck && (!isFinite(was) || sAt >= was - 864e5)) e.textContent = txt + ', ' + ck;
+        });
+        if (st.listed === true && /^\d{1,9}$/.test(String(st.id)) && typeof st.name === 'string' && GNAME.test(st.name)) {
+          listed = { url: 'https://store.steampowered.com/app/' + st.id + '/', name: st.name.slice(0, 80) };
+          all('[data-gta-steam]').forEach(function (e) { e.textContent = 'Listed'; });
+          all('[data-gta-steam-no]').forEach(function (e) { e.hidden = true; });
+          all('[data-gta-steam-yes]').forEach(function (a) { a.textContent = listed.name + ' has a Steam page.'; a.href = listed.url; a.hidden = false; });
+        }
+      }
+
+      /* the notice: Steam lists it, or an official title that names the game says PC */
+      var pcItem = t2All.concat(vAll).filter(function (i) { return i.pc === true; }).sort(byNewest)[0];
+      if (listed || pcItem) {
+        all('[data-gta-alert-if="steam"]').forEach(function (e) {
+          if (!listed) return;
+          var a = e.querySelector('[data-gta-alert-steam]');
+          if (a) { a.textContent = listed.name; a.href = listed.url; e.hidden = false; }
+        });
+        all('[data-gta-alert-if="pc"]').forEach(function (e) {
+          if (!pcItem) return;
+          var a = e.querySelector('[data-gta-alert-pc]');
+          if (a) { a.textContent = pcItem.title; a.href = pcItem.url || 'https://www.youtube.com/watch?v=' + pcItem.id; e.hidden = false; }
+        });
+        all('[data-gta-alert]').forEach(function (e) { e.hidden = false; });
+        all('[data-gta-status]').forEach(function (e) { e.textContent = 'See the notice above'; });
+        all('[data-gta-status-sub]').forEach(function (e) { e.hidden = true; });   /* it says nothing official names PC */
+        all('[data-gta-status-card]').forEach(function (e) { e.classList.add('is-alert'); });
+      }
+      if (live) gta.classList.add('is-live');
     });
   }
 
