@@ -109,6 +109,17 @@
       return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }).format(d);
     } catch (e) { return null; }
   }
+  /* when the Worker read its answer (never a time in the future), and that time as "7:52 PM Eastern" */
+  var COUNT_FRESH = 2 * 3600e3;   /* a player count older than this is not shown */
+  function readAt(d) {
+    var t = d && typeof d.fetched === 'string' ? Date.parse(d.fetched) : NaN;
+    return isFinite(t) && t <= Date.now() + 3e5 ? t : NaN;
+  }
+  function clock(t) {
+    try {
+      return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ }).format(new Date(t)) + ' Eastern';
+    } catch (e) { return null; }
+  }
 
   /* ---------------------------------------------------------------- numbers */
   var nums = all('[data-live]'), dates = all('[data-live-date]');
@@ -559,6 +570,13 @@
   if (ck3.length || ck3v.length) {
     getJSON(FEED + 'ck3news').then(function (d) {
       if (!d || !d.ok || !Array.isArray(d.updates)) return;
+      /* <p data-ck3-players-wrap hidden>: how many people are in CK3, with the time Steam counted them */
+      var pAt = readAt(d), pWhen = isFinite(pAt) && Date.now() - pAt < COUNT_FRESH ? clock(pAt) : null;
+      if (pWhen && isCount(d.players) && d.players > 0 && d.players < 1e8) {
+        all('[data-ck3-players]').forEach(function (e) { e.textContent = commas(d.players); });
+        all('[data-ck3-players-when]').forEach(function (e) { e.textContent = pWhen; });
+        all('[data-ck3-players-wrap]').forEach(function (e) { e.hidden = false; });
+      }
       var ups = d.updates.filter(function (u) {
         return u && typeof u.title === 'string' && typeof u.url === 'string' && isCount(u.date) &&
           /^https:\/\/store\.steampowered\.com\/news\/app\/1158310\/view\/\d+$/.test(u.url) && u.date * 1000 < Date.now() + 864e5;
@@ -746,6 +764,70 @@
       : days === 0 ? base + ' · today'
       : base + ' · out now';
   });
+
+  /* ---------------------------------------------------------------- Steam prices and players */
+  /* <td data-steam="1158310"> (or several ids, "364360,594570,1142710", added
+     together) holds Steam's US price as read on the day in <span data-steam-read>.
+     feed.dlonem.com/prices has Steam's current price for every game listed in
+     data/feed-config.json "steamApps"; a newer reading replaces the written one.
+     The cell is rebuilt the way build_search_pages.py steam_text() writes it: the
+     price, data-steam-suffix (" for all three"), Steam's own sale percentage (for
+     several games, worked out from the totals and rounded down), and "under that
+     G2A price" when the total is below data-g2a (cents). Every id in the cell
+     must come back in US dollars or as free, or the written cell stays. The date
+     moves only when every cell on the page was refreshed.
+     <td data-steam-players="1158310" hidden> takes the number of people in the
+     game right now. The column (its <th data-steam-players-head> and the sentence
+     in <span data-steam-players-note>) stays hidden unless a count under two
+     hours old arrives, and the time Steam counted is written beside it. */
+  function money(c) { return '$' + Math.floor(c / 100) + '.' + ('0' + (c % 100)).slice(-2); }
+  var steamCells = all('td[data-steam]'), steamPl = all('td[data-steam-players]');
+  if (steamCells.length || steamPl.length) {
+    getJSON(FEED + 'prices').then(function (d) {
+      var at = readAt(d);
+      if (!d || !d.ok || !d.apps || typeof d.apps !== 'object' || !isFinite(at)) return;
+      function app(id) { return /^\d{1,9}$/.test(id) && Object.prototype.hasOwnProperty.call(d.apps, id) ? d.apps[id] : null; }
+      var reads = all('[data-steam-read]'), was = reads.length ? written(reads[0].textContent) : NaN;
+      if (isFinite(was) && at < was - 864e5) return;   /* older than the written reading */
+      var done = 0;
+      steamCells.forEach(function (td) {
+        var total = 0, before = 0, paid = 0, off = 0, ok = true;
+        (td.getAttribute('data-steam') || '').split(',').forEach(function (id) {
+          var a = app(id);
+          if (!a || typeof a !== 'object') { ok = false; return; }
+          if (a.price === null) return;   /* free on Steam */
+          if (a.currency !== 'USD' || !isCount(a.price) || !isCount(a.before) || !isCount(a.off) ||
+              a.price > 99999 || a.before > 99999 || a.before < a.price || a.off > 100) { ok = false; return; }
+          total += a.price; before += a.before; off = a.off; paid++;
+        });
+        if (!ok) return;
+        var g2a = parseInt(td.getAttribute('data-g2a') || '', 10);
+        td.textContent = (paid ? money(total) : 'Free') + (td.getAttribute('data-steam-suffix') || '');
+        if (paid > 1) off = Math.floor((before - total) * 100 / before);
+        if (paid && before > total && off > 0) {
+          td.appendChild(document.createTextNode(' '));
+          td.appendChild(el('span', 'steam-off', '-' + off + '%'));
+        }
+        if (paid && isFinite(g2a) && total < g2a) {
+          td.appendChild(document.createTextNode(' '));
+          td.appendChild(el('span', 'steam-win', 'under that G2A price'));
+        }
+        done++;
+      });
+      var today = done && done === steamCells.length ? day(new Date(at)) : null;
+      if (today) reads.forEach(function (e) { e.textContent = today; });
+      var when = Date.now() - at < COUNT_FRESH ? clock(at) : null, shown = 0;
+      if (!when) return;
+      steamPl.forEach(function (td) {
+        var a = app(td.getAttribute('data-steam-players') || '');
+        if (a && isCount(a.players) && a.players < 1e8) { td.textContent = commas(a.players); shown++; }
+      });
+      if (!shown) return;
+      steamPl.forEach(function (td) { td.hidden = false; });
+      all('[data-steam-players-head], [data-steam-players-note]').forEach(function (e) { e.hidden = false; });
+      all('[data-steam-players-when]').forEach(function (e) { e.textContent = when; });
+    });
+  }
 
   /* ---------------------------------------------------------------- YouTube live */
   getJSON(FEED + 'live').then(function (d) {

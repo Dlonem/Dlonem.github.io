@@ -17,7 +17,7 @@
                        before the base mod's (data-base, A Game of Thrones)
      data-rule="age"   stamped after 183 days with no update, or when a major
                        CK3 update has been out for 91 days and the mod has not
-                       updated since; rows marked data-own are exempt
+                       updated since; the site's own mod is held to it too
      both              stamped when the title says it is deprecated,
                        discontinued or abandoned                              */
 (function () {
@@ -52,7 +52,7 @@
       if (base && base.updated && item.updated && item.updated < base.updated - GRACE_DAYS * DAY) {
         return ['base', 'Made before the current build of ' + (table.getAttribute('data-base-name') || 'its base mod') + ' (' + fmtDate(base.updated) + ').'];
       }
-    } else if (rule === 'age' && !row.hasAttribute('data-own') && item.updated) {
+    } else if (rule === 'age' && item.updated) {
       if (now - item.updated > AGE_DAYS * DAY) return ['age', 'No update since ' + fmtDate(item.updated) + '.'];
       if (major && major.date && item.updated < major.date && now - major.date > MAJOR_DAYS * DAY) {
         return ['major', 'Not updated since ' + majorName(major) + ' came out (' + fmtDate(major.date) + ').'];

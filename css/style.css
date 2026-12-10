@@ -1792,3 +1792,20 @@ a.anc[data-hl]{position:relative}
 /* 9 Dec 2026 (round 5): a referral button with what it is said right beside it */
 .g2a-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0}
 .g2a-go span{flex:1 1 16em;color:var(--ink-soft);font-size:.92rem}
+
+/* 9 Dec 2026 (round 6): Steam's price today. A sale chip, a note where Steam is under the G2A price written beside
+   it, the group rows of the Steam table on /games/, and CK3's player count above its update list */
+.steam-off{display:inline-block;padding:1px 7px;border-radius:99px;background:#1B6B41;color:#fff;font-size:.78rem;font-weight:700;white-space:nowrap}
+.steam-win{display:inline-block;color:#1B6B41;font-size:.82rem;font-weight:700;white-space:nowrap}
+.prose table.facts td.steam-now{white-space:nowrap}
+.prose table.facts td[data-g2a].steam-now{white-space:normal}
+.prose table.facts td[data-steam-players]{font-variant-numeric:tabular-nums}
+.prose table.facts td[hidden],.prose table.facts th[hidden]{display:none}
+.prose table.facts tr.steam-group th{padding-top:18px;font:700 .68rem 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid rgba(26,15,66,.22)}
+.rs-scroll table.facts.steam-table{min-width:0}
+@media (max-width:560px){
+  .prose table.facts.steam-table{font-size:.9rem}
+  .prose table.facts.steam-table th,.prose table.facts.steam-table td{padding:9px 6px}
+  .prose table.facts.steam-table td.steam-now{white-space:normal}
+}
+.ck3-news .ck3-players{margin:-4px 0 10px;color:var(--ink-soft);font-size:.92rem}
