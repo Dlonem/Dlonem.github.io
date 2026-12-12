@@ -103,7 +103,7 @@
      "name": "Which release do I take for an older version of CK3?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For CK3 1.19, take v2.35a. For CK3 1.20, take v2.40. The newest release is built for CK3 1.21."
+      "text": "For CK3 1.19, take v2.35a. For CK3 1.20, take v2.40. The newest release is built for CK3 1.21.1."
      }
     },
     {
@@ -304,7 +304,7 @@
 <a class="btn btn-solid" href="https://github.com/Dlonem/CK3SupernaturalMod/releases">Download from GitHub</a>
 <a class="btn" href="https://github.com/Dlonem/CK3SupernaturalMod">Browse the source</a>
 </div>
-<div class="dlmeta"><span>current release on GitHub</span><span>CK3 1.21</span><span>no other mods required</span><span>free, forever</span></div>
+<div class="dlmeta"><span>current release on GitHub</span><span>CK3 1.21.1</span><span>no other mods required</span><span>free, forever</span></div>
 <p class="srcnote" style="text-align:center">On the newest release, open Assets and take <strong>Source code (zip)</strong>. The <code>.tar.gz</code> holds the same files in a format Windows cannot open on its own.</p>
 <p class="srcnote" style="text-align:center;margin-top:10px"><strong>Still on CK3 1.19?</strong> Take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.35a">v2.35a</a>, the last version built for 1.19. That is the one to use with A Game of Thrones until AGOT is updated. <strong>Still on CK3 1.20?</strong> Take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.40">v2.40</a>.</p>
 <p class="srcnote" style="text-align:center;margin-top:10px"><strong>Expect a large download.</strong> The art alone is a few hundred megabytes. That is the mod's real size, and the Workshop copy takes up the same space on your disk.</p>
@@ -321,7 +321,7 @@
 
 <li>
 <h3>Unzip the download and open the outer folder</h3>
-<p>The zip holds one folder named after the release, for example <code>CK3SupernaturalMod-2.43</code>. That folder is only packaging. <strong>Open it</strong>, and you will find the two items the game needs, side by side:</p>
+<p>The zip holds one folder named after the release, for example <code>CK3SupernaturalMod-2.44</code>. That folder is only packaging. <strong>Open it</strong>, and you will find the two items the game needs, side by side:</p>
 <ul>
 <li><code>supernatural_mod</code>: the mod folder, containing <code>common</code>, <code>events</code>, <code>gfx</code>, <code>gui</code>, <code>history</code>, <code>localization</code>, <code>music</code> and <code>descriptor.mod</code></li>
 <li><code>supernatural_mod.mod</code>: a small text file the launcher reads</li>
@@ -340,11 +340,11 @@
 
 <li class="must">
 <h3>Replace the contents of supernatural_mod.mod</h3>
-<p><strong>Do not skip this step.</strong> The <code>supernatural_mod.mod</code> in the download was written on my computer and still points at a folder on my computer. That folder does not exist on yours, so the launcher shows a descriptor error and Supernatural never appears in the list.</p>
+<p><strong>Do not skip this step.</strong> The <code>supernatural_mod.mod</code> in a current download is already right, but one from an older download, or one copied from a Steam install, points at a folder on someone else's computer. That folder does not exist on yours, so the launcher shows a descriptor error and Supernatural never appears in the list. Pasting the text below makes sure.</p>
 <p>Open the file in a plain text editor such as Notepad, delete everything in it, and paste this in:</p>
 <div class="codewrap">
 <button class="copy" type="button" data-copy="mod-descriptor">copy</button>
-<pre id="mod-descriptor">version="2.43"
+<pre id="mod-descriptor">version="2.44"
 picture="thumbnail.png"
 tags={
 	"Alternative History"
@@ -356,7 +356,7 @@ name="Supernatural"
 supported_version="1.21.*"
 path="mod/supernatural_mod"</pre>
 </div>
-<p>This version differs from the shipped file in two ways. The <code>path=</code> line is <strong>relative</strong>: it points at the <code>supernatural_mod</code> folder inside <code>mod</code>, which is correct on any computer. The <code>remote_file_id</code> line is <strong>removed</strong>. That line marks a mod as a Steam Workshop item, and with it left in, the launcher may ignore your folder or replace it.</p>
+<p>Two lines in it matter. The <code>path=</code> line is <strong>relative</strong>: it points at the <code>supernatural_mod</code> folder inside <code>mod</code>, which is correct on any computer. There is <strong>no</strong> <code>remote_file_id</code> line. That line marks a mod as a Steam Workshop item, and with it left in, the launcher may ignore your folder or replace it.</p>
 <p>Save the file as <code>supernatural_mod.mod</code>, not <code>supernatural_mod.mod.txt</code>. On Windows you may need to turn on file extensions to see which one you have.</p>
 </li>
 
@@ -431,7 +431,7 @@ path="mod/supernatural_mod"</pre>
 <details><summary>Why does the manual copy need its .mod file replaced when the Workshop copy does not?</summary>
 <p>The Workshop writes that file for you and points it at the place where Steam stored the mod. A manual download has no such step, so it arrives with the path from the computer the mod was built on, which is mine. Step 3 swaps in a relative path that is right on every computer.</p></details>
 <details><summary>Which release do I take for an older version of CK3?</summary>
-<p>For CK3 1.19, take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.35a">v2.35a</a>. For CK3 1.20, take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.40">v2.40</a>. The newest release is built for CK3 1.21.</p></details>
+<p>For CK3 1.19, take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.35a">v2.35a</a>. For CK3 1.20, take <a href="https://github.com/Dlonem/CK3SupernaturalMod/releases/tag/v2.40">v2.40</a>. The newest release is built for CK3 1.21.1.</p></details>
 <details><summary>Will a manual install update itself?</summary>
 <p>No. You have the version you downloaded and nothing newer. For each new release, delete the old <code>supernatural_mod</code> folder, unzip the new one in its place, and change the <code>version=</code> line in <code>supernatural_mod.mod</code> to match. Watch the repository or join the <a href="https://discord.gg/Efvd2B97xx">Discord</a> to hear about releases.</p></details>
 <details><summary>Can I add Supernatural to a save I already started?</summary>
