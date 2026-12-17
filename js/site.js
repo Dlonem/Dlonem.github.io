@@ -52,7 +52,7 @@
       if (sLoaded) return;                 // already in flight
       sLoaded = true;
       var s = document.createElement('script');
-      s.src = '/js/search.js?v=10';
+      s.src = '/js/search.js?v=11';
       s.onerror = function () { sLoaded = false; };
       document.head.appendChild(s);        // search.js opens itself once parsed
     };
@@ -80,9 +80,17 @@
     btn.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span>';
     list.parentNode.insertBefore(btn, list);
 
+    /* (17 Dec 2026) The open menu floats under the bar. On iPhones an AdSense ad near the top of the page was drawn
+       on top of it and covered the links. While it is open the header grows by the menu's height, so the page, and
+       anything Google put in it, starts below the menu. The bar itself does not move. */
+    var room = function () {
+      header.style.paddingBottom = header.classList.contains('is-open') && innerWidth <= BP ? list.offsetHeight + 'px' : '';
+    };
+    if (window.ResizeObserver) new ResizeObserver(room).observe(list);   /* a sub-list opening inside it */
     var open = function (state) {
       header.classList.toggle('is-open', state);
       btn.setAttribute('aria-expanded', state ? 'true' : 'false');
+      room();
     };
     btn.addEventListener('click', function () {
       open(btn.getAttribute('aria-expanded') !== 'true');
@@ -99,7 +107,7 @@
     });
     // reopening at desktop width must not leave the menu stuck
     addEventListener('resize', function () {
-      if (innerWidth > BP) open(false);
+      if (innerWidth > BP) open(false); else room();
     });
 
     /* ---------------- menus ----------------
@@ -180,8 +188,8 @@
        shortcuts each; the full list of a section's pages lives here.
        It scrolls away with the page; the menu bar itself is what follows you. */
     var BARS = [
-      { t: 'World of Warcraft: Forever', l: [['Overview', '/wow-forever/'], ['Dungeons', '/wow-forever/dungeons/'],
-        ['Classes', '/wow-forever/classes/'], ['Class quiz', '/wow-forever/class-quiz/'], ['Add-ons', '/wow-forever/addons/'],
+      { t: 'WoW Forever', l: [['Overview', '/wow-forever/'], ['Dungeons', '/wow-forever/dungeons/'],
+        ['Classes', '/wow-forever/classes/'], ['Class quiz', '/wow-forever/class-quiz/'], ['Weapons', '/wow-forever/weapons/'], ['Add-ons', '/wow-forever/addons/'],
         ['World PvP', '/wow-forever/world-pvp/'], ['Rulesets', '/wow-forever/rulesets/'], ['Names', '/wow-forever/name-reservation/'],
         ['Our guild', '/community/the-gray-company/']] },
       { t: 'Supernatural', l: [['Overview', '/mods/supernatural/'], ['Wiki', '/mods/supernatural/wiki/'], ['Download', '/mods/supernatural/download/'],
@@ -384,7 +392,7 @@
   (function () {
     if (document.querySelector('script[src^="/js/live.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/js/live.js?v=16';
+    s.src = '/js/live.js?v=18';
     s.async = true;
     document.body.appendChild(s);
   })();

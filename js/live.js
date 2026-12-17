@@ -713,11 +713,17 @@
           img.alt = '';
           img.loading = 'lazy';
           img.decoding = 'async';
-          img.width = 480;
-          img.height = 360;
-          img.onerror = function () { a.remove(); };
-          img.onload = function () { if (img.naturalWidth <= 120) a.remove(); };   /* YouTube's placeholder for a video that is not public */
-          img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+          img.width = 1080;
+          img.height = 1920;
+          /* the Short's own vertical picture: YouTube's 4:3 one puts dimmed copies of the frame down both sides */
+          var older = function () {
+            if (img.src.indexOf('/oardefault.jpg') < 0) return false;
+            img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+            return true;
+          };
+          img.onerror = function () { if (!older()) a.remove(); };
+          img.onload = function () { if (img.naturalWidth <= 120 && !older()) a.remove(); };   /* YouTube's placeholder for a video that is not public */
+          img.src = 'https://i.ytimg.com/vi/' + v.id + '/oardefault.jpg';
           a.appendChild(img);
           a.appendChild(el('span', null, String(v.title).slice(0, 120)));
           row.insertBefore(a, row.firstChild);
@@ -736,8 +742,17 @@
      a grey box. Drop the whole card when that happens. */
   all('a[href*="youtube.com/shorts/"] img[src^="https://i.ytimg.com/vi/"]').forEach(function (img) {
     var card = img.closest ? img.closest('a') : img.parentNode;
-    var check = function () { if (card && img.naturalWidth > 0 && img.naturalWidth <= 120) card.remove(); };
-    if (img.complete) check(); else img.addEventListener('load', check);
+    var check = function () {
+      if (!card || !(img.naturalWidth > 0 && img.naturalWidth <= 120)) return;
+      if (img.src.indexOf('/oardefault.jpg') > -1) {   /* no vertical picture: try the 4:3 one before giving up */
+        img.removeAttribute('srcset');
+        img.src = img.src.replace('/oardefault.jpg', '/hqdefault.jpg');
+        return;
+      }
+      card.remove();
+    };
+    if (img.complete) check();
+    img.addEventListener('load', check);
   });
 
   /* ---------------------------------------------------------------- countdown */
@@ -1034,6 +1049,127 @@
         all('[data-gta-status-card]').forEach(function (e) { e.classList.add('is-alert'); });
       }
       if (live) gta.classList.add('is-live');
+    });
+  }
+
+  /* My own GTA VI videos on that page (<section data-gta-mine="xbox">, 17 Dec 2026). The page ships the videos mineWritten
+     into it. feed.dlonem.com/uploads lists EVERY public upload whose title or tags name the game (read every six
+     hours), and feed.dlonem.com/videos the last few uploads whose title names the game (every 15 minutes). When /uploads answers, the section
+     shows exactly what is public on the channel; until it does, newer uploads are only added. Left out: a title that
+     says PC (while the section says "xbox", everything here was recorded on Xbox Series X), anything already shown
+     mineElsewhere on the page, and every unlisted or private video (neither feed lists them). Newest long video on top,
+     the other long videos under it, Shorts in a row. Text nodes only. */
+  var mine = document.querySelector('[data-gta-mine="xbox"]');
+  var mineShorts = mine && mine.querySelector('[data-gta-mine-shorts]');
+  if (mine && mineShorts) {
+    var mineLongs = mine.querySelector('[data-gta-mine-longs]');
+    var MINE_GTA = /\b(?:Grand Theft Auto|GTA)[\s:]*(?:VI|6)\b/i, MINE_PC = /\bPC\b/;
+    var mineElsewhere = [].filter.call(document.querySelectorAll('[data-yt]'), function (x) { return !mine.contains(x); })
+      .map(function (x) { return x.getAttribute('data-yt'); });
+    var mineClean = function (t) { return String(t || '').replace(/\s*#shorts?\b/ig, '').replace(/\s+/g, ' ').trim().slice(0, 140); };
+    var mineWritten = [].map.call(mine.querySelectorAll('[data-id]'), function (x) {
+      return { id: x.getAttribute('data-id'), title: x.getAttribute('data-title') || '', short: x.getAttribute('data-kind') === 'short',
+               at: x.getAttribute('data-date') || '', el: x };
+    });
+    /* a Short's vertical picture (oardefault) is portrait; a long video has none and YouTube sends a 120x90 stand-in */
+    var minePortrait = function (id) {
+      return new Promise(function (done) {
+        var im = new Image(), t = setTimeout(function () { done(null); }, 5000);
+        im.onload = function () { clearTimeout(t); done(im.naturalHeight > im.naturalWidth); };
+        im.onerror = function () { clearTimeout(t); done(null); };
+        im.src = 'https://i.ytimg.com/vi/' + id + '/oardefault.jpg';
+      });
+    };
+    var mineShortCard = function (v) {
+      var a = el('a', 'gs'), pic = el('span', 'gs-pic'), im = document.createElement('img');
+      a.href = 'https://www.youtube.com/shorts/' + v.id; a.rel = 'noopener'; a.setAttribute('data-id', v.id);
+      im.alt = ''; im.width = 1080; im.height = 1920; im.loading = 'lazy'; im.decoding = 'async';
+      im.addEventListener('error', function () { if (im.src.indexOf('oardefault') > -1) im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; else im.remove(); });
+      im.src = 'https://i.ytimg.com/vi/' + v.id + '/oardefault.jpg';
+      pic.appendChild(im); pic.appendChild(el('span', 'gs-badge', 'Short'));
+      a.appendChild(pic); a.appendChild(el('span', 'gs-t', v.title));
+      return a;
+    };
+    var mineLongCard = function (v) {
+      var a = el('a', 'gv'), im = document.createElement('img');
+      a.href = 'https://www.youtube.com/watch?v=' + v.id; a.rel = 'noopener'; a.setAttribute('data-id', v.id);
+      im.alt = ''; im.width = 320; im.height = 180; im.loading = 'lazy'; im.decoding = 'async';
+      im.addEventListener('error', function () { im.remove(); });
+      im.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+      a.appendChild(im); a.appendChild(el('span', 'gv-t', v.title));
+      return a;
+    };
+    var mineFeatureCard = function (v) {
+      var box = el('div', 'wf-video is-stacked'), a = el('a'), im = document.createElement('img'), body = el('div', 'wv-body');
+      box.setAttribute('data-id', v.id); box.setAttribute('data-kind', 'long');
+      a.href = 'https://www.youtube.com/watch?v=' + v.id; a.rel = 'noopener'; a.setAttribute('data-yt', v.id);
+      a.setAttribute('aria-label', 'Play ' + v.title);
+      im.alt = ''; im.width = 1280; im.height = 720; im.loading = 'lazy'; im.decoding = 'async';
+      im.addEventListener('error', function () { if (im.src.indexOf('maxresdefault') > -1) im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; else im.remove(); });
+      im.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
+      a.appendChild(im); body.appendChild(el('b', null, v.title));
+      box.appendChild(a); box.appendChild(body);
+      return box;
+    };
+    Promise.all([getJSON(FEED + 'uploads'), getJSON(FEED + 'videos')]).then(function (r) {
+      var up = r[0], vi = r[1], seen = {}, list = [];
+      var complete = !!(up && up.ok && up.topics && Array.isArray(up.topics.gta6));
+      /* byTags: /uploads already matched the title or the tags; /videos only has the title, so it must name the game */
+      var take = function (v, short, at, byTags) {
+        if (!v || !YTID.test(String(v.id || '')) || seen[v.id]) return;
+        var t = mineClean(v.title);
+        if (!t || (!byTags && !MINE_GTA.test(t)) || MINE_PC.test(t) || mineElsewhere.indexOf(v.id) > -1) return;
+        seen[v.id] = true;
+        list.push({ id: v.id, title: t, short: short, at: String(at || '') });
+      };
+      if (complete) up.topics.gta6.forEach(function (v) {
+        var s = typeof v.seconds === 'number' && isFinite(v.seconds) ? v.seconds : null;
+        take(v, s === null ? null : (s > 180 ? false : null), v.published, true);   /* over 3 minutes is never a Short */
+      });
+      if (vi && vi.ok && vi.items) vi.items.forEach(function (v) {
+        if (seen[v.id]) { list.forEach(function (x) { if (x.id === v.id && x.short === null) x.short = !!v.short; }); return; }
+        take(v, !!v.short, v.date);
+      });
+      if (!complete || !list.length) {
+        /* the videos written into the page, each from the publish time written on it (data-date), so the page can go up
+           before a scheduled video is public. Also when /uploads answers with nothing: an empty answer never blanks it. */
+        var mineNow = Date.now();
+        mineWritten.forEach(function (w) {
+          if (seen[w.id] || Date.parse(w.at) > mineNow) return;
+          seen[w.id] = true;
+          list.push({ id: w.id, title: w.title, short: w.short, at: w.at, el: w.el });
+        });
+      } else {
+        list.forEach(function (x) { mineWritten.forEach(function (w) { if (w.id === x.id) { x.el = w.el; if (x.short === null) x.short = w.short; } }); });
+      }
+      Promise.all(list.map(function (x) { return x.short === null ? minePortrait(x.id) : Promise.resolve(x.short); })).then(function (kinds) {
+        list.forEach(function (x, i) { x.short = kinds[i] === true; });
+        list.sort(function (p, q) { return String(q.at).localeCompare(String(p.at)); });
+        var longs = list.filter(function (x) { return !x.short; }), shorts = list.filter(function (x) { return x.short; });
+        var top = mine.querySelector('.wf-video[data-id]');
+        if (longs.length) {
+          var f = longs[0].el && longs[0].el.classList.contains('wf-video') ? longs[0].el : mineFeatureCard(longs[0]);
+          if (top && top !== f) top.parentNode.replaceChild(f, top);
+          else if (!top) mineShorts.parentNode.insertBefore(f, mineShorts);
+        } else if (top) {
+          top.parentNode.removeChild(top);
+        }
+        if (mineLongs) {
+          mineLongs.textContent = '';
+          longs.slice(1, 7).forEach(function (x) { mineLongs.appendChild(mineLongCard(x)); });
+          mineLongs.hidden = longs.length < 2;
+        }
+        mineShorts.textContent = '';
+        shorts.slice(0, 12).forEach(function (x) { mineShorts.appendChild(x.el && x.el.classList.contains('gs') ? x.el : mineShortCard(x)); });
+        mineShorts.hidden = !shorts.length;
+        /* nothing out yet: no empty section, and no contents link pointing at it */
+        var mineNone = !longs.length && !shorts.length;
+        mine.style.display = mineNone ? 'none' : '';
+        [].forEach.call(document.querySelectorAll('a[href="#' + mine.id + '"]'), function (a) {
+          var li = a.closest ? a.closest('li') : null;
+          (li || a).style.display = mineNone ? 'none' : '';
+        });
+      });
     });
   }
 

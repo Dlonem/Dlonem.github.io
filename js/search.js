@@ -35,6 +35,7 @@
     '/wow-forever/dungeons/': 'dungeons dungeon instances instance guides',
     '/store/': 'store shop merch shirt shirts hoodie hoodies mug mugs tee buy spreadshirt',
     '/wow-forever/class-quiz/': 'quiz class picker which class should i play test',
+    '/wow-forever/weapons/': 'weapon weapons skill skills trainer trainers master axe axes mace maces sword swords polearm polearms staff staves dagger daggers fist bow bows gun guns crossbow crossbows thrown wand wands buliwyf stonehand woo ping paladin rogue shaman',
     '/wow-forever/addons/': 'addons add-ons addon ui curseforge weakauras elvui',
     '/wow-forever/rulesets/': 'ruleset rulesets pvp hardcore roleplay rp-pvp server realm',
     '/wow-forever/name-reservation/': 'name names reservation reserve second surname character',
