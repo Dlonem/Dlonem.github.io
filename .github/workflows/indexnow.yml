@@ -1,0 +1,31 @@
+# Tells IndexNow (Bing, and through it Yahoo and DuckDuckGo) which pages changed, right after a push that changes
+# sitemap.xml. Runs on GitHub's servers; the script is .github/indexnow.py and explains itself.
+# Added 18 Dec 2026: the same request from the feed.dlonem.com Worker was refused every hour (429).
+# "Run workflow" on the Actions tab sends every address once.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Tell IndexNow which pages changed
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/indexnow.py "$BEFORE"

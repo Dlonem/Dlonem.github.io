@@ -84,9 +84,19 @@
        on top of it and covered the links. While it is open the header grows by the menu's height, so the page, and
        anything Google put in it, starts below the menu. The bar itself does not move. */
     var room = function () {
-      header.style.paddingBottom = header.classList.contains('is-open') && innerWidth <= BP ? list.offsetHeight + 'px' : '';
+      header.style.paddingBottom = '';
+      if (!header.classList.contains('is-open') || innerWidth > BP) return;
+      /* only the room the menu still needs below whatever the header already holds (Google sometimes puts an ad in it).
+         Layout positions, not on-screen ones: the menu slides down 8px as it opens, and that slide must not count. */
+      var bar = list.offsetParent || list.parentNode;
+      var need = bar.offsetTop + list.offsetTop + list.offsetHeight - header.clientHeight;
+      if (need > 0) header.style.paddingBottom = Math.ceil(need) + 'px';
     };
-    if (window.ResizeObserver) new ResizeObserver(room).observe(list);   /* a sub-list opening inside it */
+    if (window.ResizeObserver) {
+      var watch = new ResizeObserver(room);
+      watch.observe(list);     /* a sub-list opening inside it */
+      watch.observe(header);   /* something landing in the header */
+    }
     var open = function (state) {
       header.classList.toggle('is-open', state);
       btn.setAttribute('aria-expanded', state ? 'true' : 'false');
@@ -149,12 +159,13 @@
       games: { items: [
         { t: 'Recommended games', d: 'What I play, and buying keys safely', u: '/games/', i: I + 'games.png',
           x: [['Heavy rotation', '/games/#in-heavy-rotation'], ['Steam prices', '/games/#steam-prices-now'], ['Buying keys', '/games/#buying-keys-without-getting-burned']] },
-        { t: 'GTA 6 on PC', d: 'What is confirmed, and what is not', u: '/games/gta-6-pc/', i: I + 'games.png' },
-        { t: 'World of Warcraft: Forever', d: 'Guides from my own runs', u: '/wow-forever/', i: I + 'wow-forever.png',
+        { t: 'GTA 6 on PC', d: 'What is confirmed, and what is not', u: '/games/gta-6-pc/', i: I + 'menu-gta-6.png',
+          x: [['My GTA 6 videos', '/games/gta-6-pc/#my-gta-6-videos']] },
+        { t: 'World of Warcraft: Forever', d: 'Guides from my own runs', u: '/wow-forever/', i: I + 'menu-wow-forever.png',
           x: [['Dungeons', '/wow-forever/dungeons/'], ['Add-ons', '/wow-forever/addons/']] },
         { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'T6ZpuQBgWH' },
-        { t: 'Crusader Kings III', d: 'Two mods and a repair guide', u: '/mods/', i: I + 'spn.png',
-          x: [['Supernatural', '/mods/supernatural/'], ['The Long Night', '/mods/the-long-night/']] }
+        { t: 'Crusader Kings III', d: 'Two mods and two guides', u: '/mods/', i: I + 'menu-ck3.png',
+          x: [['Supernatural', '/mods/supernatural/'], ['The Long Night', '/mods/the-long-night/'], ['Trade', '/ck3/trade/']] }
       ], foot: ['All the WoW Forever guides', '/games/#wow-forever-guides'] },
       comm: { items: [
         { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'T6ZpuQBgWH',
@@ -385,6 +396,100 @@
     document.head.appendChild(a);
   }
 
+  /* ---------------- visit counts and the cookie choice ----------------
+     Cloudflare Web Analytics sets no cookies and counts every visit: page views and where visits come from.
+     dlonem.com is served by GitHub, not through Cloudflare, so this is Cloudflare's beacon with the site token.
+     Google Analytics adds time on page, returning visitors and which pages earn. It sets cookies, so it loads
+     only after "Accept all". "Necessary only" keeps it off and (through the one-line script in the head of
+     every ad page) asks Google for ads that are not personalized. The choice stays in this browser
+     ('dl-consent'); the privacy page's button reopens the panel. It sits above the scroll reveal on purpose:
+     that section returns early and anything after it may never run. */
+  var CF_TOKEN = 'ab5f6e0a28584cdaa0044d4d1703f071';
+  var GA_ID = 'G-7C8P2K0B1P';
+  if (CF_TOKEN && !document.querySelector('script[data-cf-beacon]')) {
+    var cfb = document.createElement('script');
+    cfb.type = 'module';                      /* as in Cloudflare's own snippet */
+    cfb.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cfb.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+    document.head.appendChild(cfb);
+  }
+  (function () {
+    var KEY = 'dl-consent';
+    var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    var put = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+    var loadGA = function () {
+      if (!GA_ID || window.__dlGA) return;
+      window.__dlGA = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(g);
+    };
+    var clearGA = function () {
+      window['ga-disable-' + GA_ID] = true;
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n === '_ga' || n.indexOf('_ga_') === 0) {
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = n + '=; Max-Age=0; path=/' + d;
+          });
+        }
+      });
+    };
+    var panel = null;
+    var shut = function () {
+      if (panel) { panel.parentNode.removeChild(panel); panel = null; }
+      root.classList.remove('has-consent');
+    };
+    var choose = function (v) {
+      var was = get();
+      put(v);
+      shut();
+      if (v === 'all') { loadGA(); return; }
+      clearGA();
+      if (was === 'all') location.reload();   /* Google Analytics and personalized ads were on for this page */
+    };
+    var el = function (tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+    var open = function () {
+      if (panel) return;
+      panel = el('section', 'consent');
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-label', 'Cookie choice');
+      panel.appendChild(el('p', 'consent-t', 'Cookies'));
+      panel.appendChild(el('p', 'consent-p', 'I use Google Analytics to see which pages help people. It sets cookies only if you choose Accept all. '
+        + 'The ads here come from Google, and Necessary only asks Google not to personalize them.'));
+      var row = el('div', 'consent-b');
+      var no = el('button', 'consent-no', 'Necessary only');
+      var yes = el('button', 'consent-yes', 'Accept all');
+      no.type = yes.type = 'button';
+      no.addEventListener('click', function () { choose('necessary'); });
+      yes.addEventListener('click', function () { choose('all'); });
+      var more = el('a', 'consent-a', 'Privacy policy');
+      more.href = '/privacy/#analytics';
+      row.appendChild(no); row.appendChild(yes); row.appendChild(more);
+      panel.appendChild(row);
+      document.body.appendChild(panel);
+      root.classList.add('has-consent');
+    };
+    var now = get();
+    if (now === 'all') loadGA();
+    else if (now !== 'necessary') open();
+    [].slice.call(document.querySelectorAll('[data-consent-open]')).forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () { shut(); open(); });
+    });
+  })();
+
   /* the live parts of the site (numbers, Discord counts and icons, the YouTube
      live notice) live in one file, loaded here so every page gets it. It must stay ABOVE the scroll
      reveal: that section returns early (reduced motion, no observer, a page
@@ -392,7 +497,7 @@
   (function () {
     if (document.querySelector('script[src^="/js/live.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/js/live.js?v=18';
+    s.src = '/js/live.js?v=19';
     s.async = true;
     document.body.appendChild(s);
   })();
@@ -698,7 +803,99 @@
     var go = el('a', 'btn btn-solid', 'Have a look'); go.href = '/store/'; go.addEventListener('click', finish);
     var no = el('button', '', 'Not now'); no.type = 'button'; no.addEventListener('click', finish);
     row.appendChild(go); row.appendChild(no); card.appendChild(p); card.appendChild(row);
-    setTimeout(function () { document.body.appendChild(card); }, 6000);
+    setTimeout(function () { if (!root.hasAttribute('data-wn')) document.body.appendChild(card); }, 6000);   // one card a page
+  })();
+
+  /* ---------------- new since your last visit ----------------
+     Someone coming back after a week or more gets one small card, bottom
+     corner, a few seconds after the page opens, listing the news posts dated
+     after the last ones they saw. It shows once: after it has been on screen,
+     those posts count as seen, so it does not follow them from page to page.
+     It reads news/latest.json, which build_news.py writes from the news posts,
+     so only things that get a post show here, never small fixes. Never on
+     /news/, never while the cookie panel is open, and never on the same page
+     as the store nudge.
+     Personal order: with "Accept all", each page read adds one to what it is
+     about (Supernatural, The Long Night, CK3, WoW Forever, The Gray Company,
+     GTA 6, each app). A post about something read scores 3 a page; a post in
+     the same family (a Supernatural post for someone who reads the CK3 trade
+     guide) scores 1 a page. Highest score first, then newest. With no counts
+     (a new reader, or "Necessary only", which keeps none and clears them) it
+     is simply newest first. Kept in localStorage under dl-visit (when they
+     were last here, the newest post already seen, the counts). Nothing is
+     sent anywhere. (18 Dec 2026) */
+  (function () {
+    var KEY = 'dl-visit', AWAY = 7 * 864e5, now = Date.now(), path = location.pathname;
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function day(ms) { var d = new Date(ms); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function said(iso) { var p = iso.split('-'); return (+p[2]) + ' ' + MONTHS[+p[1] - 1]; }
+    // what a page is about, most specific first; GROUP puts related ones in one family
+    var KEYS = [[/^\/(mods\/supernatural|supernatural)\b/, 'spn'], [/^\/mods\/the-long-night\b/, 'tln'],
+      [/^\/(mods|ck3|ck3-mod-help)\b/, 'ck3'], [/^\/wow-forever\b/, 'wow'],
+      [/^\/(gray|grey|graycompany|greycompany|gray-company|grey-company|community\/the-gr[ae]y-company)\b/, 'grey'],
+      [/^\/games\/gta-6/, 'gta'], [/^\/(apps\/thc-break-buddy|thc)\b/, 'thc'],
+      [/^\/(apps\/caffeine-break-buddy|caffeine|caffeine-break)\b/, 'caffeine'],
+      [/^\/(apps\/nicotine-break-buddy|nicotine|quit-nicotine)\b/, 'nicotine'],
+      [/^\/(apps\/tiny-dragon-hoard|dragon)\b/, 'tdh'], [/^\/apps\b/, 'apps']];
+    var GROUP = { spn: 'ck3', tln: 'ck3', ck3: 'ck3', wow: 'wow', grey: 'wow', gta: 'gta',
+      thc: 'apps', caffeine: 'apps', nicotine: 'apps', tdh: 'apps', apps: 'apps' };
+    var topic = '';
+    for (var i = 0; i < KEYS.length && !topic; i++) if (KEYS[i][0].test(path)) topic = KEYS[i][1];
+    var counting = false;
+    try { counting = localStorage.getItem('dl-consent') === 'all'; } catch (e) {}
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+    var ok = s && typeof s === 'object' && typeof s.last === 'number' && /^\d{4}-\d\d-\d\d$/.test(s.since || '');
+    var away = ok ? now - s.last : 0, before = ok ? s.last : now;
+    if (!ok) s = { last: now, since: day(now), t: {} };
+    s.last = now;
+    if (!s.t || typeof s.t !== 'object' || !counting) s.t = {};           // counts only with Accept all
+    if (topic && counting) s.t[topic] = Math.min((+s.t[topic] || 0) + 1, 9999);
+    var onNews = path.indexOf('/news/') === 0;
+    if (onNews && day(now) > s.since) s.since = day(now);                 // reading the news already
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    save();
+    if (!ok || away < AWAY || onNews || !window.fetch) return;            // only after a week or more away
+    root.setAttribute('data-wn', '');                                     // the store nudge sits this page out
+    fetch('/news/latest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var posts = (j && j.posts || []).filter(function (x) {
+        return x && /^\d{4}-\d\d-\d\d$/.test(x.d) && x.d > s.since && typeof x.t === 'string' && /^\/[^\/]/.test(x.u || '');
+      });
+      if (!posts.length) return;
+      posts.forEach(function (x) {
+        var ks = Array.isArray(x.i) ? x.i : [], sc = 0;
+        Object.keys(s.t).forEach(function (k) {
+          var n = +s.t[k] || 0;
+          if (ks.indexOf(k) > -1) sc += 3 * n;                              // about what they read
+          else if (GROUP[k] && ks.some(function (q) { return GROUP[q] === GROUP[k]; })) sc += n;   // same family
+        });
+        x.sc = sc;
+      });
+      posts.sort(function (a, b) { return b.sc - a.sc || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0); });
+      var newest = posts.reduce(function (m, x) { return x.d > m ? x.d : m; }, '');
+      function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+      function close() { if (card.parentNode) card.parentNode.removeChild(card); }
+      var card = el('aside', 'nudge whatsnew'); card.setAttribute('aria-label', 'New since your last visit');
+      var p = el('p'); p.appendChild(el('b', '', 'New since your last visit'));
+      p.appendChild(document.createTextNode('You were last here on ' + said(day(before)) + '.'));
+      var ul = el('ul', 'wn-list');
+      var max = matchMedia('(max-width: 600px)').matches ? 2 : 3;          // a phone gets a shorter card
+      posts.slice(0, max).forEach(function (x) {
+        var li = el('li'), a = el('a', '', x.t); a.href = x.u; a.addEventListener('click', close);
+        li.appendChild(el('span', 'wn-p', (x.p || '') + (x.v ? ' ' + x.v : '') + ' \u00b7 ' + said(x.d)));
+        li.appendChild(a); ul.appendChild(li);
+      });
+      var row = el('div', 'nudge-row');
+      if (posts.length > max) { var more = el('a', 'wn-more', 'See ' + (posts.length - max) + ' more on the news page'); more.href = '/news/'; more.addEventListener('click', close); row.appendChild(more); }
+      var no = el('button', 'btn btn-solid', 'Got it'); no.type = 'button'; no.addEventListener('click', close); row.appendChild(no);
+      card.appendChild(p); card.appendChild(ul); card.appendChild(row);
+      setTimeout(function () {
+        // not over the cookie panel or another card; the posts count as seen once it is really on screen
+        if (document.querySelector('.nudge') || root.classList.contains('has-consent')) return;
+        document.body.appendChild(card);
+        if (newest > s.since) { s.since = newest; save(); }
+      }, 4000);
+    }).catch(function () {});
   })();
 
   /* ---------------- scroll reveal ---------------- */

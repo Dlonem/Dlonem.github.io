@@ -1135,7 +1135,9 @@
            before a scheduled video is public. Also when /uploads answers with nothing: an empty answer never blanks it. */
         var mineNow = Date.now();
         mineWritten.forEach(function (w) {
-          if (seen[w.id] || Date.parse(w.at) > mineNow) return;
+          /* already listed by the feed: keep the written card, with its line and chapters */
+          if (seen[w.id]) { list.forEach(function (x) { if (x.id === w.id) { x.el = w.el; if (x.short === null) x.short = w.short; } }); return; }
+          if (Date.parse(w.at) > mineNow) return;
           seen[w.id] = true;
           list.push({ id: w.id, title: w.title, short: w.short, at: w.at, el: w.el });
         });

@@ -611,6 +611,7 @@ details summary::marker{transition:none}
   .nav-toggle{ display:inline-flex }
   .nav .nav-inner nav{
     position:absolute; left:0; right:0; top:100%;
+    z-index:1000;   /* above an ad Google puts in the header after the bar (its frame is positioned and comes later) */
     flex-direction:column; align-items:stretch; gap:4px;
     padding:10px 14px 16px;
     /* solid, not translucent: a nested backdrop-filter inside the header's own
@@ -1262,6 +1263,13 @@ code{
 .qchain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;font-size:.84rem}
 .qchain span{background:#EEF1FB;border:1px solid #D8DEF5;border-radius:8px;padding:5px 9px;font-weight:600}
 .qchain i{font-style:normal;color:var(--ink-soft)}
+/* (17 Dec 2026, live check) AdSense Auto ads put a 280 px ad inside the header, after the bar, on most pages. The header
+   is pinned to the top on wide screens, so the ad stayed over the top of the screen while scrolling. A header holding
+   anything that is not the bar or the lights stops pinning for that page view, and the ad scrolls away like a banner
+   at the top of the page. Nothing Google places is hidden or moved. */
+.nav:has(> :not(.nav-inner):not(.lights):not(script):not(style)){position:relative;top:auto}
+.nav > :not(.nav-inner):not(.lights):not(script):not(style){margin:0;padding:10px 0}
+
 /* the video card (redone 17 Dec 2026). Wide screens: the picture on the left fills its side top to bottom, the title
    and its line sit beside it, and the chapter pills run along the bottom under both. Phones and .is-stacked: picture
    on top, then the title, then the same chapter strip. The picture box is 16:9 from ::before, so a card keeps its
@@ -2037,3 +2045,38 @@ a.anc[data-hl]{position:relative}
 .gta-shorts[hidden],.gf-vids[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.gs-pic img,.wpn-cls{transition:none}}
 @media (max-width:700px){.gta-shorts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- the cookie choice (18 Dec 2026) ----------
+   A card at the bottom of the screen until the visitor chooses. It never covers the menu (the header is z 50 and
+   this sits below the search and drawer layers). The store nudge waits while it is open. */
+.consent{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:65;
+  max-width:600px;margin:0 auto;padding:16px 18px;border-radius:16px;background:#fff;color:#1a1b3a;
+  box-shadow:0 14px 44px rgba(20,16,60,.26);border:1px solid rgba(70,60,140,.14);font-size:.92rem;line-height:1.5;
+  animation:nudgein .4s ease-out}
+.consent-t{font-family:'Unbounded',sans-serif;font-weight:700;font-size:.95rem;margin:0 0 4px}
+.consent-p{margin:0 0 12px}
+.consent-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.consent-b button{min-height:44px;padding:10px 20px;border-radius:999px;font-family:inherit;font-weight:600;font-size:.92rem;line-height:1.2;cursor:pointer}
+.consent-no{background:#fff;color:#1a1b3a;border:2px solid #2A4FB8}
+.consent-yes{background:var(--grad-brand);color:#fff;border:2px solid transparent}
+.consent-b button:focus-visible{outline:3px solid #8FE7F2;outline-offset:2px}
+.consent-a{margin-left:auto;color:#2A4FB8;font-weight:600}
+.has-consent .nudge{display:none}
+@media (max-width:480px){.consent-b button{flex:1 1 40%}.consent-a{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.consent{animation:none}}
+.consent-open{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid #2A4FB8;background:#fff;
+  color:#1a1b3a;font-family:inherit;font-weight:600;font-size:.92rem;line-height:1.2;cursor:pointer}
+
+/* new since your last visit (js/site.js, 18 Dec 2026): the store nudge's card with a short list */
+.whatsnew{max-width:340px}
+.wn-list{list-style:none;margin:0 0 10px;padding:0}
+.wn-list li{padding:6px 0;border-top:1px solid rgba(70,60,140,.1)}
+.wn-list li:first-child{border-top:0;padding-top:0}
+.wn-p{display:block;font-size:.78rem;opacity:.7;margin-bottom:1px}
+.wn-list a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:rgba(70,60,140,.35);text-underline-offset:2px}
+.wn-list a:hover{text-decoration-color:currentColor}
+.whatsnew .nudge-row{justify-content:space-between;gap:12px}
+.whatsnew .nudge-row .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;font-size:.88rem;font-weight:600;line-height:1;opacity:1;margin-left:auto}
+.whatsnew .nudge-row .btn-solid{background:var(--grad-brand);color:#fff}
+.wn-more{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:2px}
+.wn-more:hover{opacity:1}
