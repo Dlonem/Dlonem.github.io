@@ -161,6 +161,8 @@
           x: [['Heavy rotation', '/games/#in-heavy-rotation'], ['Steam prices', '/games/#steam-prices-now'], ['Buying keys', '/games/#buying-keys-without-getting-burned']] },
         { t: 'GTA 6 on PC', d: 'What is confirmed, and what is not', u: '/games/gta-6-pc/', i: I + 'menu-gta-6.png',
           x: [['My GTA 6 videos', '/games/gta-6-pc/#my-gta-6-videos']] },
+        { t: 'Battle for Middle-earth', d: 'Install all three games today', u: '/games/battle-for-middle-earth/', i: I + 'menu-bfme.png',
+          x: [['Fixes', '/games/battle-for-middle-earth/#fixes'], ['Play with a friend', '/games/battle-for-middle-earth/#play-with-a-friend']] },
         { t: 'World of Warcraft: Forever', d: 'Guides from my own runs', u: '/wow-forever/', i: I + 'menu-wow-forever.png',
           x: [['Dungeons', '/wow-forever/dungeons/'], ['Add-ons', '/wow-forever/addons/']] },
         { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'T6ZpuQBgWH' },
@@ -214,7 +216,7 @@
       { t: 'Taking a break', l: [['Tolerance break', '/tolerance-break/'], ['Caffeine break', '/caffeine-break/'],
         ['Quitting nicotine', '/quit-nicotine/'], ['The apps', '/apps/']] },
       { t: 'Community', l: [['All communities', '/community/'], ['The Gray Company', '/community/the-gray-company/'], ['The Game Center', '/tgc/']] },
-      { t: 'Games', l: [['Recommended games', '/games/'], ['Buying on G2A', '/games/g2a/'], ['GTA 6 on PC', '/games/gta-6-pc/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
+      { t: 'Games', l: [['Recommended games', '/games/'], ['Buying on G2A', '/games/g2a/'], ['GTA 6 on PC', '/games/gta-6-pc/'], ['Battle for Middle-earth', '/games/battle-for-middle-earth/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
       { t: 'Tech', l: [['Moving to a new UGREEN NAS', '/tech/ugreen-nas-drive-migration/']] },
       { t: 'News', l: [['Latest', '/news/'], ['2025', '/news/2025/'], ['2024', '/news/2024/'], ['2023', '/news/2023/'], ['2022', '/news/2022/']] },
       { t: 'Dlonem', l: [['About', '/about/'], ['Legacy', '/legacy/'], ['Store', '/store/'], ['Support', '/support/'], ['Privacy', '/privacy/']] }

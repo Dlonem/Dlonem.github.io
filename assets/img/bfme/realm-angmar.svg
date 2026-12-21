@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Snow peaks and a frozen keep under a pale blue aurora, with snow falling">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040A18"/><stop offset=".55" stop-color="#0E2748"/><stop offset="1" stop-color="#3A6E9E"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86CCFF" stop-opacity="0"/><stop offset=".5" stop-color="#8FE7E0" stop-opacity=".55"/><stop offset="1" stop-color="#86CCFF" stop-opacity="0"/></linearGradient>
+<filter id="b" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<style>.n{animation:n 9s linear infinite}.n2{animation-duration:13s;animation-delay:-5s}.n3{animation-duration:17s;animation-delay:-9s}@keyframes n{0%{transform:translate(0,-40px)}100%{transform:translate(-50px,440px)}}.w{animation:w 8s ease-in-out infinite}@keyframes w{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.n,.w{animation:none}}</style>
+<rect width="1200" height="420" fill="url(#s)"/>
+<g class="w" filter="url(#b)"><path fill="url(#a)" d="M-20 150C160 60 320 170 520 96S900 40 1220 130V214C900 120 720 196 520 180S160 150-20 236Z"/><path fill="url(#a)" opacity=".6" d="M-20 70C220 20 420 96 640 52S1000 16 1220 60V120C1000 76 820 110 640 110S220 80-20 130Z"/></g>
+<g fill="#E6F5FF"><circle cx="90" cy="48" r="1.4"/><circle cx="260" cy="30" r="1.1"/><circle cx="430" cy="66" r="1.5"/><circle cx="700" cy="28" r="1.2"/><circle cx="860" cy="70" r="1.4"/><circle cx="1040" cy="36" r="1.1"/><circle cx="1150" cy="92" r="1.5"/><circle cx="560" cy="34" r="1"/></g>
+<path fill="#1C4676" d="M0 320 110 196 170 262 270 150 360 270 430 214 520 320 700 320 790 180 870 286 960 206 1050 300 1130 232 1200 290V420H0Z"/>
+<path fill="#E6F5FF" d="M270 150 302 192 284 186 270 204 254 184 238 192ZM790 180 818 216 800 212 788 228 774 210 762 218ZM110 196 134 228 118 222 108 236 94 220ZM960 206 984 236 968 232 958 246 944 230ZM1130 232 1150 256 1136 252 1126 264 1114 250ZM430 214 450 240 436 236 428 248 416 236Z"/>
+<path fill="#0C2140" d="M0 360 120 300 220 344 330 290 440 350 540 318 560 330V230l14-34 14 34v30h20v-70l18-44 18 44v70h20v-30l14-34 14 34v100l60-22 110 44 100-52 120 50 110-40 90 30V420H0Z"/>
+<rect x="622" y="214" width="8" height="18" rx="4" fill="#BFE6FF"/><rect x="571" y="262" width="6" height="12" rx="3" fill="#86CCFF"/><rect x="675" y="262" width="6" height="12" rx="3" fill="#86CCFF"/>
+<path fill="#061022" d="M0 420V396L140 378 300 400 470 380 640 402 800 382 960 400 1100 380 1200 392V420Z"/>
+<path fill="#E6F5FF" opacity=".18" d="M0 398 140 378 300 400 470 380 640 402 800 382 960 400 1100 380 1200 392V398L1100 386 960 406 800 388 640 408 470 386 300 406 140 384 0 404Z"/>
+<g fill="#fff"><circle class="n" cx="120" cy="0" r="2"/><circle class="n n2" cx="300" cy="0" r="1.6"/><circle class="n n3" cx="470" cy="0" r="2.2"/><circle class="n" cx="640" cy="0" r="1.5"/><circle class="n n2" cx="800" cy="0" r="2"/><circle class="n n3" cx="960" cy="0" r="1.7"/><circle class="n" cx="1100" cy="0" r="2.1"/><circle class="n n2" cx="1180" cy="0" r="1.5"/><circle class="n n3" cx="220" cy="0" r="1.4"/><circle class="n n2" cx="560" cy="0" r="1.8"/><circle class="n n3" cx="1030" cy="0" r="1.6"/><circle class="n" cx="400" cy="0" r="1.3"/></g>
+</svg>

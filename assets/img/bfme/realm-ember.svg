@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="A volcano under a red sky with a ring of fire above the peaks">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120303"/><stop offset=".45" stop-color="#3D0B06"/><stop offset=".8" stop-color="#A3240F"/><stop offset="1" stop-color="#FF6A2A"/></linearGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB347" stop-opacity=".75"/><stop offset=".45" stop-color="#FF5A2B" stop-opacity=".32"/><stop offset="1" stop-color="#FF5A2B" stop-opacity="0"/></radialGradient>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2A6"/><stop offset=".5" stop-color="#FF8A3A"/><stop offset="1" stop-color="#E0301E"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#E0301E" stop-opacity=".1"/></linearGradient>
+</defs>
+<style>.e{animation:u 7s linear infinite}.e2{animation-duration:9s;animation-delay:-3s}.e3{animation-duration:11s;animation-delay:-6s}@keyframes u{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-260px);opacity:0}}.p{animation:p 5s ease-in-out infinite}@keyframes p{50%{opacity:.72}}@media (prefers-reduced-motion:reduce){.e,.p{animation:none}}</style>
+<rect width="1200" height="420" fill="url(#s)"/>
+<ellipse class="p" cx="600" cy="150" rx="330" ry="150" fill="url(#g)"/>
+<circle cx="600" cy="138" r="52" fill="#190404" stroke="url(#r)" stroke-width="9"/>
+<circle cx="600" cy="138" r="62" fill="none" stroke="#FF8A3A" stroke-opacity=".35" stroke-width="3"/>
+<path fill="#4A0E08" d="M0 330 70 262 120 300 190 222 250 290 320 240 380 300 450 250 520 310 680 310 760 246 830 300 900 232 960 296 1040 226 1110 300 1160 262 1200 300V420H0Z"/>
+<path fill="#2A0705" d="M0 372 60 330 130 356 210 300 290 350 372 316 430 352 508 232 548 214 566 222 600 214 634 222 652 214 692 232 770 352 838 318 920 352 1000 302 1080 356 1150 326 1200 356V420H0Z"/>
+<path fill="url(#l)" d="M560 222 574 232 566 300 556 360 548 300ZM626 222 640 222 650 290 664 372 640 300Z" opacity=".9"/>
+<ellipse cx="600" cy="218" rx="50" ry="7" fill="#FFB347"/>
+<path fill="#120303" d="M0 420V392L90 372 180 396 300 366 420 398 560 380 700 400 820 372 940 398 1060 374 1200 394V420Z"/>
+<g fill="#FFB347"><circle class="e" cx="540" cy="330" r="2.2"/><circle class="e e2" cx="612" cy="322" r="1.8"/><circle class="e e3" cx="668" cy="336" r="2.4"/><circle class="e e2" cx="470" cy="346" r="1.6"/><circle class="e" cx="738" cy="348" r="1.7"/><circle class="e e3" cx="586" cy="340" r="1.4"/><circle class="e e3" cx="250" cy="360" r="1.5"/><circle class="e e2" cx="950" cy="362" r="1.6"/></g>
+</svg>

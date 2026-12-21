@@ -1,0 +1,118 @@
+/* /games/battle-for-middle-earth/ only. Built by claude-tools/build_bfme.py; the token in the page's <link> must move when this file changes.
+   One page, three realms: ember red (the first game), forest green (the second), Angmar snow-blue (the expansion).
+   Every band carries its own colours in plain CSS, so the page reads the same with JavaScript off. js/bfme.js only lights
+   the "Pick your game" bar and the progress line as you scroll. */
+:root{--bf-accent:#C9A45A;--bf-ink:#F6EFE2}
+body.bfme[data-realm="ember"]{--bf-accent:#FF5A2B}
+body.bfme[data-realm="greenwood"]{--bf-accent:#46C277}
+body.bfme[data-realm="angmar"]{--bf-accent:#86CCFF}
+
+/* hero: the words, then the three pictures side by side (never behind the words) */
+.hero.bfme-hero{animation:none;background:linear-gradient(180deg,#0B0A12 0%,#15101C 55%,#1B1420 100%);padding-bottom:0}
+.hero.bfme-hero::before,.hero.bfme-hero::after{display:none}
+.hero.bfme-hero .spark{display:none}
+.hero.bfme-hero .eyebrow{color:#E7C65A}
+.hero.bfme-hero .lede{max-width:720px}
+.hero.bfme-hero .wf-byline{color:rgba(255,255,255,.94)}
+.bfme-trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:38px}
+.bfme-trip a{display:block;position:relative;overflow:hidden;height:210px;text-decoration:none;color:#fff}
+.bfme-trip img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform .5s ease}
+.bfme-trip a:hover img,.bfme-trip a:focus-visible img{transform:scale(1.04)}
+.bfme-trip a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.bfme-trip span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font:600 .82rem 'Unbounded',sans-serif;letter-spacing:.02em;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72))}
+.bfme-trip small{display:block;font:.68rem 'Space Mono',monospace;letter-spacing:.08em;opacity:.9;margin-top:2px}
+@media (max-width:640px){.bfme-trip{margin-top:26px}.bfme-trip a{height:128px}.bfme-trip span{font-size:.6rem;padding:18px 4px 8px}.bfme-trip small{font-size:.56rem}}
+
+/* the download card: ours, with one button to the team's own page */
+.bfme-get{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:22px 0 6px;padding:22px 24px;border-radius:18px;color:#F6EFE2;
+  background:linear-gradient(110deg,#3A0C07 0%,#2A1608 34%,#0E3A22 66%,#10294A 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(12,10,20,.22)}
+.bfme-get .bg-k{display:block;font:.7rem 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#E7C65A}
+.bfme-get b.bg-t{display:block;font:600 1.3rem/1.25 'Unbounded',sans-serif;margin:4px 0 2px;color:#fff}
+.bfme-get .bg-by{display:block;font-size:.86rem;color:rgba(255,255,255,.86)}
+.bfme-get .bg-note{display:block;font-size:.86rem;color:rgba(255,255,255,.86);margin-top:10px;line-height:1.55}
+.bfme-get .bg-note b{color:#fff}
+.bfme-get a.bfme-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 22px;border-radius:999px;background:#F6EFE2;color:#1B1420;font:600 .95rem 'Sora',sans-serif;text-decoration:none;white-space:nowrap;border:0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.bfme-get a.bfme-btn:hover{background:#fff;transform:translateY(-2px)}
+.bfme-get a.bfme-btn:focus-visible{outline:3px solid #86CCFF;outline-offset:3px}
+@media (max-width:700px){.bfme-get{grid-template-columns:1fr;padding:20px 18px}.bfme-get a.bfme-btn{width:100%;white-space:normal;text-align:center}}
+
+/* lists in this page's reading sections */
+.bfme .prose ul,.bfme .prose ol{margin:0 0 18px 22px}
+.bfme .prose li{margin:0 0 10px}
+.bfme .prose ol.bf-steps{list-style:none;margin-left:0;counter-reset:s}
+.bfme .prose ol.bf-steps>li{counter-increment:s;position:relative;padding:0 0 0 52px;margin-bottom:18px;min-height:38px}
+.bfme .prose ol.bf-steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font:600 .95rem 'Unbounded',sans-serif;color:#fff;background:#231C4F}
+.bf-shot{margin:14px 0 4px;border-radius:var(--radius);overflow:hidden;background:#0B1022;border:1px solid var(--line)}
+.bf-shot img{width:100%;height:auto}
+.bf-shot figcaption{padding:10px 14px;font-size:.86rem;color:#E8EAF6;background:#0B1022}
+
+/* "Pick your game": sticks under the site header while the three bands are on screen */
+.bfme-realms{position:relative}
+.bfme-pick{position:sticky;top:var(--bf-top,58px);z-index:40;background:rgba(14,11,20,.94);border-bottom:2px solid var(--bf-accent);transition:border-color .5s ease}
+@supports (backdrop-filter:blur(6px)){.bfme-pick{background:rgba(14,11,20,.82);backdrop-filter:blur(8px)}}
+.bfme-pick-in{max-width:var(--wrap);margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:8px}
+.bfme-pick-t{font:.68rem 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-right:6px;white-space:nowrap}
+.bfme-pick a{flex:0 1 auto;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  color:#fff;text-decoration:none;font:600 .82rem 'Sora',sans-serif;line-height:1.2;transition:background .3s ease,border-color .3s ease,color .3s ease}
+.bfme-pick a i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.bfme-pick a:hover{border-color:var(--c)}
+.bfme-pick a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bfme-pick a[aria-current="true"]{background:var(--c);border-color:var(--c);color:#0B0A12}
+.bfme-pick a[aria-current="true"] i{background:#0B0A12}
+.bfme-pick .bp-s{display:none}
+@media (max-width:760px){.bfme-pick-t{display:none}.bfme-pick-in{padding:6px 10px;gap:6px}.bfme-pick a{flex:1 1 0;justify-content:center;padding:8px 6px;font-size:.74rem;text-align:center}.bfme-pick .bp-l{display:none}.bfme-pick .bp-s{display:inline}}
+.bfme-progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--bf-accent);z-index:70;pointer-events:none;transition:background .5s ease}
+
+/* the three bands */
+section.realm{position:relative;padding:0 0 56px;color:var(--r-ink);background:var(--r-bg);scroll-margin-top:calc(var(--bf-top,58px) + 62px)}
+section.realm::before{content:"";display:block;height:70px;background:linear-gradient(180deg,var(--r-from),var(--r-top))}
+.realm-ember{--r-accent:#FF5A2B;--r-gold:#FFB347;--r-ink:#FBEDE6;--r-soft:#EBC9BC;--r-top:#170504;--r-from:#0E0B14;--r-card:rgba(255,120,70,.09);--r-line:rgba(255,140,90,.28);
+  --r-bg:linear-gradient(180deg,#170504 0%,#2A0806 46%,#3A0C07 100%)}
+.realm-greenwood{--r-accent:#46C277;--r-gold:#E7C65A;--r-ink:#EAF6EC;--r-soft:#BFDCC6;--r-top:#06170E;--r-from:#3A0C07;--r-card:rgba(90,200,130,.09);--r-line:rgba(110,210,150,.26);
+  --r-bg:linear-gradient(180deg,#06170E 0%,#0A2A19 46%,#0E3A22 100%)}
+.realm-angmar{--r-accent:#86CCFF;--r-gold:#E6F5FF;--r-ink:#EAF4FF;--r-soft:#BDD3EA;--r-top:#061022;--r-from:#0E3A22;--r-card:rgba(140,200,255,.09);--r-line:rgba(150,205,255,.28);
+  --r-bg:linear-gradient(180deg,#061022 0%,#0B1D38 46%,#10294A 100%)}
+.realm-art{display:block;width:100%;height:clamp(170px,30vw,440px);object-fit:cover;object-position:50% 60%}
+.realm-ember .realm-art{object-position:50% 30%}
+.realm-greenwood .realm-art{object-position:50% 72%}
+.realm .wrap{max-width:860px}
+.realm-head{margin:-34px 0 26px;position:relative}
+.realm-head .realm-k{display:inline-block;font:.72rem 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0B0A12;background:var(--r-accent);padding:5px 12px;border-radius:999px}
+.realm-head h2{color:#fff;margin:14px 0 8px;font-size:clamp(1.4rem,3.6vw,2.15rem)}
+.realm-head p{color:var(--r-soft);font-size:1.02rem;max-width:720px}
+.realm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.realm-grid{grid-template-columns:1fr}}
+.realm-card{background:var(--r-card);border:1px solid var(--r-line);border-radius:16px;padding:20px 22px}
+.realm-card.wide{grid-column:1 / -1}
+.realm-card h3{color:var(--r-gold);font-size:.98rem;margin-bottom:10px}
+.realm-card p{color:var(--r-ink);margin:0 0 12px}
+.realm-card p:last-child{margin-bottom:0}
+.realm-card ol,.realm-card ul{margin:0 0 0 20px;color:var(--r-ink)}
+.realm-card li{margin:0 0 8px}
+.realm-card li::marker{color:var(--r-accent);font-weight:700}
+.realm-card b,.realm-card strong{color:#fff}
+.realm a{color:var(--r-gold)}
+.realm a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.realm .realm-patch{display:inline-block;font:600 1.05rem 'Unbounded',sans-serif;color:#0B0A12;background:var(--r-gold);border-radius:10px;padding:6px 12px;margin-bottom:12px}
+.realm .wf-video{margin:0}
+.realm-end{height:70px;background:linear-gradient(180deg,#10294A,var(--moon))}
+
+/* fixes */
+.bf-fix{border:1px solid var(--line);border-left:6px solid #231C4F;border-radius:var(--radius);background:#fff;padding:18px 20px;margin:0 0 16px;scroll-margin-top:90px}
+.bf-fix h3,.prose .bf-fix h3{font-family:'Unbounded',sans-serif;font-size:1.02rem;font-weight:600;margin:0 0 8px}
+.prose .bf-fix .bf-tag+h3{margin-top:6px}
+.bf-fix .bf-shot{margin:14px 0}
+.bf-fix p{margin:0 0 10px}
+.bf-fix p:last-child{margin-bottom:0}
+.bf-fix .bf-src{font-size:.82rem;color:var(--ink-soft)}
+.bf-fix.open{border-left-color:#B4530A}
+.bf-fix .bf-tag{display:table;font:.66rem 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:8px;background:#E6F4EA;color:#14532D}
+.bf-fix.open .bf-tag{background:#FDEBD3;color:#7A3A06}
+.bf-fixlist{list-style:none;margin:0 0 22px !important;display:flex;flex-wrap:wrap;gap:8px}
+.bf-fixlist li{margin:0 !important}
+.bf-fixlist a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:#EEF1FB;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:600}
+.bf-fixlist a:hover{border-color:#231C4F}
+
+@media (prefers-reduced-motion:reduce){.bfme-trip img,.bfme-pick,.bfme-pick a,.bfme-progress{transition:none}.bfme-trip a:hover img{transform:none}}
+@media print{.bfme-pick,.bfme-progress{display:none}}
