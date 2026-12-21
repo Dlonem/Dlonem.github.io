@@ -116,3 +116,14 @@ section.realm::before{content:"";display:block;height:70px;background:linear-gra
 
 @media (prefers-reduced-motion:reduce){.bfme-trip img,.bfme-pick,.bfme-pick a,.bfme-progress{transition:none}.bfme-trip a:hover img{transform:none}}
 @media print{.bfme-pick,.bfme-progress{display:none}}
+/* round 5: the download is the loudest thing on the page, and sits above every ad */
+.bfme-get a.bfme-btn{min-height:64px;padding:18px 32px;font-size:1.1rem;font-weight:700;background:#F2B441}
+.bfme-get a.bfme-btn:hover{background:#FFC95C}
+.hero.bfme-hero .bfme-go-wrap{margin:24px 0 0}
+a.bfme-btn.bfme-go{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;padding:14px 40px;border-radius:999px;background:#F2B441;color:#1B1420;text-decoration:none;border:0;box-shadow:0 8px 26px rgba(0,0,0,.45);transition:transform .15s,background .15s}
+a.bfme-btn.bfme-go b{font:700 1.2rem 'Sora',sans-serif;color:#1B1420}
+a.bfme-btn.bfme-go small{font:500 .8rem 'Sora',sans-serif;color:#3A2A12}
+a.bfme-btn.bfme-go:hover{background:#FFC95C;transform:translateY(-2px)}
+a.bfme-btn.bfme-go:focus-visible{outline:3px solid #86CCFF;outline-offset:3px}
+@media (max-width:700px){a.bfme-btn.bfme-go{display:flex;width:100%;padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){a.bfme-btn.bfme-go{transition:none}a.bfme-btn.bfme-go:hover{transform:none}}
