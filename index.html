@@ -200,7 +200,7 @@ html.js .vr-btn{display:grid}
 <section class="tight" id="latest-news">
 <div class="wrap">
 <div class="section-head"><span class="eyebrow">Updated as it happens</span><h2>Latest Dlonem news</h2></div>
-<!--latest-news--><ul class="hn-list"><li><time datetime="2026-12-21">21 Dec</time><span class="hn-p">Dlonem</span><a href="/news/#n-2026-12-21-dlonem">Battle for Middle-earth: how to download and play all three games</a></li><li><time datetime="2026-12-17">17 Dec</time><span class="hn-p">Dlonem</span><a href="/news/#n-2026-12-17-dlonem">WoW Forever weapon skills, and my GTA 6 videos</a></li><li><time datetime="2026-12-12">12 Dec</time><span class="hn-p">Tiny Dragon Hoard</span><a href="/news/#n-2026-12-12-tdh-201">A closer camera and a sharper Lair</a></li></ul><!--/latest-news-->
+<!--latest-news--><ul class="hn-list"><li><time datetime="2026-12-22">22 Dec</time><span class="hn-p">Tiny Dragon Hoard</span><a href="/news/#n-2026-12-22-tdh-202">Calmer flying, better prizes and three stars per castle</a></li><li><time datetime="2026-12-21">21 Dec</time><span class="hn-p">Dlonem</span><a href="/news/#n-2026-12-21-dlonem">Battle for Middle-earth: how to download and play all three games</a></li><li><time datetime="2026-12-21">21 Dec</time><span class="hn-p">Dlonem</span><a href="/news/#n-2026-12-21-dlonem-the-game-center-got-a-tidy-up">The Game Center got a tidy-up</a></li></ul><!--/latest-news-->
 <p class="hn-more"><a href="/news/">All news and patch notes</a> &middot; <a href="/news/feed.xml">RSS feed</a></p>
 </div>
 </section>
@@ -208,13 +208,13 @@ html.js .vr-btn{display:grid}
 <section class="tight" id="the-game-center-has-been">
 <div class="wrap">
 <div class="joinband">
-<img class="jb-icon" src="/assets/img/tgc.png" alt="" loading="lazy" onerror="this.remove()" width="256" height="256">
+<img class="jb-icon" src="/assets/img/tgc.png" alt="" loading="lazy" onerror="this.remove()" width="256" height="256" data-tgc-icon>
 <div class="jb-body">
 <span class="eyebrow">Looking for a gaming Discord?</span>
 <h2>The Game Center has been open since 2016</h2>
-<p>Game nights, holiday giveaways and running jokes since 2016, with people who have known each other for years. Everyone is welcome, including the type who lurks for a month before saying anything.</p>
+<p>The first server I ever made: games, memes, pets, food, and a voice channel whenever you want one. It is quieter than it used to be, so a new face gets noticed. Everyone is welcome, including the type who lurks for a month before saying anything.</p>
 <p class="jb-btns"><a class="btn btn-solid" href="/tgc/">Read the story</a><a class="btn btn-dark" href="https://discord.gg/hvZGMeJhB7">Join the server</a></p>
-<p class="srcnote">If that is not the room you are after, <a href="/community/">there are four more</a>: one for the videos, one for each of the mods, and <a href="/community/the-gray-company/">The Gray Company</a>, a guild for World of Warcraft: Forever.</p>
+<p class="srcnote">If that is not the room you are after, <a href="/community/">there are four more</a>: my own, one for each of the mods, and <a href="/community/the-gray-company/">The Gray Company</a>, a guild for World of Warcraft: Forever.</p>
 </div>
 </div>
 </div>
@@ -252,7 +252,7 @@ var R=[null,
 var q=/[?&]room=(\d)/.exec(location.search);
 var r=R[q?+q[1]%R.length:Math.floor(Date.now()/108e5)%R.length];if(!r)return;
 var $=function(s){return b.querySelector(s)};
-var im=$('.jb-icon');if(im){im.src=r.i;im.setAttribute('data-discord-icon',r.c);im.setAttribute('data-size','256')}
+var im=$('.jb-icon');if(im){im.src=r.i;im.removeAttribute('data-tgc-icon');im.setAttribute('data-discord-icon',r.c);im.setAttribute('data-size','256')}
 $('.eyebrow').textContent=r.e;$('h2').textContent=r.h;$('.jb-body p').textContent=r.p;
 var a=b.querySelectorAll('.jb-btns a');
 a[0].textContent=r.t;a[0].href=r.l;a[1].textContent=r.b;a[1].href='https://discord.gg/'+r.c;
@@ -275,6 +275,6 @@ if(location.hash==='#privacy')location.replace('/privacy');
 else if(location.hash==='#support')location.replace('/support');
 else if(location.hash==='#apps')location.replace('/apps');
 </script>
-<script src="/js/site.js?v=37" defer></script>
+<script src="/js/site.js?v=39" defer></script>
 </body>
 </html>

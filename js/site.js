@@ -173,7 +173,7 @@
         { t: 'The Gray Company', d: 'Our WoW Forever guild', u: '/community/the-gray-company/', i: I + 'grey.png', dc: 'T6ZpuQBgWH',
           x: [['Guide', '/wow-forever/'], ['Classes', '/wow-forever/classes/'], ['Add-ons', '/wow-forever/addons/']] },
         { t: 'The Game Center', d: 'A gaming Discord since 2016', u: '/tgc/', i: I + 'tgc.png', dc: 'hvZGMeJhB7' },
-        { t: "Dlonem's Den", d: 'The YouTube channel’s server', u: '/community/#dlonems-den', i: I + 'den.png', dc: 'StACe9hVtT' },
+        { t: "Dlonem's Den", d: 'My own server: games, tech, memes', u: '/community/#dlonems-den', i: I + 'den.png', dc: 'StACe9hVtT' },
         { t: 'The Long Night', d: 'Discord for the mod', u: '/community/#the-long-night-server', i: I + 'long-night.png', dc: 'PTJzPQbqG7' },
         { t: 'Supernatural', d: 'Discord for the mod', u: '/community/#supernatural-server', i: I + 'spn.png', dc: 'Efvd2B97xx' }
       ] }
@@ -215,7 +215,8 @@
         ['Nicotine Break Buddy', '/apps/nicotine-break-buddy/'], ['Tiny Dragon Hoard', '/apps/tiny-dragon-hoard/']] },
       { t: 'Taking a break', l: [['Tolerance break', '/tolerance-break/'], ['Caffeine break', '/caffeine-break/'],
         ['Quitting nicotine', '/quit-nicotine/'], ['The apps', '/apps/']] },
-      { t: 'Community', l: [['All communities', '/community/'], ['The Gray Company', '/community/the-gray-company/'], ['The Game Center', '/tgc/']] },
+      { t: 'Community', l: [['All communities', '/community/'], ['The Gray Company', '/community/the-gray-company/'], ['The Game Center', '/tgc/'],
+        ["Dlonem's Den", '/community/#dlonems-den'], ['The Long Night', '/community/#the-long-night-server'], ['Supernatural', '/community/#supernatural-server']] },
       { t: 'Games', l: [['Recommended games', '/games/'], ['Buying on G2A', '/games/g2a/'], ['GTA 6 on PC', '/games/gta-6-pc/'], ['Battle for Middle-earth', '/games/battle-for-middle-earth/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
       { t: 'Tech', l: [['Moving to a new UGREEN NAS', '/tech/ugreen-nas-drive-migration/']] },
       { t: 'News', l: [['Latest', '/news/'], ['2025', '/news/2025/'], ['2024', '/news/2024/'], ['2023', '/news/2023/'], ['2022', '/news/2022/']] },
@@ -499,7 +500,7 @@
   (function () {
     if (document.querySelector('script[src^="/js/live.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/js/live.js?v=19';
+    s.src = '/js/live.js?v=20';
     s.async = true;
     document.body.appendChild(s);
   })();

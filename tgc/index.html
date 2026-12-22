@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=48"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
 <title>The Game Center — a Discord server since 2016 | Dlonem</title>
-<meta name="description" content="The Game Center: a gaming Discord running since May 2016. How it started, what it cost, and why I kept the door open for the people who had not spoken yet.">
+<meta name="description" content="The Game Center: a gaming Discord running since August 2016. How it started, what it cost, and why I kept the door open for the people who had not spoken yet.">
 <meta name="theme-color" content="#304080">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dlonem">
@@ -27,9 +27,9 @@
 {"@type":"ListItem","position":2,"name":"Community","item":"https://dlonem.com/community/"},
 {"@type":"ListItem","position":3,"name":"The Game Center","item":"https://dlonem.com/tgc/"}]},
 {"@type":"WebPage","@id":"https://dlonem.com/tgc/","url":"https://dlonem.com/tgc/",
-"name":"The Game Center","description":"A gaming Discord community running since May 2016.",
+"name":"The Game Center","description":"A gaming Discord community running since August 2016.",
 "isPartOf":{"@type":"WebSite","url":"https://dlonem.com/","name":"Dlonem"},
-"about":{"@type":"Organization","name":"The Game Center","alternateName":"TGC","foundingDate":"2016-05",
+"about":{"@type":"Organization","name":"The Game Center","alternateName":"TGC","foundingDate":"2016-08-04",
 "url":"https://dlonem.com/tgc/","parentOrganization":{"@type":"Organization","name":"Dlonem LLC","url":"https://dlonem.com/"}}}
 ]}</script>
 <link rel="canonical" href="https://dlonem.com/tgc/">
@@ -53,6 +53,29 @@
 .tgc .stat b{color:var(--accent-ink)}
 .tgc-mark{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 18px}
 .tgc-note{font-size:.82rem;color:var(--ink-soft);text-align:center;margin-top:10px}
+/* the hero's join button: the nav button's light blue, dark text (9:1), so it stands off the blue sky */
+.tgc .hero .btn-solid{background:linear-gradient(90deg,#8FA8F0,#B6C6F7);color:#0A0F24;box-shadow:0 8px 24px rgba(10,15,36,.4)}
+/* what you walk into: the channel list as it looks in Discord, beside the text */
+.tgc-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center;max-width:960px;margin:0 auto}
+.tgc-in .prose{margin:0}
+.tgc-list{background:#1B2147;color:#C9D3F5;border-radius:18px;padding:16px 16px 18px;box-shadow:0 16px 36px rgba(26,36,80,.28);font-size:.92rem}
+.tgc-list-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font-weight:700}
+.tgc-list-top img{width:36px;height:36px;border-radius:11px;display:block}
+.tgc-list h3{font:600 .76rem/1.2 'Sora',sans-serif;color:#AEBCEB;margin:14px 0 6px}
+.tgc-list ul{list-style:none;margin:0;padding:0}
+.tgc-list li{padding:4px 8px;line-height:1.35}
+.tgc-list li::before{content:"#";color:#8FA8F0;margin-right:8px;font-weight:700}
+.tgc-list .v li::before{content:"\1F50A\FE0E"}
+.tgc-list li.on{background:rgba(143,168,240,.2);border-radius:8px;color:#fff;font-weight:600}
+/* the icon through the year */
+.tgc-year{list-style:none;margin:26px auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 16px}
+.tgc-year li{text-align:center;font-size:.84rem;line-height:1.3;color:var(--ink-soft)}
+.tgc-year span{display:block;font-weight:600;color:var(--ink)}
+.tgc-year small{display:block;font-size:.78rem}
+.tgc-year b{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#304080;color:#fff;font-size:.72rem;font-weight:600}
+.tgc-year .on img{box-shadow:0 0 0 3px #fff,0 0 0 6px #4A5FA8,0 8px 20px rgba(26,36,80,.2)}
+.tgc-year img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:24%;margin-bottom:8px;box-shadow:0 8px 20px rgba(26,36,80,.2)}
+@media (max-width:760px){.tgc-in{grid-template-columns:1fr;gap:24px}.tgc-year{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body class="tgc" data-page="comm">
@@ -78,18 +101,43 @@
 <span class="spark s3" style="top:34%;left:64%"></span>
 <div class="wrap">
 <img class="tgc-mark" src="/assets/img/tgc.png" alt="" onerror="this.remove()" width="256" height="256" data-discord-icon="hvZGMeJhB7" data-size="256">
-<span class="eyebrow">Est. May 2016</span>
+<span class="eyebrow">Est. August 2016</span>
 <h1>The Game Center</h1>
 <p class="lede">The first server I ever made, and the one that turned into a community by accident. It is still running.</p>
 <p class="dc-count" data-discord="hvZGMeJhB7" data-suffix="in The Game Center" hidden></p>
+<div class="btn-row"><a class="btn btn-solid" href="https://discord.gg/hvZGMeJhB7">Join The Game Center</a></div>
 </div>
 </div>
+
+<section id="what-you-walk-into">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Right now</span><h2>What you walk into</h2></div>
+<div class="tgc-in">
+<div class="tgc-list" role="group" aria-label="The channels a new member sees">
+<div class="tgc-list-top"><img src="/assets/img/tgc.png" alt="" width="256" height="256" data-discord-icon="hvZGMeJhB7" data-size="128"><span>The Game Center</span></div>
+<h3>&#x1F44B; Start Here</h3>
+<ul><li>rules</li><li>introductions</li><li>announcements</li></ul>
+<h3>&#x1F4AC; Hangout</h3>
+<ul><li class="on">general</li><li>memes</li><li>pet-pics</li><li>food-pics</li><li>help-forum</li></ul>
+<h3>&#x1F3AE; Games</h3>
+<ul><li>game-of-the-week</li></ul>
+<h3>&#x1F50A; Voice</h3>
+<ul class="v"><li>General</li><li>Click Here To Add Room</li></ul>
+</div>
+<div class="prose">
+<p>It is quieter than it used to be, and I would rather say so here than have you find out after joining. There are over a thousand people in the list and most of them are asleep.</p>
+<p>In December 2026 I gave the place a proper tidy. New people start with a short list of rooms instead of all of them, everything is labelled, and the old game channels are boxed up at the bottom because I could not bring myself to delete them.</p>
+<p>If you join, say hi in general and tell us what you are playing, or post your pet. If you never know what to put in an introduction, there are five easy questions pinned in that channel, like which popular game you just do not get. And if you would rather not say anything, that has always been fine here too.</p>
+</div>
+</div>
+</div>
+</section>
 
 <section id="the-real-reason-i-made">
 <div class="wrap">
 <div class="section-head"><span class="eyebrow">How it started</span><h2>The real reason I made it</h2></div>
 <div class="prose">
-<p>In May 2016 my friend group was still calling each other on Skype, which meant somebody had to start the call and everybody had to be there for it. I found Discord before most people had heard of it, showed everyone, and they took to it immediately.</p>
+<p>In August 2016 my friend group was still calling each other on Skype, which meant somebody had to start the call and everybody had to be there for it. I found Discord before most people had heard of it, showed everyone, and they took to it immediately.</p>
 <p>I will be honest about the next part, because it is the real reason. I made the server because I wanted to be the one who owned it. I could see where this was going and I wanted to get there first. It is not a noble founding story, but it is a true one.</p>
 <p>It began as a room for fewer than fifty people to play Dota in, with a plain controller icon and no ambitions. Within a year there were two hundred and fifty of us. People brought friends, those friends brought friends, and at some point it stopped being a group chat.</p>
 </div>
@@ -102,7 +150,7 @@
 <div class="prose">
 <p>Here is a problem that sounds trivial and was not. You cannot copy and paste out of a video game. If you met someone in a match and wanted to invite them, you had to read eight random characters aloud and hope they typed them correctly.</p>
 <p>So I built a website. One page, one button. Go to the address, click join, you are in the room. That was the whole product, and it worked.</p>
-<p>I was not a web developer and it showed. That site is long gone, but the idea was right. This page is the same idea, built with more care, nine years later.</p>
+<p>I was not a web developer and it showed. That site is long gone, but the idea was right. This page is the same idea, built with more care, years later. The short way in still works too: type <b>dlonem.com/tgc/join</b> and you are in the room.</p>
 </div>
 </div>
 </section>
@@ -136,8 +184,27 @@
 <div class="section-head"><span class="eyebrow">What we did</span><h2>Game nights and Christmas mugs</h2></div>
 <div class="prose">
 <p>We ran Dota 2 in-house nights: twelve against twelve, any rank welcome, a voice channel per team, with fallbacks for when not enough people turned up. In hindsight they were held together with tape: I was organising instead of playing and the teams were assembled largely on vibes. They were also some of the best nights the server ever had.</p>
-<p>For four Decembers I ran holiday giveaways: mugs, shirts, stickers, and a pile of games bought out of my own pocket. No sponsor and no angle. People had been good to each other all year and it seemed like the right way to say so. I stopped after 2021, which felt like the right place to stop.</p>
+<p>For four Decembers I ran holiday giveaways: mugs, shirts, stickers, and a pile of games bought out of my own pocket. No sponsor and no angle. People had been good to each other all year and it seemed like the right way to say so. I stopped after 2022, which felt like the right place to stop.</p>
 </div>
+</div>
+</section>
+
+<section class="tight" id="dressed-for-the-season">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Same controller</span><h2>Dressed for the season</h2></div>
+<div class="prose">
+<p>The icon got a costume for every holiday I could think of. This site still puts each one on when its turn comes around. The rest of the year it is the plain controller.</p>
+</div>
+<ul class="tgc-year">
+<li data-tgc-costume="valentines"><img src="/assets/img/tgc/valentines.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for Valentine&#39;s Day: hearts and an arrow through the controller"><span>Valentine's Day</span><small>February 7 to 21</small></li>
+<li data-tgc-costume="april-fools"><img src="/assets/img/tgc/april-fools.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for April Fools&#39;: the controller upside down"><span>April Fools'</span><small>March 31 to April 2</small></li>
+<li data-tgc-costume="easter"><img src="/assets/img/tgc/easter.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for Easter: bunny ears and painted eggs"><span>Easter</span><small>A week either side</small></li>
+<li data-tgc-costume="fourth-of-july"><img src="/assets/img/tgc/fourth-of-july.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for Fourth of July: a stars-and-stripes top hat and a firework rocket"><span>Fourth of July</span><small>June 30 to July 8</small></li>
+<li data-tgc-costume="halloween"><img src="/assets/img/tgc/halloween.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for Halloween: a witch&#39;s hat, spiders and a pumpkin"><span>Halloween</span><small>October 17 to November 2</small></li>
+<li data-tgc-costume="thanksgiving"><img src="/assets/img/tgc/thanksgiving.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for Thanksgiving: a pilgrim hat and autumn leaves"><span>Thanksgiving</span><small>From two weeks before</small></li>
+<li data-tgc-costume="christmas"><img src="/assets/img/tgc/christmas.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for Christmas: a Santa hat, holly and a string of lights"><span>Christmas</span><small>December 5 to 28</small></li>
+<li data-tgc-costume="new-year"><img src="/assets/img/tgc/new-year.webp" width="300" height="300" loading="lazy" decoding="async" alt="The Game Center icon for New Year: a gold hat, champagne glasses and fireworks"><span>New Year</span><small>December 29 to January 7</small></li>
+</ul>
 </div>
 </section>
 
@@ -170,7 +237,7 @@
 <div class="wrap">
 <div class="section-head"><span class="eyebrow">The other rooms</span><h2>There are four more</h2></div>
 <div class="prose">
-<p>The Game Center is the oldest of five Discord servers I run, and the rest are on the <a href="/community/">Community page</a>. <a href="/community/">Dlonem's Den</a> goes with the <a href="https://www.youtube.com/@OfficialDlonem">YouTube channel</a>; two are for my Crusader Kings III mods, <a href="/mods/the-long-night/">The Long Night &amp; Azor Ahai</a> and <a href="/mods/supernatural/">Supernatural</a>; and the newest, <a href="/community/the-gray-company/">The Gray Company</a>, is a guild for World of Warcraft: Forever. Inviting people to it from inside the game is the same eight-characters problem all over again, so it got the same fix: a short web address instead of a code.</p>
+<p>The Game Center is the oldest of five Discord servers I run, and the rest are on the <a href="/community/">Community page</a>. <a href="/community/#dlonems-den">Dlonem's Den</a> is my own server, for games, tech and whatever I am into that month; two are for my Crusader Kings III mods, <a href="/mods/the-long-night/">The Long Night &amp; Azor Ahai</a> and <a href="/mods/supernatural/">Supernatural</a>; and the newest, <a href="/community/the-gray-company/">The Gray Company</a>, is a guild for World of Warcraft: Forever. Inviting people to it from inside the game is the same eight-characters problem all over again, so it got the same fix: a short web address instead of a code.</p>
 </div>
 </div>
 </section>
@@ -186,6 +253,6 @@
 <div><h4>Studio</h4><a href="/about/">About</a><a href="/store/">Store</a><a href="/news/">News &amp; patch notes</a><a href="/legacy/">Legacy</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="mailto:contact@dlonem.com">contact@dlonem.com</a></div>
 </div><div class="foot-bottom">&copy; 2026 Dlonem LLC. Apps, mods, videos, and one made-up word.</div></footer>
 <script>document.querySelectorAll('.nav nav a[data-p]').forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add('active')});</script>
-<script src="/js/site.js?v=37" defer></script>
+<script src="/js/site.js?v=39" defer></script>
 </body>
 </html>

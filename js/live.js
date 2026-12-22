@@ -22,6 +22,10 @@
    <img data-discord-icon="hvZGMeJhB7" data-size="256">
        The server's CURRENT icon, so changing it in Discord changes the site.
        The nav menus use this too.
+       The Game Center is the exception: its icon follows the calendar below
+       (tgcCostume), because Discord cannot change an icon by date.
+   <img data-tgc-icon>
+       The Game Center's icon by the calendar, with nothing asked of Discord.
 
    <div data-yt-live hidden></div>
        While the channel is live: the stream itself, playable on the page, with
@@ -199,6 +203,7 @@
   }
   function applyIcons(by, list) {
     list.forEach(function (img) {
+      if (img.getAttribute('data-discord-icon') === TGC) return;   /* the calendar dresses this one */
       var s = by[img.getAttribute('data-discord-icon')];
       var size = parseInt(img.getAttribute('data-size'), 10) || 128;
       var url = iconURL(s, size);
@@ -215,6 +220,56 @@
       probe.src = url;
     });
   }
+
+  /* ------------------------------------------- The Game Center's costumes
+     Which holiday icon is up on a given day, in the visitor's own time zone.
+     [picture, the holiday, days before, days after]; the first match wins, so
+     April Fools' takes its three days even when Easter's fortnight overlaps.
+     The rest of the year it is the plain controller already in the page.
+     To look at another day: dlonem.com/tgc/?day=2027-10-31 */
+  var TGC = 'hvZGMeJhB7', DAY = 864e5;
+  function easter(y) {   /* the Gregorian calendar's own rule (Meeus/Jones/Butcher) */
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, g = Math.floor((8 * b + 13) / 25);
+    var h = (19 * a + b - (b >> 2) - g + 15) % 30;
+    var l = (32 + 2 * (b % 4) + 2 * (c >> 2) - h - c % 4) % 7;
+    var k = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * k + 114;
+    return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1);
+  }
+  function thanksgiving(y) {   /* the fourth Thursday of November */
+    return Date.UTC(y, 10, 22 + (11 - new Date(Date.UTC(y, 10, 1)).getUTCDay()) % 7);
+  }
+  function tgcCostume(y, m, d) {
+    var today = Date.UTC(y, m - 1, d), on = '';
+    [['april-fools', Date.UTC(y, 3, 1), 1, 1],
+     ['valentines', Date.UTC(y, 1, 14), 7, 7],
+     ['easter', easter(y), 7, 7],
+     ['fourth-of-july', Date.UTC(y, 6, 4), 4, 4],
+     ['halloween', Date.UTC(y, 9, 31), 14, 2],
+     ['thanksgiving', thanksgiving(y), 14, 2],
+     ['christmas', Date.UTC(y, 11, 25), 20, 3],
+     ['new-year', Date.UTC(y, 0, 1), 3, 6],          /* up to 7 January */
+     ['new-year', Date.UTC(y + 1, 0, 1), 3, 6]       /* from 29 December, when Christmas comes down */
+    ].forEach(function (c) {
+      if (!on && today >= c[1] - c[2] * DAY && today <= c[1] + c[3] * DAY) on = c[0];
+    });
+    return on;
+  }
+  (function () {
+    var q = /[?&]day=(\d{4})-(\d\d)-(\d\d)/.exec(location.search), now = new Date();
+    var on = q ? tgcCostume(+q[1], +q[2], +q[3]) : tgcCostume(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    if (!on) return;
+    var url = '/assets/img/tgc/' + on + '.webp';
+    all('img[data-discord-icon="' + TGC + '"], img[data-tgc-icon]').forEach(function (img) {
+      if (img.hasAttribute('data-src')) { img.setAttribute('data-src', url); return; }   /* a menu not opened yet */
+      var probe = new Image();
+      probe.onload = function () { img.src = url; };
+      probe.src = url;
+    });
+    all('[data-tgc-costume="' + on + '"]').forEach(function (li) {
+      li.classList.add('on');
+      li.appendChild(el('b', null, 'Up right now'));
+    });
+  })();
   function applyCounts(by) {
     dc.forEach(function (p) {
       var r = by[p.getAttribute('data-discord')];
