@@ -42,6 +42,7 @@
     '/wow-forever/': 'wow forever guide beginner beginners',
     '/games/': 'games recommended',
     '/games/g2a/': 'g2a keys key cheap steam safe legit gift activate',
+    '/games/battle-for-middle-earth/': 'bfme bfme1 bfme2 rotwk lotr lord rings battle middle earth middle-earth witch king launcher aio',
     '/ck3/trade/': 'ck3 crusader kings trade trading merchant merchants routes route silk silver republic acumen',
     '/mods/the-long-night/which-mod/': 'long night mods which compare resurrected plus freeholder winter coming night king',
     '/mods/supernatural/which-mod/': 'vampire vampires werewolf werewolves lycan mods which compare princes darkness vampirism lycanthropy witchcraft inquisition',
@@ -54,6 +55,22 @@
     '/legacy/': 'legacy history story origin name',
     '/about/': 'about thomas who contact',
     '/support/': 'support help bug email'
+  };
+
+  /* The same, for one section of a page: words that should land on that exact
+     part. A hit here counts just above a hit in the section's own heading, so
+     the section comes first under its page. */
+  var SECALIASES = {
+    '/games/battle-for-middle-earth/#the-short-answer': 'download downloads get',
+    '/games/battle-for-middle-earth/#install-the-launcher': 'install installer installing setup launcher',
+    '/games/battle-for-middle-earth/#the-battle-for-middle-earth': 'bfme1 first',
+    '/games/battle-for-middle-earth/#the-battle-for-middle-earth-ii': 'bfme2 second',
+    '/games/battle-for-middle-earth/#the-rise-of-the-witch-king': 'rotwk witch king witch-king witchking expansion',
+    '/games/battle-for-middle-earth/#play-with-a-friend': 'multiplayer online friend friends hamachi gameranger lan host join room',
+    '/games/battle-for-middle-earth/#co-op-campaign': 'coop co-op co op campaign custom games',
+    '/games/battle-for-middle-earth/#co-op-campaign-crashes': 'coop co-op campaign crash crashes crashing crashed',
+    '/games/battle-for-middle-earth/#cursor-clicks-in-the-wrong-place': 'cursor mouse pointer ghost click clicks resolution',
+    '/games/battle-for-middle-earth/#windows-blocked-the-launcher': 'windows smart app control blocked removed defender'
   };
 
   /* A few searches deserve a better answer than "nothing matched". */
@@ -91,7 +108,7 @@
   function buildVocab() {
     var seen = {}, out = [];
     docs.forEach(function (d) {
-      var words = (d._t + ' ' + d._s + ' ' + d._x + ' ' + (ALIASES[(d.u || '').split('#')[0]] || '')).split(/[^a-z0-9']+/);
+      var words = (d._t + ' ' + d._s + ' ' + d._x + ' ' + (ALIASES[(d.u || '').split('#')[0]] || '') + ' ' + (SECALIASES[d.u] || '')).split(/[^a-z0-9']+/);
       for (var i = 0; i < words.length; i++) {
         var w = words[i];
         if (w.length < 4) continue;
@@ -122,6 +139,7 @@
       var d = docs[i];
       if (d._t.indexOf(t) > -1 || d._s.indexOf(t) > -1 || d._x.indexOf(t) > -1) return true;
       if (((ALIASES[(d.u || '').split('#')[0]] || '')).indexOf(t) > -1) return true;
+      if ((SECALIASES[d.u] || '').indexOf(t) > -1) return true;
     }
     return false;
   }
@@ -161,6 +179,7 @@
     var sHit  = 64,             sLead  = 92;
     var total = 0;
     var alias = ALIASES[(d.u || '').split('#')[0]] || '';
+    var salias = sec ? (SECALIASES[d.u] || '') : '';
 
     for (var i = 0; i < terms.length; i++) {
       var t = terms[i], s = 0;
@@ -172,6 +191,7 @@
         else if (d._s.indexOf(t) > -1) s = Math.max(s, sHit);
       }
       if (!sec && whole.test(' ' + alias + ' ')) s = Math.max(s, 100);
+      if (salias && whole.test(' ' + salias + ' ')) s = Math.max(s, 108);
       if (s === 0) {
         var at = d._x.indexOf(t);
         if (at < 0) return 0;                 // term missing entirely -> drop
@@ -245,7 +265,7 @@
   function option(i, d, snip, r) {
     var cls = r && r.sub ? ' class="ds-sub"' : (r && r.head ? ' class="ds-page"' : '');
     return '<li role="option" id="ds-o' + i + '" aria-selected="false"' + cls + '>' +
-      '<a href="' + esc(d.u) + '" tabindex="-1">' +
+      '<a href="' + esc(d.u) + '" tabindex="-1"' + (r && r.sub ? ' title="' + esc(d.t + ': ' + d.s) + '"' : '') + '>' +
         (r && r.sub ? '' : '<span class="ds-kind">' + esc(d.k || '') + '</span>') +
         '<span class="ds-title">' + esc(d.s || d.t) + '</span>' +
         (snip ? '<span class="ds-snip">' + snip + '</span>' : '') +
