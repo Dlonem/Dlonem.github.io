@@ -1,0 +1,47 @@
+# Posts new dlonem.com news to Discord, right after a push that changes news/feed.xml. Runs on GitHub's servers; the
+# script is .github/discord_news.py and explains itself. Added 22 Dec 2026.
+# One job per server, so "Re-run failed jobs" repeats only the server that failed and never posts twice in the others.
+# "Run workflow" on the Actions tab: "check" tests the webhooks without posting; "latest" posts the newest item now.
+name: Discord news
+
+on:
+  push:
+    branches: [main]
+    paths: [news/feed.xml]
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "check: test the webhooks, post nothing. latest: post the newest news item now."
+        type: choice
+        options: [check, latest]
+        default: check
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    name: ${{ matrix.server }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - server: den
+            secret: DISCORD_WEBHOOK_DEN
+          - server: supernatural
+            secret: DISCORD_WEBHOOK_SUPERNATURAL
+          - server: long-night
+            secret: DISCORD_WEBHOOK_LONG_NIGHT
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Post new news
+        env:
+          WEBHOOK: ${{ secrets[matrix.secret] }}
+          BEFORE: ${{ github.event.before }}
+          WHAT: ${{ inputs.what }}
+          SERVER: ${{ matrix.server }}
+        run: python3 .github/discord_news.py "$SERVER"
