@@ -3,9 +3,10 @@
 that changes news/feed.xml (22 Dec 2026).
 
 Who gets what
-  den           every post, with a ping for people who picked "My CK3 mods" or "My apps" in the server's Channels & Roles
-  supernatural  posts about Supernatural, and the AGOT compatibility patch
-  long-night    posts about The Long Night & Azor Ahai, and the AGOT compatibility patch
+  den           every post; mod releases ping Mod Updates, app releases ping App Updates
+  supernatural  posts about Supernatural, and the AGOT compatibility patch; releases ping Mod Updates
+  long-night    posts about The Long Night & Azor Ahai, and the AGOT compatibility patch; releases ping Mod Updates
+  (people pick those roles themselves, under Channels & Roles)
 
 Where the text comes from: news/feed.xml (headline and text) and news/latest.json (which page a post is about, and what it
 is about). Both are written by claude-tools/build_news.py from news_data.py, so publishing news is the same as before.
@@ -36,23 +37,27 @@ SITE = "https://dlonem.com"
 UA = "DlonemNews (https://dlonem.com, 1.0)"
 MAX_AGE_DAYS = 14
 MAX_POSTS = 5
-MOD_UPDATES, APP_UPDATES = "1542340513976418404", "1542340423488376892"   # roles in the Den
 
+# "ping": which kind of release pings which role. People pick these roles themselves under Channels & Roles, so nobody
+# is pinged who did not ask. Posts about the studio or the site ping nobody.
 SERVERS = {
-    "den":          {"name": "Dlonem's Den", "guild": "560235552117620740", "about": None, "ping": True},
-    "supernatural": {"name": "Supernatural", "guild": "1026221181046624346", "about": {"spn", "patch"}, "ping": False},
-    "long-night":   {"name": "The Long Night", "guild": "1538252159039316021", "about": {"tln", "patch"}, "ping": False},
+    "den":          {"name": "Dlonem's Den", "guild": "560235552117620740", "about": None,
+                     "ping": {"mod": "1542340513976418404", "app": "1542340423488376892"}},   # Mod Updates, App Updates
+    "supernatural": {"name": "Supernatural", "guild": "1026221181046624346", "about": {"spn", "patch"},
+                     "ping": {"mod": "1584985195453481100"}},   # Mod Updates
+    "long-night":   {"name": "The Long Night", "guild": "1538252159039316021", "about": {"tln", "patch"},
+                     "ping": {"mod": "1539091384882040983"}},   # Mod Updates
 }
 
-# headline prefix: (key, page, icon, colour, role to ping in the Den). Same names as PRODUCTS in claude-tools/news_data.py.
+# headline prefix: (key, page, icon, colour, kind). Same names as PRODUCTS in claude-tools/news_data.py.
 PRODUCTS = {
-    "The Long Night & Azor Ahai": ("tln", "/mods/the-long-night/", "long-night.png", 0x6FA8DC, MOD_UPDATES),
-    "Supernatural":               ("spn", "/mods/supernatural/", "spn.png", 0xA3202C, MOD_UPDATES),
-    "Compatibility Patch":        ("patch", "/mods/", "spn.png", 0xA3202C, MOD_UPDATES),
-    "THC Break Buddy":            ("thc", "/apps/thc-break-buddy/", "thc.png", 0x10B981, APP_UPDATES),
-    "Caffeine Break Buddy":       ("caffeine", "/apps/caffeine-break-buddy/", "caffeine.png", 0xD97706, APP_UPDATES),
-    "Nicotine Break Buddy":       ("nicotine", "/apps/nicotine-break-buddy/", "nicotine.png", 0x38BDF8, APP_UPDATES),
-    "Tiny Dragon Hoard":          ("tdh", "/apps/tiny-dragon-hoard/", "dragon.png", 0xF59E0B, APP_UPDATES),
+    "The Long Night & Azor Ahai": ("tln", "/mods/the-long-night/", "long-night.png", 0x6FA8DC, "mod"),
+    "Supernatural":               ("spn", "/mods/supernatural/", "spn.png", 0xA3202C, "mod"),
+    "Compatibility Patch":        ("patch", "/mods/", "spn.png", 0xA3202C, "mod"),
+    "THC Break Buddy":            ("thc", "/apps/thc-break-buddy/", "thc.png", 0x10B981, "app"),
+    "Caffeine Break Buddy":       ("caffeine", "/apps/caffeine-break-buddy/", "caffeine.png", 0xD97706, "app"),
+    "Nicotine Break Buddy":       ("nicotine", "/apps/nicotine-break-buddy/", "nicotine.png", 0x38BDF8, "app"),
+    "Tiny Dragon Hoard":          ("tdh", "/apps/tiny-dragon-hoard/", "dragon.png", 0xF59E0B, "app"),
     "The Gray Company":           ("grey", "/community/the-gray-company/", "grey.png", 0x94A3B8, None),
     "Dlonem":                     ("site", "/about/", "dlonem.png", 0x6D5DF6, None),
 }
@@ -96,8 +101,8 @@ def product_of(title):
 
 def with_details(post, latest):
     """Adds what the post is about and which page to link, from news/latest.json when the post is in it."""
-    key, page, icon, colour, role = product_of(post["title"])
-    post = dict(post, key=key, page=page, icon=icon, colour=colour, role=role, about={key}, link=post["url"])
+    key, page, icon, colour, kind = product_of(post["title"])
+    post = dict(post, key=key, page=page, icon=icon, colour=colour, kind=kind, about={key}, link=post["url"])
     for e in latest.get("posts", []):
         if f'{e["p"]}{" " + e["v"] if e["v"] else ""}: {e["t"]}' == post["title"]:
             post["about"] = {key} | set(e.get("i", []))
@@ -158,9 +163,10 @@ def message(post, server, root=ROOT):
         embed["thumbnail"] = {"url": f'{SITE}/assets/icons/news/{post["icon"]}'}
     msg = {"username": "Dlonem News", "avatar_url": f"{SITE}/assets/icons/news/den.png", "embeds": [embed],
            "allowed_mentions": {"parse": []}}
-    if SERVERS[server]["ping"] and post["role"]:
-        msg["content"] = f'<@&{post["role"]}>'
-        msg["allowed_mentions"] = {"parse": [], "roles": [post["role"]]}
+    role = SERVERS[server]["ping"].get(post["kind"])
+    if role:
+        msg["content"] = f"<@&{role}>"
+        msg["allowed_mentions"] = {"parse": [], "roles": [role]}
     return msg
 
 
