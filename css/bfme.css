@@ -105,7 +105,8 @@ section.realm::before{content:"";display:block;height:70px;background:linear-gra
 .bf-fix .bf-shot{margin:14px 0}
 .bf-fix p{margin:0 0 10px}
 .bf-fix p:last-child{margin-bottom:0}
-.bf-fix .bf-src{font-size:.82rem;color:var(--ink-soft)}
+.bf-fix .bf-src,#co-op-campaign .bf-src{font-size:.82rem;color:var(--ink-soft)}
+#friend-video{scroll-margin-top:104px}
 .bf-fix.open{border-left-color:#B4530A}
 .bf-fix .bf-tag{display:table;font:.66rem 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:8px;background:#E6F4EA;color:#14532D}
 .bf-fix.open .bf-tag{background:#FDEBD3;color:#7A3A06}
