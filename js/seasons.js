@@ -586,8 +586,14 @@
   function heartOn(colour, k) {
     return '<path d="M0-1V4" stroke="#F3AFC0"/><g transform="translate(0 ' + (4 + 5.4 * k).toFixed(1) + ') scale(' + k + ')"><path d="' + ART.heart[0] + '" fill="' + colour + '" stroke="rgba(110,8,44,.35)" stroke-width=".8"/><path d="M-6.4-2.8C-6-5-3.8-5.4-2.4-4.4" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3" stroke-linecap="round"/></g>';
   }
-  function flag(cloth, star) {
-    return '<path d="M-12.5-.6H12.5L0 27Z" fill="' + cloth + '" stroke="rgba(8,16,51,.35)" stroke-width=".8"/><path d="' + STAR + '" transform="translate(0 8.6) scale(.58)" fill="' + star + '"/>';
+  /* a pennant: plain cloth, or white with red stripes down it. Nothing round or star-like on it: at this size
+     a red star on white looked like the flag of Japan. */
+  function flag(cloth) {
+    var stripes = cloth ? '' : [[-12.5, -8.9], [-5.4, -1.8], [1.8, 5.4], [8.9, 12.5]].map(function (x) {
+      var y = function (v) { return Math.max(-.6, 27 - 27.6 * Math.abs(v) / 12.5).toFixed(1); };
+      return '<path d="M' + x[0] + '-.6H' + x[1] + 'V' + y(x[1]) + 'L' + x[0] + ' ' + y(x[0]) + 'Z" fill="#C8283C"/>';
+    }).join('');
+    return '<path d="M-12.5-.6H12.5L0 27Z" fill="' + (cloth || '#fff') + '"/>' + stripes + '<path d="M-12.5-.6H12.5L0 27Z" fill="none" stroke="rgba(8,16,51,.35)" stroke-width=".8"/>';
   }
   var HANG = {
     star:    function () { return '<path d="M0 0V8" stroke="#C9973A" stroke-width="1.4"/><circle cy="17" r="16" fill="url(#dl-glow)"/><g transform="translate(0 17)"><path d="' + STAR + '" fill="#FFDE8A" stroke="#B77A16" stroke-linejoin="round"/><path d="M0-9.6L2.8-3.2L9.6-2.5L0 1.4Z" fill="#FFF6DB"/></g>'; },
@@ -606,7 +612,7 @@
     heart:   function (k) { return heartOn(['#E5304F', '#F58AA6', '#C81E45', '#FFD9E0'][k % 4], 1.12); },
     little:  function (k) { return heartOn(['#FFD9E0', '#E5304F', '#F58AA6'][k % 3], .72); },
     bow:     function () { return '<g fill="#E8507A" stroke="rgba(110,8,44,.35)" stroke-width=".7"><path d="M0 2C-3-2.6-8.6-2.4-8.4 1.6C-8.2 5.4-3 5 0 2Z"/><path d="M0 2C3-2.6 8.6-2.4 8.4 1.6C8.2 5.4 3 5 0 2Z"/><path d="M-1 3L-4.2 11.6L-1.6 10.4L0 4L1.6 10.4L4.2 11.6L1 3Z"/><circle cy="2" r="1.9" fill="#C81E45"/></g>'; },
-    flag:    function (k) { return [flag('#1F3FA8', '#fff'), flag('#fff', '#C8283C'), flag('#C8283C', '#fff')][k % 3]; }
+    flag:    function (k) { return [flag('#1F3FA8'), flag(''), flag('#C8283C')][k % 3]; }
   };
   /* swag and dip in px on a computer; hang: [what, how far along the swag], a new set for each swag in turn; still: what does not sway */
   var STRINGS = {
