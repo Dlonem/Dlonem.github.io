@@ -159,6 +159,8 @@
       games: { items: [
         { t: 'Recommended games', d: 'What I play, and buying keys safely', u: '/games/', i: I + 'games.png',
           x: [['Heavy rotation', '/games/#in-heavy-rotation'], ['Steam prices', '/games/#steam-prices-now'], ['Buying keys', '/games/#buying-keys-without-getting-burned']] },
+        { t: 'Snow Day Standoff', d: 'A free snowball fight, play it here', u: '/games/snowball-fight/', i: I + 'menu-snowball.png',
+          x: [['How to play', '/games/snowball-fight/#how-to-play'], ['The levels', '/games/snowball-fight/#the-levels']] },
         { t: 'GTA 6 on PC', d: 'What is confirmed, and what is not', u: '/games/gta-6-pc/', i: I + 'menu-gta-6.png',
           x: [['My GTA 6 videos', '/games/gta-6-pc/#my-gta-6-videos']] },
         { t: 'Battle for Middle-earth', d: 'Install all three games today', u: '/games/battle-for-middle-earth/', i: I + 'menu-bfme.png',
@@ -217,7 +219,7 @@
         ['Quitting nicotine', '/quit-nicotine/'], ['The apps', '/apps/']] },
       { t: 'Community', l: [['All communities', '/community/'], ['The Gray Company', '/community/the-gray-company/'], ['The Game Center', '/tgc/'],
         ["Dlonem's Den", '/community/#dlonems-den'], ['The Long Night', '/community/#the-long-night-server'], ['Supernatural', '/community/#supernatural-server']] },
-      { t: 'Games', l: [['Recommended games', '/games/'], ['Buying on G2A', '/games/g2a/'], ['GTA 6 on PC', '/games/gta-6-pc/'], ['Battle for Middle-earth', '/games/battle-for-middle-earth/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
+      { t: 'Games', l: [['Recommended games', '/games/'], ['Snowball fight', '/games/snowball-fight/'], ['Buying on G2A', '/games/g2a/'], ['GTA 6 on PC', '/games/gta-6-pc/'], ['Battle for Middle-earth', '/games/battle-for-middle-earth/'], ['WoW Forever', '/wow-forever/'], ['Crusader Kings III', '/mods/']] },
       { t: 'Tech', l: [['Moving to a new UGREEN NAS', '/tech/ugreen-nas-drive-migration/']] },
       { t: 'News', l: [['Latest', '/news/'], ['2025', '/news/2025/'], ['2024', '/news/2024/'], ['2023', '/news/2023/'], ['2022', '/news/2022/']] },
       { t: 'Dlonem', l: [['About', '/about/'], ['Legacy', '/legacy/'], ['Store', '/store/'], ['Support', '/support/'], ['Privacy', '/privacy/']] }
@@ -563,7 +565,7 @@
         else window.dlSeasons.stop();
       } else if (season && !document.getElementById('dl-seasons')) {
         var s = document.createElement('script');
-        s.id = 'dl-seasons'; s.src = '/js/seasons.js?v=1'; s.async = true; s.onload = apply;
+        s.id = 'dl-seasons'; s.src = '/js/seasons.js?v=2'; s.async = true; s.onload = apply;
         document.body.appendChild(s);
       }
     }

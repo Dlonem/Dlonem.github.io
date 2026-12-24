@@ -49,6 +49,7 @@
 
   /* What the weather must never be drawn over: adverts, and anything playing
      in a frame (the videos). Looked up twice a second, re-measured on scroll. */
+  var calm = false;
   var KEEP_CLEAR = 'ins.adsbygoogle, .google-auto-placed, .adslot.is-filled, main iframe';
   function keepClear(ctx) {
     var els = [], rects = [], sy = -1, n = 0;
@@ -285,41 +286,53 @@
     var flakes = [], bits = [], balls = [], splats = [], held = null;
     var mouse = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
 
-    /* the flakes are drawn once each, then only stamped: four shapes, three sizes */
-    var stamps = [];
-    [5, 7.5, 10.5].forEach(function (R) {
-      for (var shape = 0; shape < 4; shape++) {
-        var c = document.createElement('canvas'), q = R + 2.5;
-        c.width = c.height = Math.ceil(q * 2 * dpr);
-        var g = c.getContext('2d');
-        g.setTransform(dpr, 0, 0, dpr, q * dpr, q * dpr);
-        g.lineCap = 'round'; g.lineJoin = 'round';
-        for (var pass = 0; pass < 2; pass++) {               /* a soft blue edge first, so it reads on the pale sections, then white */
-          g.strokeStyle = pass ? '#F8FAFF' : 'rgba(78,108,200,.6)';
-          g.lineWidth = (R < 6 ? .95 : R < 9 ? 1.15 : 1.35) + (pass ? 0 : R < 6 ? .8 : 1.1);
-          for (var a = 0; a < 6; a++) {
-            g.save(); g.rotate(a * TAU / 6);
-            g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R);
-            var twigs = shape === 0 ? [[.55, .34]] : shape === 1 ? [[.42, .26], [.7, .24]] : shape === 2 ? [[.72, .3]] : [[.34, .2], [.56, .28], [.78, .18]];
-            twigs.forEach(function (w) {
-              g.moveTo(-R * w[1] * .87, -R * (w[0] + w[1] * .5)); g.lineTo(0, -R * w[0]); g.lineTo(R * w[1] * .87, -R * (w[0] + w[1] * .5));
-            });
-            if (shape === 2) { g.moveTo(-R * .22, -R * .38); g.lineTo(R * .22, -R * .38); }
-            g.stroke(); g.restore();
-          }
+    /* Nearly all of it is small stuff: soft specks, no two sizes alike. About one
+       flake in twelve is a crystal you can make out, and only a few of those are
+       big. No two crystals on screen are cut the same: each is grown from its own
+       numbers, one of six families, then drawn once and only stamped. */
+    function crystal(R, family) {
+      var c = document.createElement('canvas'), q = R + 2.5, g = c.getContext('2d'), a;
+      c.width = c.height = Math.ceil(q * 2 * dpr);
+      g.setTransform(dpr, 0, 0, dpr, q * dpr, q * dpr);
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      var n = R > 7.5 ? 3 : 2, twigs = [], lean = rnd(.42, .62), hub = 0, tip = '', arm = 1;
+      if (family === 0) for (a = 0; a < n; a++) twigs.push([.3 + a * .24 + rnd(-.03, .03), (.36 - a * .09) * rnd(.85, 1.15)]);        /* a fern: long twigs near the middle */
+      else if (family === 1) { twigs.push([rnd(.6, .72), rnd(.26, .34)]); hub = rnd(.2, .28); }                                        /* a star with split ends round a small plate */
+      else if (family === 2) { hub = rnd(.44, .54); tip = 'dot'; }                                                                     /* a wide plate with short arms */
+      else if (family === 3) { twigs.push([rnd(.34, .42), rnd(.3, .36)]); tip = 'gem'; }                                               /* arms that end in a little diamond */
+      else if (family === 4) { arm = 2; }                                                                                              /* twelve plain spokes, every other one short */
+      else { twigs.push([.5, .2], [.72, .3]); lean = rnd(.62, .78); }                                                                  /* a snow star: twigs that open wide */
+      for (var pass = 0; pass < 2; pass++) {                 /* a soft blue edge first, so it reads on the pale sections, then white */
+        g.strokeStyle = g.fillStyle = pass ? '#F8FAFF' : 'rgba(78,108,200,.55)';
+        g.lineWidth = (R < 7.5 ? .9 : 1.1) + (pass ? 0 : .9);
+        if (hub) { g.beginPath(); for (a = 0; a < 6; a++) g.lineTo(Math.sin(a * TAU / 6) * R * hub, -Math.cos(a * TAU / 6) * R * hub); g.closePath(); g.stroke(); }
+        for (a = 0; a < 6 * arm; a++) {
+          var L = arm === 2 && a % 2 ? R * .56 : R;
+          g.save(); g.rotate(a * TAU / 6 / arm);
+          g.beginPath(); g.moveTo(0, hub > .4 ? -R * hub : 0); g.lineTo(0, -(tip === 'gem' ? L * .74 : L));
+          twigs.forEach(function (w) {
+            g.moveTo(-R * w[1] * lean * 1.6, -R * (w[0] + w[1] * (1 - lean))); g.lineTo(0, -R * w[0]); g.lineTo(R * w[1] * lean * 1.6, -R * (w[0] + w[1] * (1 - lean)));
+          });
+          if (tip === 'gem') { g.moveTo(0, -R * .72); g.lineTo(R * .11, -R * .86); g.lineTo(0, -R); g.lineTo(-R * .11, -R * .86); g.closePath(); }
+          g.stroke();
+          if (tip === 'dot') { g.beginPath(); g.arc(0, -R, pass ? .9 : 1.4, 0, TAU); g.fill(); }
+          g.restore();
         }
-        stamps.push({ c: c, q: q, r: R });
       }
-    });
-
+      return { c: c, q: q, r: R };
+    }
+    var families = [0, 1, 2, 3, 4, 5].sort(function () { return Math.random() - .5; }), grown = 0;
     function flake(f, top) {
-      var far = Math.random() < .42;
-      f.s = far ? null : stamps[(Math.random() < .5 ? 0 : Math.random() < .68 ? 4 : 8) + (Math.random() * 4 | 0)];
-      f.r = far ? rnd(1.1, 2.2) : f.s.r;
-      f.v = far ? rnd(16, 28) : 20 + f.r * rnd(2.4, 4.2);
-      f.a = rnd(0, TAU); f.spin = rnd(.25, .95) * (Math.random() < .5 ? -1 : 1);
-      f.sw = rnd(0, TAU); f.sf = rnd(.5, 1.2); f.px = 0; f.o = far ? rnd(.55, .85) : rnd(.75, 1);
       f.x = rnd(-.05, 1.05) * W - (top ? lean * 6 : 0); f.y = top ? -14 : rnd(-20, H - 10);
+      f.a = rnd(0, TAU); f.sw = rnd(0, TAU); f.sf = rnd(.35, .9); f.px = 0; f.turn = rnd(0, TAU);
+      if (f.big === undefined) f.big = false;
+      if (!f.big) {
+        f.s = null; f.r = .6 + Math.pow(Math.random(), 1.7) * 1.5; f.long = rnd(1, 1.7);          /* a speck, a little longer than wide */
+        f.v = 9 + f.r * rnd(3.5, 6.5); f.o = rnd(.5, .95); f.spin = rnd(-.8, .8);
+      } else {
+        if (!f.s) f.s = crystal(f.big === 2 ? rnd(8, 9.4) : rnd(5.6, 7.2), families[grown++ % 6]);
+        f.r = f.s.r; f.v = 15 + f.r * rnd(1.1, 1.8); f.o = rnd(.8, 1); f.spin = rnd(.15, .5) * (Math.random() < .5 ? -1 : 1);
+      }
       return f;
     }
 
@@ -337,10 +350,10 @@
         rest.push(Math.max(3, grown * (.72 + .3 * Math.sin(x / 170 + p1) + .16 * Math.sin(x / 61 + p2))));
         pile.push(rest[i]);
       }
-      var want = Math.round(W * H / 27000 * share);
-      want = Math.max(small ? 14 : 24, Math.min(want, 110));
-      while (flakes.length < want) flakes.push(flake({}, false));
-      flakes.length = want;
+      var want = Math.round(W * H / 15500 * share);
+      want = Math.max(small ? 26 : 50, Math.min(want, 190));
+      flakes = flakes.slice(0, want);
+      while (flakes.length < want) flakes.push(flake({ big: flakes.length % 12 ? false : flakes.length % 36 ? 1 : 2 }, false));      /* one in twelve is a crystal, one in 36 a big one */
       if (foot) foot.style.paddingBottom = most + 'px';     /* so the last line of the page clears it */
     }
     var foot = document.querySelector('footer') || document.body;
@@ -378,7 +391,7 @@
         mouse.vx += ((e.clientX - mouse.x) / dt - mouse.vx) * k; mouse.vy += ((e.clientY - mouse.y) / dt - mouse.vy) * k;
       } else mouse.vx = mouse.vy = 0;
       mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = now;
-      root.classList.toggle('snow-grab', !held && onSnow(mouse.x, mouse.y) && free(e.target));
+      root.classList.toggle('snow-grab', !held && (onSnow(mouse.x, mouse.y) || overKid(mouse.x, mouse.y)) && free(e.target));
     }
     function down(e) {
       if (e.pointerType === 'touch' || e.button !== 0 || !onSnow(e.clientX, e.clientY) || !free(e.target)) return;
@@ -393,6 +406,10 @@
       if (!held) return;
       var b = held, late = e && e.timeStamp ? e.timeStamp - mouse.t > 90 : false, sp = Math.sqrt(mouse.vx * mouse.vx + mouse.vy * mouse.vy), cap = sp > 2200 ? 2200 / sp : 1;
       b.vx = late ? 0 : mouse.vx * cap; b.vy = late ? 0 : mouse.vy * cap;
+      if ((kid.was === 'up' || kid.was === 'rise') && Math.abs(b.vx) > 120) {      /* a throw that would nearly have caught him does */
+        var T = (kid.x - b.x) / b.vx, ty = H - at(kid.x) - kid.u * .42, off = b.y + b.vy * T + 750 * T * T - ty;
+        if (T > .05 && T < 1.1 && Math.abs(off) < 200) b.vy -= off / T;
+      }
       balls.push(b); held = null;
       root.classList.remove('snow-hold');
     }
@@ -400,6 +417,81 @@
     [['pointermove', move], ['pointerdown', down], ['mousedown', hold], ['pointerup', up], ['pointercancel', up], ['blur', up], ['resize', size]].forEach(function (p) { on(window, p[0], p[1]); });
     on(root, 'pointerleave', gone);
     undo.push(function () { root.classList.remove('snow-grab', 'snow-hold'); });
+
+    /* Somebody is in there. Now and then a kid in a green hat looks up out of the settled snow, and once in a while
+       throws one. Hit him with a snowball, or tap him, and the page fades into the snowball game. He keeps away from
+       anything you can press, comes up six times at most, and gives up if nobody plays. */
+    var kid = { up: 0, t: -rnd(small ? 9 : 7, 13), x: 0, was: 'down', seen: 0, hit: 0, look: 0, u: small ? 44 : 54 };
+    function spot() {
+      for (var i = 0; i < 12; i++) {
+        var x = rnd(.1, .9) * W, y = H - at(x), q = kid.u * .55;
+        if (Math.abs(x - mouse.x) > 150 && [[0, .5], [-q, .2], [q, .2], [-q, 1], [q, 1]].every(function (p) { return free(document.elementFromPoint(x + p[0], y - kid.u * p[1])); })) return x;
+      }
+      return 0;
+    }
+    function overKid(x, y) { return (kid.was === 'up' || kid.was === 'rise') && Math.abs(x - kid.x) < kid.u * .5 && y > H - at(kid.x) - kid.u * 1.05 && y < H - at(kid.x) + 12; }
+    function mind(dt) {
+      kid.t += dt;
+      if (kid.was === 'down') { if (kid.t > 0 && kid.seen < 6 && !held) { kid.x = spot(); if (kid.x) { kid.was = 'rise'; kid.seen++; kid.threw = kid.seen < 2; } kid.t = kid.x ? 0 : -3; } }
+      else if (kid.was === 'rise') { kid.up = Math.min(1, kid.t / .32); if (kid.up === 1) { kid.was = 'up'; kid.t = 0; } }
+      else if (kid.was === 'up') {
+        kid.look += ((kid.t < 1.3 ? -1 : kid.t < 2.7 ? 1 : mouse.x > -900 ? Math.max(-1, Math.min(1, (mouse.x - kid.x) / 260)) : 0) - kid.look) * Math.min(1, dt * 9);
+        if (!kid.threw && kid.t > 3) { kid.threw = true; kid.arm = 1; balls.push({ x: kid.x + kid.u * .4, y: H - at(kid.x) - kid.u * .8, vx: (kid.x > W / 2 ? -1 : 1) * rnd(90, 210), vy: -rnd(520, 640), r: 6, a: 0, his: true }); }
+        if (kid.arm > 0) kid.arm -= dt * 2.4;
+        if (kid.t > 6.5) { kid.was = 'sink'; kid.t = 0; }
+      }
+      else if (kid.was === 'sink') { kid.up = Math.max(0, 1 - kid.t / .26); if (!kid.up) { kid.was = 'down'; kid.t = -rnd(16, 28) - (kid.fast ? -14 : 0); kid.fast = false; } }
+      else if (kid.was === 'hit' && kid.t > 1 && !kid.gone) { kid.gone = true; toGame(); }
+    }
+    function struck(b, dt) {                                      /* true when this ball caught him: the whole way it moved, so a fast one can't skip past */
+      if (b.his || (kid.was !== 'up' && kid.was !== 'rise')) return false;
+      var ex = b.vx * dt, ey = b.vy * dt, dx = b.x - kid.x, dy = b.y - (H - at(kid.x) - kid.u * .42 * kid.up), k = Math.max(0, Math.min(1, (dx * ex + dy * ey) / (ex * ex + ey * ey || 1)));
+      dx -= ex * k; dy -= ey * k;
+      if (dx * dx + dy * dy > Math.pow(b.r + kid.u * .4, 2)) return false;
+      powder(b.x, b.y, 26, b.vx * .1, -60, 170); kid.was = 'hit'; kid.t = 0; kid.up = 1; kid.side = b.vx < 0 ? -1 : 1;
+      return true;
+    }
+    function toss(e) {                                            /* a click or a tap on him throws one for you */
+      if (!overKid(e.clientX, e.clientY) || !free(e.target) || kid.was === 'hit') return;
+      var from = kid.x > W / 2 ? -1 : 1, T = .42, x = kid.x + from * Math.min(170, W * .3), y = H - 4, ty = H - at(kid.x) - kid.u * .4;
+      kid.was = 'up'; kid.up = 1; kid.t = Math.min(kid.t, 4); kid.threw = true;
+      balls.push({ x: x, y: y, vx: (kid.x - x) / T, vy: (ty - y) / T - 750 * T, r: small ? 9 : 11, a: 0, free: .3 });
+    }
+    on(window, 'click', toss);
+    function toGame() {
+      var white = document.createElement('div');
+      white.setAttribute('style', 'position:fixed;inset:0;z-index:9999;background:#fff;opacity:0;transition:opacity .55s ease');
+      document.body.appendChild(white); undo.push(function () { white.remove(); });
+      on(window, 'pageshow', function () { white.remove(); kid.was = 'down'; kid.up = 0; kid.gone = false; kid.t = -60; });      /* back button: the page is as it was */
+      requestAnimationFrame(function () { requestAnimationFrame(function () { white.style.opacity = 1; }); });
+      setTimeout(function () { location.href = '/games/snowball-fight/?from=snow'; }, 620);
+    }
+    function drawKid() {
+      if (!kid.up) return;
+      var c = ctx, ink = 'rgba(40,24,66,.72)', hit = kid.was === 'hit', L = hit ? 0 : kid.look * .07, t = performance.now() / 1000, i;
+      function line(fill, w) { if (fill) { c.fillStyle = fill; c.fill(); } c.lineWidth = w || .045; c.strokeStyle = ink; c.stroke(); }
+      c.save(); c.translate(kid.x, H - at(kid.x) + kid.u * (1.02 - kid.up)); c.scale(kid.u, kid.u); c.lineJoin = c.lineCap = 'round';
+      if (hit) c.rotate(kid.side * .16 * Math.min(1, kid.t * 6));
+      c.beginPath(); c.moveTo(-.36, .5); c.quadraticCurveTo(-.36, -.1, 0, -.12); c.quadraticCurveTo(.36, -.1, .36, .5); c.closePath(); line('#2E9E58');
+      if (kid.arm > 0) { c.save(); c.rotate(-.2 * kid.arm); c.beginPath(); c.moveTo(.26, 0); c.lineTo(.44, -.42); c.lineWidth = .2; c.strokeStyle = ink; c.stroke(); c.lineWidth = .13; c.strokeStyle = '#1A6E3C'; c.stroke(); c.beginPath(); c.arc(.45, -.46, .09, 0, TAU); line('#F2F7C9'); c.restore(); }
+      c.beginPath(); c.arc(0, -.36, .335, 0, TAU); line('#F2C79E');                                                     /* face */
+      c.fillStyle = 'rgba(240,96,96,.42)'; c.beginPath(); c.ellipse(-.21 + L, -.26, .075, .05, 0, 0, TAU); c.ellipse(.21 + L, -.26, .075, .05, 0, 0, TAU); c.fill();
+      c.fillStyle = c.strokeStyle = '#2A1B3D'; c.lineWidth = .05;
+      [-1, 1].forEach(function (q) {
+        c.beginPath();
+        if (hit) { c.moveTo(q * .13 - .05, -.41); c.lineTo(q * .13 + .05, -.31); c.moveTo(q * .13 + .05, -.41); c.lineTo(q * .13 - .05, -.31); c.stroke(); }
+        else if (t % 2.9 < .11) { c.moveTo(q * .13 + L - .05, -.35); c.lineTo(q * .13 + L + .05, -.35); c.stroke(); }
+        else { c.ellipse(q * .13 + L * 1.5, -.36, .045, .065, 0, 0, TAU); c.fill(); }
+      });
+      c.beginPath(); if (hit) { c.ellipse(0, -.2, .07, .055, 0, 0, TAU); c.fill(); } else { c.arc(.02 + L, -.27, .085, .25, Math.PI - .5); c.stroke(); }
+      c.save(); if (hit) { c.translate(kid.side * .1, -Math.sin(Math.min(1, kid.t * 2.2) * Math.PI) * .34); c.rotate(kid.side * .3 * Math.min(1, kid.t * 3)); }      /* the hat hops */
+      c.beginPath(); c.moveTo(-.33, -.5); c.bezierCurveTo(-.34, -.92, .2, -1.02, .4, -.72); c.quadraticCurveTo(.47, -.6, .43, -.46); c.quadraticCurveTo(.36, -.62, .3, -.5); c.closePath(); line('#2E9E58');
+      c.beginPath(); c.arc(.43, -.42, .085, 0, TAU); line('#F2F7C9');
+      c.beginPath(); if (c.roundRect) c.roundRect(-.38, -.6, .74, .15, .075); else c.rect(-.38, -.6, .74, .15); line('#F2F7C9'); c.restore();
+      if (hit) { c.fillStyle = '#fff'; [[-.12, -.4, .15], [.1, -.28, .13], [-.02, -.5, .11], [.2, -.46, .08], [-.24, -.24, .07]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1] + Math.min(.12, kid.t * .09), p[2], 0, TAU); c.fill(); }); }
+      else for (i = -1; i < 2; i += 2) if (!(kid.arm > 0 && i > 0)) { c.beginPath(); c.arc(i * .42, -.03, .1, 0, TAU); line('#F2F7C9'); }                       /* mittens on the edge of the snow */
+      c.restore();
+    }
 
     function burst(b, side) {                                    /* against the edge of the window: it sticks, then slides and fades */
       var blobs = [];
@@ -420,6 +512,7 @@
     }
 
     function step(dt, t) {
+      mind(dt);
       var i, k, f, b, gust = lean * (1 + .5 * Math.sin(t / 2900)) + 7 * Math.sin(t / 5200);
       for (i = 0; i < flakes.length; i++) {
         f = flakes[i];
@@ -427,9 +520,9 @@
         var dx = f.x - mouse.x, dy = f.y - mouse.y, d2 = dx * dx + dy * dy;
         if (d2 < 8100 && d2 > 1) f.px += dx / Math.sqrt(d2) * (1 - d2 / 8100) * 190 * dt;     /* they part around the pointer */
         f.px *= Math.exp(-1.6 * dt);
-        f.x += (Math.sin(f.sw) * 11 + gust * (f.s ? 1 : .6) + f.px) * dt;
+        f.x += (Math.sin(f.sw) * 9 + gust * (f.s ? 1 : .6) + f.px) * dt; f.turn += dt * .5;
         f.y += f.v * dt;
-        if (f.y > H - at(f.x) + (f.s ? 2 : 0)) { if (f.x > 0 && f.x < W) put(f.x, f.s ? 9 : 6, f.s ? f.r * .3 : .7); flake(f, true); }
+        if (f.y > H - at(f.x) + (f.s ? 2 : 0)) { if (f.x > 0 && f.x < W) put(f.x, f.s ? 9 : 7, f.s ? f.r * .4 : .4 + f.r * .5); flake(f, true); }
         else if (f.x < -60 - Math.abs(lean) * 8 || f.x > W + 60) flake(f, true);
       }
       /* settled snow slumps until no slope is too steep */
@@ -452,8 +545,12 @@
         b = balls[i];
         b.vy += 1500 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.vx * dt / 40;
         var side = b.x - b.r < 0 ? -1 : b.x + b.r > W ? 1 : 0;
-        if (side) { burst(b, side); balls.splice(i, 1); }
-        else if (b.y + b.r * .3 > H - at(b.x)) { put(b.x, b.r * 1.1, b.r * .85); powder(b.x, H - at(b.x), Math.round(6 + b.r * .7), b.vx * .12, -Math.min(b.vy * .16, 170), 95); balls.splice(i, 1); }
+        if (b.free > 0) b.free -= dt;
+        if (struck(b, dt)) balls.splice(i, 1);
+        else if (side) { burst(b, side); balls.splice(i, 1); }
+        else if (!(b.free > 0) && b.y + b.r * .3 > H - at(b.x)) {
+          if (!b.his && kid.was === 'up' && Math.abs(b.x - kid.x) < 130) { kid.was = 'sink'; kid.t = 0; kid.fast = true; }      /* close: he ducks, and is back sooner */
+          put(b.x, b.r * 1.1, b.r * .85); powder(b.x, H - at(b.x), Math.round(6 + b.r * .7), b.vx * .12, -Math.min(b.vy * .16, 170), 95); balls.splice(i, 1); }
       }
       for (i = bits.length - 1; i >= 0; i--) {
         b = bits[i]; b.t += dt; b.vy += 520 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
@@ -470,17 +567,19 @@
         f = flakes[i];
         ctx.globalAlpha = f.o;
         if (f.s) {
-          var c = Math.cos(f.a) * dpr, s = Math.sin(f.a) * dpr;
-          ctx.setTransform(c, s, -s, c, f.x * dpr, f.y * dpr);
+          var c = Math.cos(f.a) * dpr, s = Math.sin(f.a) * dpr, flat = .82 + .18 * Math.sin(f.turn);      /* it tips as it falls, so it is not always face on */
+          ctx.setTransform(c * flat, s * flat, -s, c, f.x * dpr, f.y * dpr);
           ctx.drawImage(f.s.c, -f.s.q, -f.s.q, f.s.q * 2, f.s.q * 2);
         } else {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU);
-          ctx.fillStyle = '#E3EAFD'; ctx.fill(); ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(104,134,216,.42)'; ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * f.long, f.r, f.a, 0, TAU);
+          ctx.fillStyle = '#E6ECFE'; ctx.fill(); ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(104,134,216,.4)'; ctx.stroke();
         }
       }
       ctx.globalAlpha = 1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      drawKid();
 
       /* the settled snow */
       ctx.beginPath(); ctx.moveTo(-6, H + 2); ctx.lineTo(-6, H - pile[0]);
@@ -688,6 +787,7 @@
 
   /* the still snowbank, for devices that ask for less motion and visitors who switched effects off */
   function snowbank() {
+    if (calm) return;
     var bank = add(document.body, document.createElement('span'));
     bank.className = 'snowbank snowbank-page';
     var grown = small ? Math.min(deep(), 12) : deep();
@@ -707,7 +807,7 @@
     christmas: function (auto) {
       var storm = auto && d.getMonth() === 11 && d.getDate() >= 21 && d.getDate() <= 25;   /* a proper snowfall for Christmas week */
       if (storm) root.classList.add('season-storm');
-      if (!snowfall(storm ? 1.5 : 1, storm ? -26 : 0)) snowbank();
+      if (!snowfall(storm ? 1.4 : 1, storm ? -14 : 0)) snowbank();
       lights(['#FF4D5E', '#34D17A', '#FFC83D', '#4DA3FF', '#FF7AD9']);
     },
     newyear: function (auto) {
@@ -734,6 +834,7 @@
       stop();
       if (!SEASON[season]) return;
       hero = document.querySelector('main .hero'); d = o.now; still = o.still; fx = o.fx; small = innerWidth < 700;
+      if (document.getElementById('snow-game')) { calm = true; fx = false; } else calm = false;      /* the snowball game's own page: it has its own weather */
       SEASON[season](o.auto);
     }
   };
