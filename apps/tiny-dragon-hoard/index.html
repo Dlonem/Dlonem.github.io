@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=48"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=1"></script><link rel="icon" href="/assets/logo.png">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Sora:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css?v=49"><script>document.documentElement.className+=" js"</script><script src="/js/sky.js?v=2"></script><link rel="icon" href="/assets/logo.png">
 <title>Tiny Dragon Hoard: a dragon flying game for Android, with a browser demo</title>
 <meta name="description" content="Fly a dragon down three lanes, burn down castle walls and bring the gold home. 8 kingdoms, 40 castles, 9 dragons to collect and dress up. Free on Android, and the first kingdom plays in your browser.">
 <meta name="theme-color" content="#241640">
@@ -85,6 +85,18 @@
 .faq summary::marker{color:var(--accent)}
 .faq p{color:var(--ink-soft);font-size:.93rem;margin-top:8px}
 
+/* ---- full screen for the demo. A phone or computer that allows it hides the browser's own bars; an iPhone does not
+   allow that for a page, so there the game fills the page instead. Same frame either way: the flight is not restarted. ---- */
+.demo-stage{width:100%;max-width:380px;margin:0 auto}
+.demo-full{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin-top:12px;border:2px solid #4A3170;border-radius:14px;background:#fff;color:#2E1A6B;font:700 1rem/1 'Sora',sans-serif;cursor:pointer}
+.demo-full:hover{background:#F3EDFF}
+.demo-full[hidden],.demo-bar[hidden]{display:none}
+.demo-stage.is-full{position:fixed;inset:0;z-index:2000;max-width:none;margin:0;display:flex;flex-direction:column;background:#120B22;overscroll-behavior:none;height:100vh;height:100dvh}
+.demo-stage.is-full .demo-frame{flex:1;min-height:0;max-width:none;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.demo-stage.is-full .demo-full{display:none}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 14px;background:#1C1230;color:#C9BCE6;font:600 .82rem/1 'Sora',sans-serif}
+.demo-bar button{min-height:44px;padding:0 12px;border:0;background:none;color:#FFD667;font:700 .86rem/1 'Sora',sans-serif;cursor:pointer}
+html.demo-lock,html.demo-lock body{overflow:hidden}
 /* ---- the browser demo: a phone-shaped frame that loads the game only when asked ---- */
 .demo{max-width:940px;margin:0 auto;display:grid;gap:28px;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center}
 .demo-frame{position:relative;z-index:42;/* above the falling snow and leaves (40) and the snowbank (41), under the menu bar (50) */aspect-ratio:9/16;max-height:78vh;width:100%;max-width:380px;margin:0 auto;border-radius:26px;overflow:hidden;background:#120B22;border:3px solid #4A3170;box-shadow:0 18px 44px rgba(18,11,34,.38)}
@@ -159,10 +171,14 @@
 </div>
 <div class="wrap">
 <div class="demo">
+<div class="demo-stage" id="demo-stage">
+<div class="demo-bar" id="demo-bar" hidden><span>Tiny Dragon Hoard demo</span><button type="button" id="demo-exit">Exit full screen</button></div>
 <div class="demo-frame" id="demo-frame">
 <img src="/assets/img/tdh/v2-flight.jpg" alt="Tiny Dragon Hoard demo: a dragon in flight down a snowy road" width="720" height="1280" loading="lazy">
 <button class="demo-start" id="demo-start" type="button" aria-label="Play the Tiny Dragon Hoard demo"><span>Play the demo</span></button>
 <noscript><p style="position:absolute;inset:auto 0 0 0;padding:12px;background:#120B22;color:#fff;text-align:center">The demo needs JavaScript. <a href="/assets/tdh-demo/play.htm" style="color:#FFD166">Open it on its own page</a>.</p></noscript>
+</div>
+<button class="demo-full" id="demo-full" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</button>
 </div>
 <div class="demo-notes">
 <h3>How to play</h3>
@@ -177,7 +193,7 @@
 </ul>
 <div class="btn-row">
 <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id=com.dlonem.tinydragonhoard">Get the full game</a>
-<a class="btn btn-dark" href="/assets/tdh-demo/play.htm">Open the demo full screen</a>
+<a class="btn btn-dark" href="/assets/tdh-demo/play.htm">Open the demo on its own page</a>
 </div>
 </div>
 </div>
@@ -364,8 +380,53 @@
 </section>
 
 <script>
-(function(){var b=document.getElementById('demo-start'),f=document.getElementById('demo-frame');if(!b||!f)return;
-b.addEventListener('click',function(){var i=document.createElement('iframe');i.src='/assets/tdh-demo/play.htm';i.title='Tiny Dragon Hoard demo';i.allow='fullscreen';i.setAttribute('allowfullscreen','');f.appendChild(i);b.remove();try{i.focus()}catch(e){}});})();
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var start = $('demo-start'), frame = $('demo-frame'), stage = $('demo-stage'), full = $('demo-full'), bar = $('demo-bar'), exit = $('demo-exit');
+  if (!start || !frame) return;
+  function game() {
+    if (frame.querySelector('iframe')) return;
+    var i = document.createElement('iframe');
+    i.src = '/assets/tdh-demo/play.htm'; i.title = 'Tiny Dragon Hoard demo'; i.allow = 'fullscreen'; i.setAttribute('allowfullscreen', '');
+    frame.appendChild(i); if (start.parentNode) start.remove();
+  }
+  function focus() { var i = frame.querySelector('iframe'); try { if (i) i.focus(); } catch (e) {} }
+  start.addEventListener('click', function () { game(); focus(); });
+  if (!stage || !full || !bar || !exit) return;
+  full.hidden = false;
+  var on = false, y = 0, real = function () { return document.fullscreenElement || document.webkitFullscreenElement; };
+  function show(state) {
+    if (on === state) return;
+    on = state;
+    if (on) y = scrollY;
+    stage.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('demo-lock', on);
+    bar.hidden = !on;
+    if (on) { game(); focus(); }
+    else { scrollTo({ top: y, behavior: 'instant' }); full.focus({ preventScroll: true }); }
+  }
+  full.addEventListener('click', function () {
+    show(true);
+    /* the phone's Back button leaves full screen, not the page */
+    try { history.pushState({ demo: 1 }, ''); } catch (e) {}
+    var ask = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if (!ask) return;                                   /* an iPhone: it fills the page */
+    try {
+      var p = ask.call(stage, { navigationUI: 'hide' });
+      if (p && p.then) p.then(function () { try { screen.orientation.lock('portrait').catch(function () {}); } catch (e) {} }, function () {});
+    } catch (e) {}
+  });
+  function leave(fromBack) {
+    if (!on) return;
+    show(false);
+    if (real()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+    if (!fromBack && history.state && history.state.demo) history.back();
+  }
+  exit.addEventListener('click', function () { leave(false); });
+  addEventListener('popstate', function () { leave(true); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') leave(false); });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { if (!real()) leave(false); }); });
+})();
 </script>
 
 </main>
@@ -379,6 +440,6 @@ b.addEventListener('click',function(){var i=document.createElement('iframe');i.s
 </div><div class="foot-bottom">&copy; 2026 Dlonem LLC. Apps, mods, videos, and one made-up word.</div></footer>
 <script>document.querySelectorAll('.nav nav a[data-p]').forEach(a=>{if(a.dataset.p===document.body.dataset.page)a.classList.add('active')});</script>
 <script src="/js/carousel.js" defer></script>
-<script src="/js/site.js?v=39" defer></script>
+<script src="/js/site.js?v=40" defer></script>
 </body>
 </html>
